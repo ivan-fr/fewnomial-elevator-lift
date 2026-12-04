@@ -28,9 +28,17 @@ jobs:
             echo "Forbidden axiom detected!"
             exit 1
           fi
-          COUNT=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" audit.out)
-          echo "Verified $COUNT theorems using standard axioms only."
-          test "$COUNT" -eq 19
+          python3 -c '
+          import re
+          txt = open("audit.out").read()
+          matches = re.findall(r"depends on axioms:\s*\[([^\]]+)\]", txt)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          assert len(matches) == 37, f"Expected 37 audited theorems, got {len(matches)}"
+          for m in matches:
+              axs = {a.strip() for a in m.split(",") if a.strip()}
+              assert axs <= allowed, f"Unexpected axioms: {axs}"
+          print(f"Verified {len(matches)} theorems using standard axioms only.")
+          '
       - name: Audit forbidden keywords
         working-directory: lean
         run: |
@@ -48,7 +56,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install mpmath and certify all 15 primal systems
+      - name: Install mpmath and certify all primal systems
         run: |
           pip install mpmath
           python3 scripts/verify_260digits.py

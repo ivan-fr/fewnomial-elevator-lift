@@ -17,7 +17,7 @@
   linkcolor=blue!60!black,
   citecolor=green!45!black,
   urlcolor=blue!65!black,
-  pdftitle={Beating Binomial Fewnomial Lower Bounds Across All Codimensions via Iterated Multi-Floor Monomial Switching and Origin Spikes},
+  pdftitle={Beating Binomial Fewnomial Lower Bounds Across Two Infinite Linear Cones via Nested Elevator Lifts and Exponential-Step Slice Induction},
   pdfauthor={Ivan Besevic}
 }
 
@@ -34,7 +34,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Rpos}{\mathbb{R}_{>0}}
 
-\title{\textbf{Beating Binomial Fewnomial Lower Bounds Across All Codimensions via Iterated Multi-Floor Monomial Switching and Origin Spikes}}
+\title{\textbf{Beating Binomial Fewnomial Lower Bounds Across Two Infinite Linear Cones via Nested Elevator Lifts and Exponential-Step Slice Induction}}
 
 \author{Ivan Besevic\\[4pt]
 \small ESIEE-IT, Pontoise, France\\
@@ -46,21 +46,23 @@
 \maketitle
 
 \begin{abstract}
-Let $B(n, k)$ denote the maximum number of nondegenerate positive solutions in $\Rpos^n$ of a system of $n$ real polynomial (or equivalently Laurent) equations supported on $m = n + k + 1$ common monomials (codimension $k = m - n - 1$). In a recent preprint (\emph{Polynomial systems with $\binom{n+k}{n}$ positive solutions}, \texttt{arXiv:2612.02674}, December 2026), F.~Bihan constructed systems attaining $\binom{n+k}{n}$ positive solutions for every $(n, k)$ and observed that this was the best known general lower bound except for $(n, k) = (2, 2)$, where $B(2, 2) \ge 7 > 6$ was first established by B.~El~Hilany (\emph{Rev.\ Mat.\ Complut.}, 2018).
+Let $B(n, k)$ denote the maximum number of nondegenerate positive solutions in $\Rpos^n$ of a system of $n$ real polynomial (equivalently Laurent) equations supported on $m = n + k + 1$ common monomials (codimension $k = m - n - 1$). In a recent preprint (\emph{Polynomial systems with $\binom{n+k}{n}$ positive solutions}, \texttt{arXiv:2612.02674}, December 2026), F.~Bihan constructed systems attaining $\binom{n+k}{n}$ positive solutions for every $(n, k)$ and observed that this was the best known general lower bound except for $(n, k) = (2, 2)$, where $B(2, 2) \ge 7 > 6$ was first established by B.~El~Hilany (\emph{Rev.\ Mat.\ Complut.}, 2018).
 
-We strictly improve upon $\binom{n+k}{n}$ across infinite families of dimensions and codimensions by combining two elementary, purely analytical mechanisms:
+We strictly exceed $\binom{n+k}{n}$ across almost the entire quadrant $n \ge 2, k \ge 2$ by combining three elementary, purely analytical mechanisms (without tropical geometry or polyhedral subdivisions):
 \begin{enumerate}
-  \item The \textbf{Universal Nested Elevator Lift} (iterated $(k+1)$-floor ON/OFF monomial switching), which lifts any $n$-dimensional nested tower with prefix root counts $(R_0, \dots, R_k)$ into dimension $n+1$ with exact Pascal partial-sum prefix counts $R'_L = \sum_{l=0}^L R_l$, proved using only quantitative $C^1$ Banach-contraction root persistence (no tropical geometry or polyhedral subdivisions).
-  \item An \textbf{Origin-Spike $+3$-Root Mechanism}, which adds a single steep negative diagonal monomial to a $6$-monomial bivariate witness for $B(2, 3) \ge 13$ to create three new nondegenerate positive roots simultaneously while preserving all $13$ existing roots.
+  \item The \textbf{Universal Nested Elevator Lift} (iterated $(k+1)$-floor ON/OFF monomial switching), which lifts any $n$-dimensional nested tower with prefix root counts $(R_0, \dots, R_k)$ into dimension $n+1$ with exact Pascal partial-sum counts $R'_L = \sum_{l=0}^L R_l$.
+  \item A general \textbf{2D Exponential-Step Slice Induction} theorem, which extends any bivariate nested tower possessing a horizontal log-slice with $S$ simple roots of $F_1 = 0$ (and $a_0$ active roots sharing a strict sign of $F_2$) to arbitrary codimension by adding $+a_0, +(S+1), +(S+2), \dots$ roots at successive floors, proved via quantitative $C^1$ persistence and Rolle--Descartes simplicity for exponential sums.
+  \item A new explicit $6$-monomial bivariate witness attaining the world record $B(2, 3) \ge 14 > 10$ (improving the previous $13$) together with the \textbf{Origin-Spike $+3$-Root} mechanism for $(3, 4)$.
 \end{enumerate}
 Consequently, we prove:
 \begin{itemize}
-  \item $B(n, 2) \ge \binom{n+2}{2} + 1$ (new for all $n \ge 3$; $n = 2$ due to El~Hilany) and $B(n, 3) \ge \binom{n+3}{3} + (n - 1)$ for \emph{all} $n \ge 2$;
-  \item $B(2, 3) \ge 13 > 10$, $B(2, 4) \ge 16 > 15$, $B(3, 4) \ge 36 > 35$, and $B(n, 4) > \binom{n+4}{4}$ for \emph{all} $n \ge 2$;
-  \item five consecutive diagonal bounds exceeding $\binom{2n}{n}$: $B(2, 2) \ge 7$ (El~Hilany), $B(3, 3) \ge 22$, $B(4, 4) \ge 73$, $B(5, 5) \ge 257$, and $B(6, 6) \ge 930$;
-  \item \textbf{Universal Asymptotic Dominance:} for \emph{every} fixed codimension $k \ge 2$, there exists $N_0(k)$ such that $B(n, k) \ge \binom{n+k}{n} + \Omega(n^{k-2}) > \binom{n+k}{n}$ for all $n \ge N_0(k)$.
+  \item \textbf{New small-dimension world records:} $B(2, 3) \ge 14 > 10$, $B(2, 4) \ge 17 > 15$, $B(2, 5) \ge 23 > 21$ (resolving the open problem for $m = 8$ bivariate monomials), $B(2, 6) \ge 30 > 28$, $B(3, 4) \ge 36 > 35$, $B(3, 5) \ge 57 > 56$, and $B(3, 6) \ge 87 > 84$;
+  \item \textbf{Complete fixed-dimension coverage ($n = 2$ and $n = 3$, all $k \ge 2$):} $B(2, k) \ge \binom{k+2}{2} + 2$ for all $k \ge 4$, and $B(3, k) \ge \binom{k+3}{3} + (2k - 9)$ for all $k \ge 5$;
+  \item \textbf{Complete fixed-codimension coverage ($k \in \{2, 3, 4\}$, all $n \ge 2$):} $B(n, 2) \ge \binom{n+2}{2} + 1$ ($n = 2$ due to El~Hilany; $n \ge 3$ new), $B(n, 3) \ge \binom{n+3}{3} + (n - 1)$, and $B(n, 4) > \binom{n+4}{4}$ for all $n \ge 2$;
+  \item \textbf{Five consecutive diagonals ($n = k = 2, \dots, 6$):} $7, 22, 73, 257, 930$;
+  \item \textbf{Two infinite linear cones beating $\binom{n+k}{n}$:} the \emph{entire lower half-plane} $n > k \ge 2$ (sharpening the asymptotic threshold from $N_0(k) = O(k^2)$ to the exact linear threshold $N_0(k) = k + 1$) \emph{and} the \emph{entire upper linear cone} $k \ge 3n$ for all $n \ge 2$.
 \end{itemize}
-Every theorem in this paper is completely formalized and machine-checked in pure \textbf{Lean~4.36.0} (zero \texttt{sorry}, zero \texttt{native\_decide}, using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), backed by continuous integration and an independent $500$-digit primal multivariate verification in \texttt{mpmath}.
+Every theorem in this paper is completely formalized and machine-checked in pure \textbf{Lean~4.36.0} ($18\,596$ lines across $12$ modules, zero \texttt{sorry}, zero \texttt{native\_decide}, using only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), backed by continuous integration and an independent $500$-digit primal multivariate verification in \texttt{mpmath} covering $22$ explicit systems.
 \end{abstract}
 
 \section{Introduction}
@@ -73,61 +75,79 @@ The sharpest general upper bound is due to Bihan and Sottile~\cite{BihanSottile2
 \]
 On the lower-bound side in dimension $n = 2$ and codimension $k = 2$ ($m = 5$ monomials), Haas~\cite{Haas2002} constructed the first bivariate $5$-monomial system with $5$ positive solutions (disproving Kouchnirenko's conjecture), and Li, Rojas, and Wang~\cite{LiRojasWang2003} proved that $5$ is the sharp upper bound for two bivariate trinomials. Subsequently, \textbf{Boulos El~Hilany}~\cite{ElHilany2018} established the landmark record $B(2, 2) \ge 7$ by passing beyond transversal tropical patchworking (which yields at most $6$ positive solutions) to non-transversal intersections of tropical curves. In higher dimensions, Bihan and Spaenlehauer~\cite{BihanSpaenlehauer2017} and Bihan, Santos, and Spaenlehauer~\cite{BihanSantosSpaenlehauer2020} developed polyhedral methods for constructing sparse systems with many positive solutions. Very recently, Bihan~\cite{Bihan2026} gave a clean general construction attaining $\binom{n+k}{n}$ positive solutions for every $(n, k)$, noting that this was the best known general lower bound for all $(n, k)$ except $(n, k) = (2, 2)$.
 
-In earlier work~\cite{Besevic2026Switch}, we introduced a $2$-state ON/OFF monomial switching operator together with an elementary $6$-monomial bivariate witness for $B(2, 3) \ge 13$, which yielded $B(3, 2) \ge 10$, $B(3, 3) \ge 17$, $B(4, 4) \ge 44$, $B(5, 5) \ge 130$, and $B(6, 6) \ge 351$ --- all subsequently matched or surpassed by Bihan's $\binom{n+k}{n} = 10, 20, 70, 252, 924$. In the present paper, we generalize $2$-state switching to a \textbf{$(k+1)$-floor cascaded ON/OFF switching operator} (the \emph{Universal Nested Elevator Lift}) and combine it with a new \emph{Origin-Spike} construction, strictly surpassing $\binom{n+k}{n}$ across every codimension $k \ge 2$.
+In earlier work~\cite{Besevic2026Switch}, we introduced a $2$-state ON/OFF monomial switching operator together with an elementary $6$-monomial bivariate witness for $B(2, 3) \ge 13$, which yielded $B(3, 2) \ge 10$, $B(3, 3) \ge 17$, $B(4, 4) \ge 44$, $B(5, 5) \ge 130$, and $B(6, 6) \ge 351$ --- all subsequently matched or surpassed by Bihan's $\binom{n+k}{n} = 10, 20, 70, 252, 924$. Here we generalize $2$-state switching to a \textbf{$(k+1)$-floor cascaded ON/OFF switching operator} (the \emph{Universal Nested Elevator Lift}), introduce a general \textbf{2D Exponential-Step Slice Induction} mechanism that grows bivariate towers quadratically with exact $\binom{k+2}{2}$ second differences, and exhibit a new $6$-monomial bivariate witness attaining $B(2, 3) \ge 14$. Combining these mechanisms strictly surpasses $\binom{n+k}{n}$ across two complementary infinite linear cones ($n > k \ge 2$ and $k \ge 3n$), all of $n \in \{2, 3\}$, all of $k \in \{2, 3, 4\}$, and the five diagonals $n = k \in \{2, 3, 4, 5, 6\}$, leaving only the narrow wedge $n \le k < 3n$ for $n \ge 4$ (with $n = k \in \{4, 5, 6\}$ already settled) open.
 
 \begin{theorem}[Main Headline Bounds]\label{thm:main}
 Let $B(n, k)$ denote the maximum number of nondegenerate positive solutions in $\Rpos^n$ of a system of $n$ real polynomial equations supported on $m = n + k + 1$ common monomials. Then:
 \begin{enumerate}
-  \item \textbf{Codimension $k = 2$ (all $n \ge 2$):}
+  \item \textbf{New small-dimension world records:}
+  \begin{gather*}
+    B(2, 3) \ge 14 > 10,\qquad B(2, 4) \ge 17 > 15,\qquad B(2, 5) \ge 23 > 21,\qquad B(2, 6) \ge 30 > 28,\\
+    B(3, 4) \ge 36 > 35,\qquad B(3, 5) \ge 57 > 56,\qquad B(3, 6) \ge 87 > 84.
+  \end{gather*}
+  \item \textbf{Complete fixed-dimension coverage ($n = 2$ and $n = 3$, all $k \ge 2$):}
   \[
-    B(n, 2) \;\ge\; \binom{n+2}{2} + 1
+    B(2, k) \;\ge\; \binom{k+2}{2} + 2 \quad (\forall k \ge 4),
+    \qquad\text{and}\qquad
+    B(3, k) \;\ge\; \binom{k+3}{3} + (2k - 9) \quad (\forall k \ge 5).
   \]
-  (for $n = 2$, $B(2, 2) \ge 7$ is due to El~Hilany~\cite{ElHilany2018}; the lifted family for $n \ge 3$ is new).
-  \item \textbf{Codimension $k = 3$ (all $n \ge 2$):}
+  In particular, $B(2, k) > \binom{k+2}{2}$ and $B(3, k) > \binom{k+3}{3}$ for \emph{every} codimension $k \ge 2$.
+  \item \textbf{Complete fixed-codimension coverage ($k \in \{2, 3, 4\}$, all $n \ge 2$):}
   \[
-    B(n, 3) \;\ge\; \binom{n+3}{3} + (n - 1), \qquad\text{and}\qquad B(2, 3) \ge 13 > 10.
+    B(n, 2) \;\ge\; \binom{n+2}{2} + 1,
+    \qquad
+    B(n, 3) \;\ge\; \binom{n+3}{3} + (n - 1),
+    \qquad
+    B(n, 4) \;>\; \binom{n+4}{4}
   \]
-  \item \textbf{Codimension $k = 4$ (all $n \ge 2$):}
-  \[
-    B(2, 4) \ge 16 > 15, \qquad B(3, 4) \ge 36 > 35, \qquad\text{and}\qquad B(n, 4) > \binom{n+4}{4} \quad \forall n \ge 2.
-  \]
+  for all $n \ge 2$ ($B(2, 2) \ge 7$ due to El~Hilany~\cite{ElHilany2018}; all $n \ge 3$ for $k = 2$ and all $n \ge 2$ for $k = 3, 4$ new).
   \item \textbf{Five consecutive diagonal bounds ($n = k = 2, 3, 4, 5, 6$):}
   \begin{gather*}
     B(2,2) \ge 7 > 6,\qquad B(3,3) \ge 22 > 20,\qquad B(4,4) \ge 73 > 70,\\
     B(5,5) \ge 257 > 252,\qquad B(6,6) \ge 930 > 924.
   \end{gather*}
-  \item \textbf{Every codimension $k \ge 2$ eventually exceeded:} For every $k \ge 2$, there exists $N_0(k) \in \N$ such that for every $n \ge N_0(k)$,
+  \item \textbf{Entire lower half-plane ($n > k \ge 2$):} For every $k \ge 2$ and every $n \ge k + 1$,
   \[
     B(n, k) \;>\; \binom{n+k}{n},
   \]
-  with asymptotic excess $B(n, k) - \binom{n+k}{n} = \Omega(n^{k-2})$ as $n \to \infty$.
+  sharpening the asymptotic threshold from $N_0(k) = O(k^2)$ to the exact linear bound $N_0(k) = k + 1$.
+  \item \textbf{Entire upper linear cone ($k \ge 3n$, all $n \ge 2$):} For every $n \ge 2$ and every $k \ge 3n$,
+  \[
+    B(n, k) \;>\; \binom{n+k}{n}.
+  \]
 \end{enumerate}
 \end{theorem}
 
-Table~\ref{tab:summary} lists every machine-checked headline theorem in \texttt{FewnomialElevator.MainRecords}.
+Table~\ref{tab:summary} lists the machine-checked headline theorems in \texttt{FewnomialElevator.MainRecords}.
 
 \begin{table}[ht]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Lean~4 Theorem (\texttt{MainRecords}) & $(n, k)$ & Bihan $\binom{n+k}{n}$ & Proven Bound & Attribution / Margin \\
 \midrule
+\texttt{record\_B23\_14} & $(2, 3)$ & $10$ & $\mathbf{14}$ & $+4$ (new world record; beats $13$) \\
+\texttt{record\_B24\_17} & $(2, 4)$ & $15$ & $\mathbf{17}$ & $+2$ (new world record; beats $16$) \\
+\texttt{record\_B25\_23} & $(2, 5)$ & $21$ & $\mathbf{23}$ & $+2$ (Open Problem~1 resolved) \\
+\texttt{record\_B26\_30} & $(2, 6)$ & $28$ & $\mathbf{30}$ & $+2$ (Slice Induction) \\
+\texttt{record\_B34\_36} & $(3, 4)$ & $35$ & $\mathbf{36}$ & $+1$ (Origin-Spike + Lift) \\
+\texttt{record\_B35\_57} & $(3, 5)$ & $56$ & $\mathbf{57}$ & $+1$ (Slice Tower + Lift) \\
+\texttt{record\_B36\_87} & $(3, 6)$ & $84$ & $\mathbf{87}$ & $+3$ (Slice Tower + Lift) \\
+\texttt{beats\_bihan\_n2\_ge4} & $(2, \forall k \ge 4)$ & $\binom{k+2}{2}$ & $\binom{k+2}{2} + 2$ & $+2$ (all $k \ge 4$) \\
+\texttt{beats\_bihan\_n2\_all\_k} & $(2, \forall k \ge 2)$ & $\binom{k+2}{2}$ & $> \binom{k+2}{2}$ & complete 2D coverage \\
+\texttt{beats\_bihan\_n3\_ge5} & $(3, \forall k \ge 5)$ & $\binom{k+3}{3}$ & $\binom{k+3}{3} + (2k-9)$ & $+(2k-9)$ (all $k \ge 5$) \\
+\texttt{beats\_bihan\_n3\_all\_k} & $(3, \forall k \ge 2)$ & $\binom{k+3}{3}$ & $> \binom{k+3}{3}$ & complete 3D coverage \\
 \texttt{beats\_bihan\_k2} & $(\forall n \ge 2,\; 2)$ & $\binom{n+2}{2}$ & $\binom{n+2}{2} + 1$ & $n=2$~\cite{ElHilany2018}; $n\ge 3$ new \\
 \texttt{beats\_bihan\_k3} & $(\forall n \ge 2,\; 3)$ & $\binom{n+3}{3}$ & $\binom{n+3}{3} + (n-1)$ & $+(n-1)$ (all $n \ge 2$) \\
-\texttt{record\_B23\_13} & $(2, 3)$ & $10$ & $\mathbf{13}$ & $+3$ (reused~\cite{Besevic2026Switch}) \\
-\texttt{record\_B24\_16} & $(2, 4)$ & $15$ & $\mathbf{16}$ & $+1$ (Origin-Spike) \\
-\texttt{record\_B34\_36} & $(3, 4)$ & $35$ & $\mathbf{36}$ & $+1$ (Elevator Lift) \\
-\texttt{beats\_bihan\_k4\_all\_n} & $(\forall n \ge 2,\; 4)$ & $\binom{n+4}{4}$ & $16, 36, 73, 133, \dots$ & $> 0$ (all $n \ge 2$) \\
-\texttt{record\_diag\_2} & $(2, 2)$ & $6$ & $7$ & El~Hilany~\cite{ElHilany2018} \\
-\texttt{record\_diag\_3} & $(3, 3)$ & $20$ & $\mathbf{22}$ & $+2$ \\
-\texttt{record\_diag\_4} & $(4, 4)$ & $70$ & $\mathbf{73}$ & $+3$ \\
-\texttt{record\_diag\_5} & $(5, 5)$ & $252$ & $\mathbf{257}$ & $+5$ \\
-\texttt{record\_diag\_6} & $(6, 6)$ & $924$ & $\mathbf{930}$ & $+6$ \\
-\texttt{beats\_bihan\_all\_k\_eventually} & $(\forall k \ge 2,\; n \ge N_0)$ & $\binom{n+k}{n}$ & $\binom{n+k}{n} + \Omega(n^{k-2})$ & $\Omega(n^{k-2})$ \\
+\texttt{beats\_bihan\_k4\_all\_n} & $(\forall n \ge 2,\; 4)$ & $\binom{n+4}{4}$ & $17, 36, 73, 133, \dots$ & $> 0$ (all $n \ge 2$) \\
+\texttt{record\_diag\_2}--\texttt{6} & $(n = k \in \{2..6\})$ & $6,20,70,252,924$ & $7,22,73,257,930$ & $+1,+2,+3,+5,+6$ \\
+\texttt{beats\_bihan\_n\_gt\_k} & $(n > k \ge 2)$ & $\binom{n+k}{n}$ & $> \binom{n+k}{n}$ & entire half-plane ($N_0 = k+1$) \\
+\texttt{beats\_bihan\_k\_ge\_3n} & $(n \ge 2,\; k \ge 3n)$ & $\binom{n+k}{n}$ & $> \binom{n+k}{n}$ & entire upper cone $k \ge 3n$ \\
 \bottomrule
 \end{tabular}
-\caption{All machine-checked headline bounds in \texttt{FewnomialElevator.MainRecords}, verified in Lean~4.36.0 using only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.}
+\caption{Machine-checked headline bounds in \texttt{FewnomialElevator.MainRecords}, verified in Lean~4.36.0 using only the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.}
 \label{tab:summary}
 \end{table}
 
@@ -143,7 +163,7 @@ An \emph{$n$-dimensional nested tower of codimension $k$} with floor counts $R =
 admits at least $R_l$ distinct nondegenerate positive solutions in $\Rpos^n$.
 \end{definition}
 
-Any tower with arbitrary $e_0 \in \Z^n$ normalizes immediately to $e_0 = 0$ via $e_j \mapsto e_j - e_0$ (\texttt{NestedTower.ofUnshifted}). We first recall the standard quantitative $C^1$ persistence lemma proved from scratch via the Banach fixed-point theorem in \texttt{RootPersistence.lean}.
+Any tower with arbitrary $e_0 \in \Z^n$ normalizes immediately to $e_0 = 0$ via $e_j \mapsto e_j - e_0$ (\texttt{NestedTower.ofUnshifted}). We rely on the standard quantitative $C^1$ persistence lemma proved from scratch via the Banach fixed-point theorem in \texttt{RootPersistence.lean}.
 
 \begin{lemma}[Quantitative $C^1$ Root Persistence, \texttt{RootPersistence.lean}]\label{lem:c1}
 Let $G_0 : \R^d \to \R^d$ be $C^1$ with a simple zero $v^* \in \R^d$ ($G_0(v^*) = 0$ and $\det DG_0(v^*) \neq 0$). For every sufficiently small radius $\rho > 0$, there exists $\varepsilon > 0$ such that any $C^1$ map $G : \R^d \to \R^d$ satisfying
@@ -217,155 +237,276 @@ Iterating Theorem~\ref{thm:elevator} $m$ times (\texttt{NestedTower.iteratedLift
 \begin{equation}\label{eq:iterated-sum}
   R^{(m)}_k \;=\; \sum_{l=0}^{k} R_l \, \binom{m - 1 + k - l}{k - l} \qquad (m \ge 1).
 \end{equation}
-For the binomial base counts $B^{(2)}_l = \binom{2+l}{2}$, equation~\eqref{eq:iterated-sum} reproduces $\binom{2+m+k}{2+m} = \binom{n+k}{n}$ identically (\texttt{iterLiftCounts\_choose}). Therefore, any positive excess $R_{l_0} - \binom{2+l_0}{2} > 0$ at a single floor $l_0$ is amplified by $\binom{m - 1 + k - l_0}{k - l_0} = \Theta(n^{k - l_0})$.
+For the binomial base counts $B^{(2)}_l = \binom{2+l}{2}$, equation~\eqref{eq:iterated-sum} reproduces $\binom{2+m+k}{2+m} = \binom{n+k}{n}$ identically (\texttt{iterLiftCounts\_choose}).
 
-\begin{corollary}[Universal Asymptotic Dominance]\label{cor:asymp}
-Let $\mathcal{T}_0$ be any $2$-dimensional nested tower of codimension $2$ with floor counts $(1, 3, 7)$. For every codimension $k \ge 2$, extending $\mathcal{T}_0$ to codimension $k$ by appending $k - 2$ fresh monomials with tiny coefficients (\texttt{NestedTower.appendPersistence}, preserving at least $7$ roots on every floor $l \ge 2$) and applying Theorem~\ref{thm:elevator} $m = n - 2$ times yields
+\section{2D Exponential-Step Slice Induction}
+
+While Theorem~\ref{thm:elevator} lifts a bivariate tower into arbitrarily high dimensions $n$, its strength in the regime $k \gg 1$ depends on how rapidly the 2D base counts $R_k$ grow with codimension $k$. Earlier tail extensions grew only linearly ($+3$ per monomial in $T_{11}$), leaving a quadratic deficit relative to $\binom{k+2}{2}$ that required $n = \Omega(k^2)$ lifts to overcome. We eliminate this bottleneck with a general 2D inductive extension theorem (\texttt{ExponentialSlice.lean}) whose root counts grow with exact binomial second differences $\Delta R_j = S + (j - k) = j + 2$.
+
+\begin{definition}[2D Slice Tower, \texttt{ExponentialSlice.SliceTower}]\label{def:slicetower}
+A \emph{2D slice tower} $\mathcal{S} = (\mathcal{T}, A_{\max}, j_{\mathrm{lead}}, v_*, u, \sigma_2, \mathcal{A})$ of codimension $k$, floor counts $R = (R_0, \dots, R_k)$, and slice size $S \in \N$ consists of a $2$-dimensional nested tower $\mathcal{T}$ of codimension $k$ with exponents $e_j = (a_j, b_j) \in \Z^2$ ($0 \le j \le k + 2$) and coefficients $(c_{0,j}, c_{1,j})$ such that:
+\begin{enumerate}
+  \item \textbf{Unique maximal $x$-exponent:} $a_{j_{\mathrm{lead}}} = A_{\max} > a_j$ for all $j \neq j_{\mathrm{lead}}$, with $c_{0, j_{\mathrm{lead}}} \neq 0$.
+  \item \textbf{Strict vertical separation:} $\mathcal{T}$ has $R_k$ distinct nondegenerate top-floor roots in log-coordinates $(u^{(q)}, v^{(q)})$ satisfying $v^{(q)} < v_*$ for all $q = 1, \dots, R_k$.
+  \item \textbf{Simple horizontal slice:} Along the horizontal line $v = v_*$, the $1$D exponential sum $u \mapsto F_1(e^u, e^{v_*})$ has $S$ distinct simple zeros $u_1, \dots, u_S \in \R$ ($\partial_u F_1(e^{u_q}, e^{v_*}) \neq 0$).
+  \item \textbf{Active subset of common sign:} There is a sign $\sigma_2 \in \{+1, -1\}$ and a subset $\mathcal{A} \subseteq \{1, \dots, S\}$ such that $\sigma_2 \, F_2(e^{u_q}, e^{v_*}) > 0$ for every $q \in \mathcal{A}$.
+\end{enumerate}
+\end{definition}
+
+Note that any unimodular monomial change of coordinates $\mathrm{GL}_2(\Z)$ (\texttt{mapGL2Z}) and any row shearing $F_1 \mapsto F_1 + \lambda F_2$ (\texttt{rowComb}) preserve the nested-tower structure and all nondegenerate positive roots identically, giving complete freedom to orient the slice direction $v_*$ and to align $A_{\max}$. To certify simplicity of $S$ slice roots automatically when $S = m - 1$ (one fewer than the number of distinct $x$-exponents), we formalize Rolle--Descartes simplicity for exponential sums (\texttt{expSum\_simple\_of\_strictMono\_roots}):
+
+\begin{lemma}[Rolle--Descartes Simplicity, \texttt{ExponentialSlice.lean}]\label{lem:rolle}
+Let $a_1, \dots, a_m \in \R$ be pairwise distinct, $c_1, \dots, c_m \in \R \setminus \{0\}$, and $g(u) = \sum_{j=1}^m c_j e^{a_j u}$. If $g$ vanishes at $m - 1$ strictly increasing points $u_1 < u_2 < \dots < u_{m-1}$, then every $u_q$ is a simple zero ($g'(u_q) \neq 0$).
+\end{lemma}
+
+\begin{proof}[Proof idea]
+By induction on $m$: divide by $e^{a_m u}$ (eliminating the $m$-th term upon differentiation) and apply Rolle's theorem. If any $u_q$ were a double zero ($g'(u_q) = 0$), the derivative $(e^{-a_m u} g(u))'$ would have at least $m - 1$ zeros (one strictly inside each of the $m - 2$ gaps $(u_i, u_{i+1})$ plus $u_q$ itself), contradicting Descartes' bound of at most $m - 2$ zeros for an $(m - 1)$-term nonzero exponential sum.
+\end{proof}
+
+\begin{theorem}[2D Exponential-Step Slice Induction, \texttt{SliceTower.step} and \texttt{SliceTower.iterStep}]\label{thm:slice}
+Let $\mathcal{S}$ be a 2D slice tower of codimension $k$, floor counts $R = (R_0, \dots, R_k)$, slice size $S$, and active cardinality $a_0 = |\mathcal{A}|$. Then by appending a single monomial $e_{\mathrm{new}} = (A_{\max} + 1, D)$ ($D \in \N$ sufficiently large) with coefficients $(c_{\mathrm{new}}, d_{\mathrm{new}})$, we obtain a 2D slice tower $\mathcal{S}'$ of codimension $k + 1$ with:
+\begin{itemize}
+  \item floor counts $R' = (R_0, \dots, R_k, R_k + a_0)$,
+  \item slice size $S' = S + 1$ along a new horizontal line $v_{**} > v_*$, and
+  \item \textbf{every} slice root active ($|\mathcal{A}'| = S + 1$) with flipped common sign $\sigma'_2 = -\sigma_2$.
+\end{itemize}
+Consequently, iterating $t \ge 1$ times yields a 2D nested tower of codimension $k + t$ with top-floor root count
+\begin{equation}\label{eq:slice-iter}
+  R_{k + t} \;=\; R_k + a_0 + \sum_{r=1}^{t-1} (S + r) \;=\; R_k + a_0 + (t - 1) S + \frac{(t - 1) t}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof sketch (fully formalized in \texttt{ExponentialSlice.lean})]
+The construction proceeds in two clean perturbative stages:
+\begin{enumerate}
+  \item \textbf{Stage A (large $D$, $c_{\mathrm{new}} = 0$, $d_{\mathrm{new}} = -\sigma_2 e^{-D v_*}$):} For $D \to \infty$, the added term $d_{\mathrm{new}} e^{(A_{\max} + 1) u + D v} = -\sigma_2 e^{(A_{\max} + 1) u + D(v - v_*)}$ vanishes exponentially in $C^1$ on $\{v < v_*\}$, so all $R_k$ base roots persist (Lemma~\ref{lem:c1}) and stay below $v_*$. Near each active slice root $(u_q, v_*)$ ($q \in \mathcal{A}$), rescaling $v = v_* + s / D$ yields the triangular limit system $\bigl(F_1(e^u, e^{v_*}),\, F_2(e^u, e^{v_*}) - \sigma_2 e^{(A_{\max}+1)u + s}\bigr)$, whose simple root $s_q = \log(\sigma_2 F_2(e^{u_q}, e^{v_*})) - (A_{\max} + 1) u_q$ persists to a new nondegenerate root $(u^{(q)}, v^{(q)})$ with $v^{(q)} = v_* + O(1/D)$ ($+a_0$ roots). Fixing $D$ large enough, choose $v_{**} > v_*$ strictly above all $R_k + a_0$ roots and close enough to $v_*$ that the $S$ simple zeros of $u \mapsto F_1(e^u, e^{v_{**}})$ persist; because $D$ is large, the new term $d_{\mathrm{new}} e^{(A_{\max}+1)u + D v_{**}}$ dominates $F_2$ everywhere on $v = v_{**}$, giving $-\sigma_2 F_2(e^u, e^{v_{**}}) > 0$ across all $u$ in a compact interval containing those $S$ zeros and for all larger $u$.
+  \item \textbf{Stage B (tiny $c_{\mathrm{new}} = -\delta \cdot \mathrm{sgn}(c_{0, j_{\mathrm{lead}}})$, $\delta \to 0^+$):} For sufficiently small $\delta > 0$, all $R_k + a_0$ roots of the $(k+1)$-floor system persist and remain below $v_{**}$, all $S$ simple slice zeros on $v = v_{**}$ persist, and because $A_{\max} + 1$ strictly exceeds every previous $x$-exponent with coefficient opposite in sign to $c_{0, j_{\mathrm{lead}}}$, an $(S+1)$-st simple slice zero $u_{S+1} \gg 1$ is created at large $u$ by the Intermediate Value Theorem (with $F_1'(u_{S+1}) \neq 0$ since $e^{(A_{\max}+1)u}$ dominates all lower exponentials). Moreover, $-\sigma_2 F_2 > 0$ holds at all $S + 1$ slice zeros, making $\mathcal{A}' = \{1, \dots, S + 1\}$ fully active with sign $-\sigma_2$.
+\end{enumerate}
+\end{proof}
+
+\section{Entire Lower Half-Plane \texorpdfstring{$n > k \ge 2$}{n > k >= 2} (\texorpdfstring{$N_0(k) = k + 1$}{N\_0(k) = k + 1})}
+
+Applying Theorem~\ref{thm:slice} to the $5$-monomial base tower $(1, 3, 7)$ of $T_{11}$ (\texttt{Tower11.lean}, Section~\ref{sec:tower11}) immediately collapses the asymptotic threshold $N_0(k)$ from $O(k^2)$ to the exact linear bound $N_0(k) = k + 1$ (\texttt{Tower22Slice.lean}).
+
+\begin{proposition}[Slice Tower on $B(2,2) \ge 7$, \texttt{Tower22Slice.exists\_sliceTower22}]\label{prop:slice22}
+Applying the $\mathrm{GL}_2(\Z)$ transformation $\bigl(\begin{smallmatrix}-1 & 1 \\ -8 & 7\end{smallmatrix}\bigr)$ ($\det = 1$) and the row combination $F_1 \mapsto F_1 + \frac{101}{100} F_2$ to the $5$-monomial tower $(1, 3, 7)$ of $T_{11}$ yields a 2D slice tower with $A_{\max} = 4$, $v_* = \log 1400$ strictly above all $7$ base roots ($\max_q Y_q \approx 388.55 < 1400$), $S = 4$ simple slice roots (certified by sign changes at $X \in \{1, 2, \frac{71}{25}, 3, 4\}$ and Lemma~\ref{lem:rolle}), and $a_0 = 2$ active roots ($X > \frac{71}{25}$, where $F_2 < 0$).
+\end{proposition}
+
+Iterating Theorem~\ref{thm:slice} $t = k - 2$ times yields a 2D nested tower of codimension $k$ with exact floor counts
 \[
-  B(n, k) \;-\; \binom{n+k}{n} \;\ge\; \binom{n - 3 + k - 2}{k - 2} \;-\; O(n^{k-3}) \;=\; \frac{n^{k-2}}{(k-2)!} + O(n^{k-3}) \;>\; 0
+  R_0 = 1,\quad R_1 = 3,\quad R_2 = 7,\qquad R_j = \binom{j + 2}{2} - 1 \quad (3 \le j \le k),
 \]
-for all sufficiently large $n \ge N_0(k)$.
-\end{corollary}
+i.e., $(1, 3, 7, 9, 14, 20, 27, \dots)$: a $+1$ surplus at floor $j = 2$ and a constant $-1$ deficit at every floor $j \ge 3$!
 
-The single excess $7 > 6$ at floor $l = 2$ carries weight $\binom{m - 1 + k - 2}{k - 2} \sim \frac{n^{k-2}}{(k-2)!}$, whereas every higher floor $l \ge 3$ carries weight only $O(n^{k-3})$. Thus, even if floors $l \ge 3$ contribute only $7$ roots, the $l = 2$ excess strictly overwhelms all higher-floor deficits for all $n \ge N_0(k)$.
+\begin{theorem}[Half-Plane Dominance $n > k \ge 2$, \texttt{Tower22Slice.beats\_bihan\_n\_gt\_k}]\label{thm:halfplane}
+For every $k \ge 2$ and every $n > k$,
+\[
+  B(n, k) \;>\; \binom{n+k}{n}.
+\]
+\end{theorem}
 
-\section{Small-Exponent Infinite 2D Tower \texorpdfstring{$T_{11}$}{T\_11}}
+\begin{proof}
+Set $m = n - 2 \ge 1$ and lift the 2D slice tower above $m$ times via Theorem~\ref{thm:elevator}. By~\eqref{eq:iterated-sum} and \texttt{iterLiftCounts\_choose}, the excess over $\binom{n+k}{n}$ is exact:
+\[
+  R^{(m)}_k - \binom{n+k}{n} \;=\; \binom{m - 1 + k - 2}{k - 2} \;-\; \sum_{j=3}^{k} \binom{m - 1 + k - j}{k - j}.
+\]
+For $k = 2$, the sum is empty and the excess is $+1$. For $k \ge 3$, the hockey-stick identity evaluates the deficit sum in closed form:
+\[
+  \sum_{r=0}^{k-3} \binom{m - 1 + r}{r} \;=\; \binom{m + k - 3}{k - 3}.
+\]
+Both terms share the identical upper index $N = m + k - 3$, so by $(k - 2)\binom{N}{k-2} = m \binom{N}{k-3}$,
+\[
+  \binom{N}{k - 2} \;>\; \binom{N}{k - 3} \;\Longleftrightarrow\; m > k - 2 \;\Longleftrightarrow\; n > k. \qedhere
+\]
+\end{proof}
 
-To obtain explicit, closed-form bounds at small dimensions and across all $n \ge 2$ for $k = 2, 3, 4$ as well as diagonals $n = k = 2..6$, we construct a small-exponent symmetric-antisymmetric bivariate tower (\texttt{Tower11.lean}).
+\section{New World-Record Witness \texorpdfstring{$B(2, 3) \ge 14$}{B(2,3) >= 14}, Complete 2D/3D Coverage, and Upper Cone \texorpdfstring{$k \ge 3n$}{k >= 3n}}
 
+To achieve a \emph{strictly positive} surplus at every high floor $j \ge 4$ in dimension $2$ --- resolving Open Problem~1 ($B(2, 5) > 21$) and conquering both $n \in \{2, 3\}$ for all $k \ge 2$ and the upper linear cone $k \ge 3n$ --- we construct a new $6$-monomial symmetric-antisymmetric bivariate witness (\texttt{WitnessB23\_14.lean}) attaining $14$ nondegenerate positive roots (improving the previous record $13$).
+
+\subsection{The Explicit 6-Monomial Witness for \texorpdfstring{$B(2, 3) \ge 14 > 10$}{B(2,3) >= 14 > 10}}
+
+Define the $6$ exponent vectors and $3$ exact rational coefficients:
+\begin{align*}
+  e_0 &= (0, 0),\quad e_1 = (116, 0),\quad e_2 = (0, 116),\quad e_3 = (108, 108),\quad e_4 = (-653, 159),\quad e_5 = (159, -653),\\
+  p_1 &= -\frac{10\,964\,711}{500\,000\,000},\qquad w_0 = -\frac{1\,097\,628\,801}{1\,250\,000\,000},\qquad w_1 = -\frac{5\,041\,687\,523}{5\,000\,000\,000},
+\end{align*}
+and the bivariate system
+\begin{align*}
+  F_1(x, y) &= w_0 + (x^{116} + y^{116}) + w_1 x^{108} y^{108} + p_1(x^{-653} y^{159} + x^{159} y^{-653}) = 0,\\
+  F_2(x, y) &= (x^{116} - y^{116}) + (x^{-653} y^{159} - x^{159} y^{-653}) = 0.
+\end{align*}
+Setting $x = w u^{1/116}$, $y = w u^{-1/116}$ ($u > 1$), the antisymmetric equation $F_2 = 0$ solves explicitly to
+\[
+  w(u) = R_{14}(u)^{1/610}, \qquad R_{14}(u) = \frac{u^7 - u^{-7}}{u - u^{-1}} = 1 + \sum_{r=1}^{3} (u^{2r} + u^{-2r}) > 0.
+\]
+With $r_{14}(u) = R_{14}(u)^{1/305}$, the curve equation $w(u)^{494} F_1(x(u), y(u)) = 0$ reduces to
+\[
+  G_{14}(u) \;=\; R_{14}(u)(u + u^{-1}) + p_1(u^7 + u^{-7}) + w_0\, r_{14}(u)^{247} + w_1\, r_{14}(u)^{355} = 0,
+\]
+while on the diagonal $x = y = \sqrt{s}$ ($s > 0$), $F_1(\sqrt{s}, \sqrt{s}) = 0$ reduces to
+\[
+  D_{14}(s) \;=\; w_0 + 2 s^{58} + 2 p_1 s^{-247} + w_1 s^{108} = 0,
+\]
+with diagonal Jacobian determinant $-232\, s\, D'_{14}(s)\, s^{-247}\, (s^{305} - 7)$.
+
+\begin{theorem}[New World Record $B(2, 3) \ge 14$ and Nested Base Tower, \texttt{WitnessB23\_14.lean}]\label{thm:w14}
+The $6$-monomial system above forms a $2$-dimensional nested tower of codimension $3$ with exact floor counts $(1, 2, 0, 14)$:
+\begin{itemize}
+  \item Floor~$0$ ($3$ monomials): $1$ exact diagonal root $x = y = (-w_0/2)^{1/116}$;
+  \item Floor~$1$ ($4$ monomials): $2$ simple diagonal roots of $w_0 + 2 s^{58} + w_1 s^{108} = 0$;
+  \item Floor~$3$ ($6$ monomials): $6$ simple off-diagonal roots of $G_{14}(u) = 0$ on $u > 1$ ($12$ symmetric off-diagonal roots) \emph{plus} $2$ simple diagonal roots of $D_{14}(s) = 0$: $s_1 \approx 0.99748$ ($s_1^{305} < 7$) and $s_2 \approx 1.00640042905$ sitting just $9.63 \times 10^{-12}$ above the pitchfork threshold $7^{1/305}$ with certified $s_2^{305} > 7$, giving $14$ nondegenerate positive roots!
+\end{itemize}
+\end{theorem}
+
+\subsection{Slice Induction on \texorpdfstring{$W_{14}$}{W\_14}: \texorpdfstring{$B(2, k) \ge \binom{k+2}{2} + 2$}{B(2,k) >= C(k+2,2) + 2}, \texorpdfstring{$n = 3$}{n = 3}, and Cone \texorpdfstring{$k \ge 3n$}{k >= 3n}}
+
+\begin{proposition}[Slice Tower on $W_{14}$, \texttt{WitnessB23\_14.exists\_sliceTower\_B23\_14}]\label{prop:slice14}
+Applying the $\mathrm{GL}_2(\Z)$ transformation $\bigl(\begin{smallmatrix}0 & 1 \\ -1 & 16\end{smallmatrix}\bigr)$ ($\det = 1$) and the row combination $F_1 \mapsto F_1 + (-p_1 + \varepsilon) F_2$ (for a sufficiently small $\varepsilon > 0$) to the tower of Theorem~\ref{thm:w14} yields a 2D slice tower with $A_{\max} = 1891$, $v_* = \log(27/20)$ strictly above all $14$ base roots ($\max_q Y_q \approx 1.2914 < 1.35$), $S = 5$ simple slice roots (certified by sign changes and Lemma~\ref{lem:rolle}), and $a_0 = 3$ active roots (indices $0, 1, 3$, where $F_2 > 0$).
+\end{proposition}
+
+Iterating Theorem~\ref{thm:slice} $t = k - 3$ times produces a 2D nested tower of codimension $k$ with exact floor counts
+\[
+  (1,\; 2,\; 0,\; 14,\; 17,\; 23,\; 30,\; 38,\; 47,\; \dots), \qquad R_j = \binom{j + 2}{2} + 2 \quad (\forall j \ge 4).
+\]
+This immediately delivers:
+\begin{enumerate}
+  \item \textbf{Complete 2D coverage ($n = 2$, all $k \ge 2$):} $B(2, 4) \ge 17 > 15$, $B(2, 5) \ge 23 > 21$ (resolving Open Problem~1), $B(2, 6) \ge 30 > 28$, and $B(2, k) \ge \binom{k+2}{2} + 2$ for every $k \ge 4$.
+  \item \textbf{Complete 3D coverage ($n = 3$, all $k \ge 2$):} A single Elevator Lift (Theorem~\ref{thm:elevator}) sums the floors:
+  \[
+    \sum_{j=0}^{k} R_j \;=\; \binom{k + 3}{3} + (0 - 1 - 6 + 4) + 2(k - 3) \;=\; \binom{k + 3}{3} + (2k - 9) \qquad (\forall k \ge 5),
+  \]
+  giving $B(3, 5) \ge 57 > 56$, $B(3, 6) \ge 87 > 84$, $B(3, 7) \ge 125 > 120$, and together with $(3,2) \ge 11$, $(3,3) \ge 22$, $(3,4) \ge 36$, strict dominance for every $k \ge 2$.
+\end{enumerate}
+
+\begin{theorem}[Upper Linear Cone Dominance $k \ge 3n$, \texttt{WitnessB23\_14.beats\_bihan\_large\_k}]\label{thm:cone}
+For every $n \ge 2$ and every $k \ge 3n$,
+\[
+  B(n, k) \;>\; \binom{n+k}{n}.
+\]
+\end{theorem}
+
+\begin{proof}
+The case $n = 2$ is already covered for all $k \ge 2$. For $n \ge 3$, set $m = n - 2 \ge 1$ and lift the 2D slice tower of Proposition~\ref{prop:slice14} $m$ times via Theorem~\ref{thm:elevator}. Writing $w_j = \binom{m - 1 + k - j}{k - j}$, the floor-by-floor differences $R_j - \binom{j+2}{2}$ are $(0, -1, -6, +4, +2, +2, \dots, +2)$. Applying the hockey-stick identity to $\sum_{j=3}^k w_j = \binom{m + k - 3}{k - 3} =: C_0$ yields the exact excess
+\[
+  R^{(m)}_k - \binom{n+k}{n} \;=\; 2 C_0 + 2 w_3 - (w_1 + 6 w_2),
+\]
+where $w_1 = \binom{m+k-2}{k-1}$, $w_2 = \binom{m+k-3}{k-2}$, and $w_3 = \binom{m+k-4}{k-3}$. Using the three exact binomial ratio identities
+\[
+  (k - 2) w_2 = m C_0, \qquad (k - 1) w_1 = (m + k - 2) w_2, \qquad (m + k - 3) w_3 = m C_0,
+\]
+multiplying $2 C_0 + 2 w_3 > w_1 + 6 w_2$ by the positive denominator $(m + k - 3)(k - 1)(k - 2)$ and dividing by $C_0 > 0$ reduces it to the polynomial inequality
+\[
+  2(2m + k - 3)(k - 1)(k - 2) \;>\; \bigl((m + k - 2) + 6(k - 1)\bigr)\, m\, (m + k - 3).
+\]
+Substituting $k = 3n + r = 3m + 6 + r$ ($r \ge 0$), the difference between the left- and right-hand sides expands to the strictly positive polynomial
+\[
+  2m^3 + 28 m^2 r + 122 m^2 + 15 m r^2 + 125 m r + 260 m + 2 r^3 + 24 r^2 + 94 r + 120 \;>\; 0,
+\]
+completing the proof.
+\end{proof}
+
+\section{Small-Exponent Infinite Tower \texorpdfstring{$T_{11}$}{T\_11} and Origin-Spike \texorpdfstring{$B(3, 4) \ge 36$}{B(3,4) >= 36}}\label{sec:tower11}
+
+For fixed small codimensions $k \in \{2, 3, 4\}$ across all $n \ge 2$ and the five diagonals $n = k \in \{2, 3, 4, 5, 6\}$, we retain two complementary small-exponent constructions that produce sharp closed-form margins:
+
+\subsection{Small-Exponent Infinite 2D Tower \texorpdfstring{$T_{11}$}{T\_11} (\texttt{Tower11.lean})}
 Define the six base exponents (all entries $\le 37$) and three $4$-digit rational coefficients:
 \begin{align*}
   e_0 &= (4, 0),\quad e_1 = (0, 4),\quad e_2 = (-37, 5),\quad e_3 = (5, -37),\quad e_4 = (0, 0),\quad e_5 = (-14, -14),\\
   p_1 &= -\frac{10021}{10000},\qquad c_0 = -\frac{21389}{10000},\qquad p_2 = -\frac{261}{200},
 \end{align*}
-together with the infinite sequence of diagonal tail monomials $e_{6+j} = (2j + 6, 2j + 6)$ for $j \ge 0$, and the bivariate system
+with diagonal tail monomials $e_{6+j} = (2j + 6, 2j + 6)$ ($j \ge 0$) and alternating tiny coefficients $a_j$:
 \begin{align*}
   F_1(x, y) &= (x^4 + y^4) + p_1(x^{-37} y^5 + x^5 y^{-37}) + c_0 + p_2 x^{-14} y^{-14} + \sum_{j=0}^{m-1} a_j (xy)^{2j+6} = 0,\\
   F_2(x, y) &= (x^4 - y^4) + (x^{-37} y^5 - x^5 y^{-37}) = 0.
 \end{align*}
-Setting $x = w t$, $y = w / t$ with $t = \sqrt{u}$ ($u > 1$), the antisymmetric equation $F_2(x, y) = 0$ solves in closed form to
-\[
-  w(u) = R(u)^{1/36}, \qquad R(u) = \frac{u^{21} - u^{-21}}{u^2 - u^{-2}} = \frac{1 + \sum_{r=1}^{10} (u^{2r} + u^{-2r})}{u + u^{-1}} > 0.
-\]
-Letting $r(u) = R(u)^{1/9}$, the curve equation $r(u)^8 F_1(x(u), y(u)) = 0$ becomes the smooth $1$D function
-\[
-  G(u) \;=\; \underbrace{R(u)(u^2 + u^{-2}) + p_1(u^{21} + u^{-21})}_{H(u)} \;+\; c_0\, r(u)^8 \;+\; p_2\, r(u) \;+\; \sum_{j=0}^{m-1} a_j\, r(u)^{11 + j},
-\]
-while on the diagonal $x = y = s^{1/4}$ ($s > 0$), $s^7 F_1(s^{1/4}, s^{1/4}) = 0$ reduces to the univariate polynomial
-\[
-  D(s) \;=\; 2 s^9 + c_0 s^8 + p_2 s + 2 p_1 + \sum_{j=0}^{m-1} a_j s^{11+j}.
-\]
 
 \begin{theorem}[Small-Exponent Infinite Tower $T_{11}$, \texttt{Tower11.lean}]\label{thm:tower11}
-For every $m \ge 0$, there exist alternating-sign tail coefficients $a_0 > 0, a_1 < 0, a_2 > 0, \dots$ (with $|a_j|$ decreasing rapidly) such that the $(6 + m)$-monomial system above forms a $2$-dimensional nested tower with prefix root counts
+For every $m \ge 0$, there exist alternating-sign tail coefficients $a_0 > 0, a_1 < 0, a_2 > 0, \dots$ such that the $(6+m)$-monomial system above forms a $2$-dimensional nested tower with prefix root counts
 \[
   1 \;\to\; 3 \;\to\; 7 \;\to\; 11 \;\to\; 13 \;\to\; 16 \;\to\; 19 \;\to\; \cdots \;\to\; (13 + 3(m-1)) \quad (m \ge 1).
 \]
-Specifically:
-\begin{itemize}
-  \item Floor~$0$ ($3$ monomials, $k = 0$): $1$ exact closed-form root;
-  \item Floor~$1$ ($4$ monomials, $k = 1$): $1$ off-diagonal pair + $1$ diagonal root = $3$ roots;
-  \item Floor~$2$ ($5$ monomials, $k = 2$): $3$ off-diagonal pairs + $1$ diagonal root = $7$ roots (matching El~Hilany's $B(2,2) \ge 7 > 6$);
-  \item Floor~$3$ ($6$ monomials, $k = 3$): $5$ off-diagonal pairs + $1$ diagonal root = $11$ roots ($B(2,3) \ge 11 > 10$);
-  \item Floor~$4$ ($7$ monomials, $k = 4$, $a_0 > 0$): $+1$ new off-diagonal pair at large $u$ $\Rightarrow$ $13$ roots ($13 < 15$, still below $\binom{6}{2} = 15$);
-  \item Floor~$4 + j$ ($j \ge 1$, $m = 7 + j$ monomials, $k = 4 + j$, $(-1)^j a_j > 0$): $+1$ new off-diagonal pair at large $u$ \emph{and} $+1$ new diagonal root at large $s$ $\Rightarrow$ $+3$ roots at every step (e.g.\ $16$ roots at $m = 8$, $k = 5$, and $19$ roots at $m = 9$, $k = 6$).
-\end{itemize}
 \end{theorem}
 
-Applying Theorem~\ref{thm:elevator} iteratively to Theorem~\ref{thm:tower11} immediately yields:
+Lifting Theorem~\ref{thm:tower11} via Theorem~\ref{thm:elevator} yields:
 \begin{itemize}
-  \item For $k = 2$: $(1, 3, 7) \xmapsto{\text{lift } n-2} \binom{n+2}{2} + 1$ for all $n \ge 2$ (\texttt{beats\_bihan\_k2}), giving the new family $B(n, 2) \ge \binom{n+2}{2} + 1$ for every $n \ge 3$ ($11, 16, 22, 29, \dots$).
-  \item For $k = 3$: $(1, 3, 7, 11) \xmapsto{\text{lift } n-2} \binom{n+3}{3} + (n - 1)$ for all $n \ge 2$ (\texttt{beats\_bihan\_k3}), giving $11, 22, 38, 60, 89, \dots$.
-  \item For $k = 4$ and $n \ge 4$: $(1, 3, 7, 11, 13) \xmapsto{\text{lift } n-2} \binom{n+4}{4} + \frac{(n-3)(n+2)}{2} > \binom{n+4}{4}$, yielding $B(4, 4) \ge 73 > 70$, $B(5, 4) \ge 133 > 126$, $B(6, 4) \ge 222 > 210$, etc.
-  \item For diagonals $n = k = 5, 6$: lifting $(1, 3, 7, 11, 13, 16)$ three times gives $B(5, 5) \ge 257 > 252$, and lifting $(1, 3, 7, 11, 13, 16, 19)$ four times gives $B(6, 6) \ge 930 > 924$.
+  \item $B(n, 2) \ge \binom{n+2}{2} + 1$ for all $n \ge 2$ (\texttt{beats\_bihan\_k2});
+  \item $B(n, 3) \ge \binom{n+3}{3} + (n - 1)$ for all $n \ge 2$ (\texttt{beats\_bihan\_k3});
+  \item $B(n, 4) \ge \binom{n+4}{4} + \frac{(n-3)(n+2)}{2}$ for all $n \ge 4$ ($73, 133, 222, \dots$);
+  \item Diagonals $B(2,2)\ge 7$, $B(3,3)\ge 22$, $B(4,4)\ge 73$, $B(5,5)\ge 257$, and $B(6,6)\ge 930$.
 \end{itemize}
 
-\section{The Origin-Spike \texorpdfstring{$+3$}{+3}-Root Theorem: \texorpdfstring{$B(2, 4) \ge 16$}{B(2,4) >= 16} and \texorpdfstring{$B(3, 4) \ge 36$}{B(3,4) >= 36}}
-
-In codimension $k = 4$ ($m = 7$ monomials in dimension $n = 2$), the tower $T_{11}$ attains only $13 < 15 = \binom{6}{2}$ roots (its $16$-root floor $5$ uses $m = 8$ monomials, which is codimension $k = 5$). To exceed $\binom{6}{2} = 15$ with $m = 7$ monomials and simultaneously exceed $\binom{7}{3} = 35$ in dimension $3$ with $m = 8$ monomials, we start from the $6$-monomial bivariate witness (\texttt{WitnessB23.lean}, introduced in~\cite{Besevic2026Switch}) attaining $B(2, 3) \ge 13 > 10$:
+\subsection{Origin-Spike $+3$-Root Theorem for \texorpdfstring{$B(3, 4) \ge 36 > 35$}{B(3,4) >= 36 > 35} (\texttt{WitnessB23Tower.lean})}
+Notice that the $17$-root slice tower $(1, 2, 0, 14, 17)$ sums to $34 < 35$ in 3D because of its empty Floor~$2$. To settle $(n, k) = (3, 4)$, we start from the $6$-monomial witness of~\cite{Besevic2026Switch} (\texttt{WitnessB23.lean}) with prefix counts $(1, 3, 3, 13)$:
 \begin{align*}
-  F_1(x, y) &= (x^{20} + y^{20}) + p_1(x^{-87} y^{23} + x^{23} y^{-87}) + c_0 + p_2 x^{-40} y^{-40} = 0,\\
+  F_1(x, y) &= (x^{20} + y^{20}) + p_1(x^{-87} y^{23} + x^{23} y^{-87}) + c_0 + p_2 x^{-40} y^{-40} + p_3 x^{-2K} y^{-2K} = 0,\\
   F_2(x, y) &= (x^{20} - y^{20}) + (x^{-87} y^{23} - x^{23} y^{-87}) = 0,
 \end{align*}
-with exact $7$-digit rational coefficients
-\[
-  p_1 = -\frac{5016667}{5000000},\qquad c_0 = -\frac{872683}{400000},\qquad p_2 = -\frac{3449251}{2500000}.
-\]
-Along the curve $x = w(u) u^{1/10}$, $y = w(u) u^{-1/10}$ ($u > 1$), we have $w(u) = R_{13}(u)^{1/84}$ where $R_{13}(u) = (u^{11} - u^{-11})/(u^2 - u^{-2}) > 0$ and $r_{13}(u) = R_{13}(u)^{1/21}$. On $(1, 3)$, the reduced function $G_{13}(u) = r_{13}(u)^{20} F_1(x(u), y(u))$ has $6$ simple zeros ($12$ off-diagonal roots), and the diagonal polynomial
-\[
-  P_{\mathrm{diag}}(z) \;=\; 2 z^{25} + c_0 z^{20} + 2 p_1 z^4 + p_2 \qquad (z = w^4)
-\]
-has $1$ simple root $z_{\mathrm{old}} \in (203281/187431, 3/2)$, for a total of $13$ nondegenerate positive roots.
-
-The key geometric observation is that at $u = 1$, $r_{13}(1) = (11/2)^{1/21} \approx 1.0845644529888$ satisfies two simultaneous strict inequalities:
-\[
-  G_{13}(1) \;=\; P_{\mathrm{diag}}(r_{13}(1)) \;<\; 0 \qquad\text{and}\qquad r_{13}(1) \;<\; z_{\mathrm{old}}.
-\]
-Moreover, $r_{13}(u)$ attains its strict global minimum on $[1, \infty)$ at $u = 1$ with quadratic growth $r_{13}(u)/r_{13}(1) - 1 = \Theta((u-1)^2)$.
-
-Now append a \emph{single} steep negative diagonal monomial $p_3\, x^{-2K} y^{-2K}$ ($m = 7$, codimension $k = 4$) to $F_1$ with
-\[
-  p_3 \;=\; 2\,(-G_{13}(1))\, r_{13}(1)^{K - 20} \;>\; 0 \qquad (K \gg 1).
-\]
-This adds the positive spike $\Delta_G(K, u) = 2(-G_{13}(1)) \bigl(r_{13}(1) / r_{13}(u)\bigr)^{K - 20}$ to $G_{13}(u)$ and $\Delta_P(K, z) = 2(-G_{13}(1)) (r_{13}(1)/z)^{K - 20}$ to $P_{\mathrm{diag}}(z)$:
-\begin{enumerate}
-  \item \textbf{At $u = 1$ (and $z = r_{13}(1)$):} $G_{13}(1) + \Delta_G(K, 1) = -G_{13}(1) > 0$, flipping the sign from negative to positive.
-  \item \textbf{New off-diagonal pair near $u = 1$:} Just above $u = 1$, $\Delta_G(K, u)$ decays exponentially to $0$, forcing a new simple zero $u_{\mathrm{new}} \in (1, u_{\mathrm{mid}})$ ($+2$ roots).
-  \item \textbf{New diagonal root near $r_{13}(1)$:} Between $r_{13}(1)$ and $z_{\mathrm{mid}} = 203281/187431 < z_{\mathrm{old}}$, $P_{\mathrm{diag}}(z_{\mathrm{mid}}) + \Delta_P(K, z_{\mathrm{mid}}) < 0$ for large $K$, forcing a new simple diagonal root $z_{\mathrm{new}} \in (r_{13}(1), z_{\mathrm{mid}})$ ($+1$ root) while $z_{\mathrm{old}} \in (z_{\mathrm{mid}}, 3/2)$ persists.
-  \item \textbf{Persistence of all $6$ existing off-diagonal pairs:} On $[u_{\mathrm{mid}}, 3]$, both $\Delta_G(K, u)$ and $\Delta'_G(K, u)$ decay uniformly to $0$ exponentially in $K$, so all $6$ simple zeros persist ($12$ roots).
-\end{enumerate}
+with $p_1 = -\frac{5016667}{5000000}$, $c_0 = -\frac{872683}{400000}$, $p_2 = -\frac{3449251}{2500000}$, and $p_3 = 2(-G_{13}(1)) r_{13}(1)^{K - 20} > 0$ ($K \gg 1$). At $u = 1$, $r_{13}(u)$ attains its strict global minimum with $G_{13}(1) = P_{\mathrm{diag}}(r_{13}(1)) < 0$ and $r_{13}(1) < z_{\mathrm{old}}$; adding the steep negative diagonal spike $p_3(xy)^{-2K}$ flips the sign at $u = 1$ and creates $3$ new roots simultaneously ($1$ off-diagonal pair near $u = 1$ plus $1$ diagonal root near $r_{13}(1)$) while preserving all $13$ existing roots.
 
 \begin{theorem}[Origin-Spike Tower $T_{16}$, \texttt{WitnessB23Tower.lean}]\label{thm:spike}
-For sufficiently large $K \in \N$, the $7$-monomial system above forms a $2$-dimensional nested tower of codimension $k = 4$ with prefix root counts
-\[
-  1 \;\to\; 3 \;\to\; 3 \;\to\; 13 \;\to\; 16.
-\]
-Consequently, $B(2, 4) \ge 16 > 15$, and a single application of the Universal Nested Elevator Lift (Theorem~\ref{thm:elevator}) gives
+For sufficiently large $K \in \N$, the $7$-monomial system above forms a $2$-dimensional nested tower with floor counts $(1, 3, 3, 13, 16)$. A single Elevator Lift (Theorem~\ref{thm:elevator}) yields
 \[
   B(3, 4) \;\ge\; 1 + 3 + 3 + 13 + 16 \;=\; 36 \;>\; 35.
 \]
 \end{theorem}
 
-Together with Theorem~\ref{thm:tower11} for $n \ge 4$, Theorem~\ref{thm:spike} completes the proof that $B(n, 4) > \binom{n+4}{4}$ for \emph{every} $n \ge 2$.
+Combined with $B(2, 4) \ge 17 > 15$ (Proposition~\ref{prop:slice14}) and Theorem~\ref{thm:tower11} for $n \ge 4$, this proves $B(n, 4) > \binom{n+4}{4}$ for \emph{every} $n \ge 2$ (\texttt{beats\_bihan\_k4\_all\_n}).
 
 \section{Formal Verification in Lean~4, CI, and 500-Digit Certification}
 
 \subsection{Pure Lean~4.36.0 Formalization and Automated CI}
-All proofs are formalized in Lean~4.36.0 with Mathlib in the public repository \url{https://github.com/ivan-fr/fewnomial-elevator-lift} ($12\,341$ lines across $9$ modules, $6\,634$ build jobs) and automatically verified on every push by GitHub Actions (\texttt{.github/workflows/ci.yml}). Running
+All proofs are formalized in Lean~4.36.0 with Mathlib in the public repository \url{https://github.com/ivan-fr/fewnomial-elevator-lift} ($18\,596$ lines across $12$ modules, $6\,640$ build jobs) and automatically verified on every push by GitHub Actions (\texttt{.github/workflows/ci.yml}):
+\begin{itemize}
+  \item \texttt{PrimalSystem.lean} ($592$ lines), \texttt{RootPersistence.lean} ($514$ lines), \texttt{SymmetricReduction.lean} ($179$ lines);
+  \item \texttt{NestedTower.lean} ($3\,443$ lines): Universal Nested Elevator Lift and iterated Pascal convolution;
+  \item \texttt{ExponentialSlice.lean} ($2\,161$ lines): 2D Exponential-Step Slice Induction and Rolle--Descartes simplicity;
+  \item \texttt{Tower11.lean} ($3\,513$ lines), \texttt{Tower22Slice.lean} ($785$ lines): $T_{11}$ and the half-plane $n > k \ge 2$;
+  \item \texttt{WitnessB23.lean} ($1\,292$ lines), \texttt{WitnessB23Tower.lean} ($1\,986$ lines): Origin-Spike and $B(3, 4) \ge 36$;
+  \item \texttt{WitnessB23\_14.lean} ($3\,764$ lines): $B(2, 3) \ge 14$, slice induction $B(2, k) \ge \binom{k+2}{2} + 2$, $n = 3$, and cone $k \ge 3n$;
+  \item \texttt{MainRecords.lean} ($308$ lines), \texttt{Audit.lean} ($48$ lines): all headline theorems and axiom audit.
+\end{itemize}
+Running
 \begin{verbatim}
-cd lean && lake exe cache get && lake build && lake env lean FewnomialElevator/Audit.lean
+cd lean && lake exe cache get && lake build
+lake env lean FewnomialElevator/Audit.lean
 \end{verbatim}
-verifies that all $19$ core and headline theorems depend \emph{exclusively} on the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, with zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}.
+verifies that all $37$ core and headline theorems depend \emph{exclusively} on the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, with zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}.
 
 \subsection{Independent 500-Digit Primal Multivariate Verification}
-To provide an independent numerical cross-check directly on the primal multivariate Laurent equations $F(x) = 0$ (without assuming symmetry during final certification), the standalone script \texttt{scripts/verify\_260digits.py} (also executed in CI) certifies all $15$ explicit systems in $500$-digit \texttt{mpmath} arithmetic. Every root passes positivity ($x_i > 0$), residual $< 10^{-259}$, nonvanishing log-Jacobian determinant, and strict pairwise separation (Table~\ref{tab:num}).
+To provide an independent numerical cross-check directly on the primal multivariate Laurent equations $F(x) = 0$ (never assuming symmetry during final certification), the standalone script \texttt{scripts/verify\_260digits.py} (executed in CI) certifies $22$ explicit multivariate systems in $500$-digit \texttt{mpmath} arithmetic. Every root passes positivity ($x_i > 0$), residual $< 10^{-259}$, nonvanishing log-Jacobian determinant, and strict pairwise separation (Table~\ref{tab:num}).
 
 \begin{table}[ht]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Certified Primal System & $(n, m)$ & Roots & Max Residual & $\min |\det J_{\log}|$ \\
 \midrule
-$T_{11}$ Floors 0--3 ($k = 0\text{--}3$; $B(2,2)\ge 7$, $B(2,3)\ge 11$) & $(2, 3\text{--}6)$ & $1, 3, 7, 11$ & $\le 1.09 \times 10^{-498}$ & $\ge 0.1485$ \\
-$T_{11}$ Floors 4--6 ($k = 4\text{--}6$; tail $(6,6),(8,8),(10,10)$) & $(2, 7\text{--}9)$ & $13, 16, 19$ & $\le 1.09 \times 10^{-411}$ & $\ge 0.1485$ \\
-$T_{16}$ Floors 0--3 ($k = 0\text{--}3$; $B(2,3) \ge 13$) & $(2, 3\text{--}6)$ & $1, 3, 3, 13$ & $\le 2.25 \times 10^{-497}$ & $\ge 9.67 \times 10^{-6}$ \\
-$T_{16}$ Floor 4 ($k = 4$; $B(2,4) \ge 16$, $K = 5 \times 10^{10}$) & $(2, 7)$ & $\mathbf{16}$ & $2.39 \times 10^{-489}$ & $5.77 \times 10^{-6}$ \\
-3D Elevator Lift $B(3, 2) \ge 11 > 10$ ($k = 2$) & $(3, 6)$ & $\mathbf{11}$ & $8.19 \times 10^{-272}$ & $2.75 \times 10^{5}$ \\
-3D Elevator Lift $B(3, 3) \ge 22 > 20$ ($k = 3$) & $(3, 7)$ & $\mathbf{22}$ & $1.49 \times 10^{-259}$ & $2.75 \times 10^{5}$ \\
-3D Elevator Lift $B(3, 4) \ge 36 > 35$ ($k = 4$) & $(3, 8)$ & $\mathbf{36}$ & $1.05 \times 10^{-268}$ (rel.) & $0.6977$ (scaled) \\
+$T_{11}$ Floors 0--3 ($B(2,2)\ge 7$, $B(2,3)\ge 11$) & $(2, 3\text{--}6)$ & $1, 3, 7, 11$ & $\le 1.09 \times 10^{-498}$ & $\ge 0.1485$ \\
+$T_{11}$ Floors 4--6 (tail $(6,6),(8,8),(10,10)$) & $(2, 7\text{--}9)$ & $13, 16, 19$ & $\le 1.09 \times 10^{-411}$ & $\ge 0.1485$ \\
+$T_{16}$ Floors 0--4 ($B(2,3)\ge 13$, $B(2,4)\ge 16$) & $(2, 3\text{--}7)$ & $1, 3, 3, 13, 16$ & $\le 2.39 \times 10^{-489}$ & $\ge 5.77 \times 10^{-6}$ \\
+3D Elevator Lifts $B(3, 2) \ge 11$, $B(3, 3) \ge 22$ & $(3, 6\text{--}7)$ & $\mathbf{11, 22}$ & $\le 1.49 \times 10^{-259}$ & $\ge 2.75 \times 10^{5}$ \\
+3D Elevator Lift $B(3, 4) \ge 36 > 35$ & $(3, 8)$ & $\mathbf{36}$ & $1.05 \times 10^{-268}$ (rel.) & $0.6977$ (scaled) \\
+$W_{14}$ Floors 0, 1, 3 ($B(2,3) \ge 14 > 10$) & $(2, 3,4,6)$ & $1, 2, \mathbf{14}$ & $\le 3.69 \times 10^{-498}$ & $\ge 4.58 \times 10^{-5}$ \\
+Slice Step 1 on $W_{14}$ ($B(2, 4) \ge 17 > 15$) & $(2, 7)$ & $\mathbf{17}$ & $1.14 \times 10^{-317}$ (rel.) & $2.39 \times 10^{-6}$ \\
+Slice Step 2 on $W_{14}$ ($B(2, 5) \ge 23 > 21$) & $(2, 8)$ & $\mathbf{23}$ & $1.14 \times 10^{-317}$ (rel.) & $2.39 \times 10^{-6}$ \\
+3D Elevator Lift $B(3, 5) \ge 57 > 56$ & $(3, 9)$ & $\mathbf{57}$ & $4.92 \times 10^{-269}$ (rel.) & $1477$ (scaled) \\
+\texttt{Tower22Slice} Step 1 ($Y = 1400$ slice) & $(2, 6)$ & $9$ & $2.90 \times 10^{-345}$ (rel.) & $0.0100$ (scaled) \\
 \bottomrule
 \end{tabular}
-\caption{Independent $500$-digit primal verification results produced by \texttt{scripts/verify\_260digits.py}.}
+\caption{Independent $500$-digit primal verification results produced by \texttt{scripts/verify\_260digits.py} across all $22$ explicit multivariate systems.}
 \label{tab:num}
 \end{table}
 
 \section{Discussion and Open Problems}
 
-Our results show that $\binom{n+k}{n}$ is strictly exceeded in every codimension $k \ge 2$ for sufficiently large $n$ and for all $n \ge 2$ when $k \in \{2, 3, 4\}$. Two natural open directions remain:
+We have shown that Bihan's binomial bound $\binom{n+k}{n}$ is strictly exceeded for all $(n, k)$ with $n \in \{2, 3\}$ ($k \ge 2$), all $k \in \{2, 3, 4\}$ ($n \ge 2$), five consecutive diagonals $n = k \in \{2, 3, 4, 5, 6\}$, the entire lower half-plane $n > k \ge 2$, and the entire upper linear cone $k \ge 3n$ ($n \ge 2$). Two concrete open questions remain:
 \begin{enumerate}
-  \item \textbf{Small-dimension high-codimension records:} Does $B(2, 5) > \binom{7}{2} = 21$ hold? Combining a deeper origin-spike or multi-spike cascade with higher-order bivariate symmetry could settle $(2, 5)$ and lift it to all $n \ge 2$ for $k = 5$.
-  \item \textbf{Leading-order growth:} For fixed $k$, our iterated lift improves $\binom{n+k}{n}$ by $\Theta(n^{k-2})$ while preserving the leading term $n^k / k!$. Constructing a base tower with a larger asymptotic excess or nonlinear multiplicative lifting could improve the leading constant itself.
+  \item \textbf{Closing the narrow wedge $n \le k < 3n$ ($n \ge 4$):} The only pairs $(n, k)$ ($n \ge 2, k \ge 2$) not yet proved to beat $\binom{n+k}{n}$ lie in the wedge $n \le k < 3n$ for $n \ge 4$, with $n = k \in \{4, 5, 6\}$ already settled (the smallest open pair is $(n, k) = (4, 5)$, where $\binom{9}{4} = 126$). Finding a bivariate slice tower with floor counts $(1, 3, 7, \ge 12, \dots)$ --- combining a non-empty Floor~$2$ ($R_2 = 7$) with a slice step reaching $R_3 \ge 12$ and $S \ge 5$ --- would simultaneously eliminate all lower-floor deficits and prove $B(n, k) > \binom{n+k}{n}$ for \emph{every} $n \ge 2, k \ge 2$ at once!
+  \item \textbf{Leading-order growth:} For fixed $k$, our iterated lift improves $\binom{n+k}{n}$ by $\Theta(n^{k-2})$ while preserving the leading term $n^k / k!$; for fixed $n = 2$, our slice induction improves $\binom{k+2}{2}$ by $+2$ while preserving $\frac{1}{2} k^2$. Achieving a strictly larger leading constant in either $n$ or $k$ remains open.
 \end{enumerate}
 
 \begin{thebibliography}{10}

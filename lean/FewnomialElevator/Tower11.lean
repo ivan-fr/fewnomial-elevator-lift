@@ -1746,6 +1746,329 @@ noncomputable def tower22_base : NestedTower 2 2 ![1, 3, 7] := by
   exact ⟨hr.1, fun i => by rw [hsame i]; exact hr.2.1 i,
     fun v hv => hr.2.2 v (fun i => by have hi := hv i; simp_rw [hsame_ld i] at hi; exact hi)⟩
 
+/-- Explicit upper bound `x^(-8) * y^7 < 1400` on the 7 top-floor roots of `tower22_base`. -/
+lemma tower22_base_top_roots_ybound :
+    ∃ roots : Fin 7 → (Fin 2 → ℝ),
+      Function.Injective roots ∧
+      (∀ q, IsNondegenPosLaurentRoot
+        (towerPrefixSys tower22_base.exps tower22_base.coeffs ⟨2, Nat.lt_succ_self 2⟩) (roots q)) ∧
+      (∀ q, (roots q 0) ^ (-8 : ℤ) * (roots q 1) ^ (7 : ℤ) < 1400) := by
+  obtain ⟨u1, hu1, hG1, hGp1⟩ := floor2_root1
+  obtain ⟨u2, hu2, hG2, hGp2⟩ := floor2_root2
+  obtain ⟨u3, hu3, hG3, hGp3⟩ := floor2_root3
+  have hdiag : ∃ s ∈ Set.Ioo ((6 : ℝ) / 5) (129 / 100),
+      D_gen c0 0 Fin.elim0 s = 0 ∧ D_gen' c0 0 Fin.elim0 s ≠ 0 := by
+    refine exists_root_of_sign_change_and_deriv_pos (by norm_num)
+      (fun s _ => (hasDerivAt_D_gen c0 0 Fin.elim0 s).continuousAt.continuousWithinAt)
+      (by unfold D_gen c0 p1; simp only [Fin.sum_univ_zero]; norm_num)
+      (by unfold D_gen c0 p1; simp only [Fin.sum_univ_zero]; norm_num) ?_
+    intro s hs
+    unfold D_gen' c0; simp only [Fin.sum_univ_zero, add_zero]
+    have hs0 : 0 < s := by linarith [hs.1]
+    have hfac : 18 * s ^ (8 : ℕ) + 8 * (-(21389 : ℝ) / 10000) * s ^ (7 : ℕ) =
+        s ^ (7 : ℕ) * (18 * s - 8 * 21389 / 10000) := by ring
+    rw [hfac]
+    exact mul_pos (pow_pos hs0 7) (by linarith [hs.1])
+  obtain ⟨sd, hsd, hDd, hDpd⟩ := hdiag
+  have hsd9 : sd ^ (9 : ℕ) ≠ 21 / 2 := by
+    have hlt : sd ^ (9 : ℕ) < (129 / 100 : ℝ) ^ (9 : ℕ) :=
+      pow_lt_pow_left₀ hsd.2 (by linarith [hsd.1]) (by norm_num)
+    have hnum : (129 / 100 : ℝ) ^ (9 : ℕ) < 21 / 2 := by norm_num
+    linarith
+  let u_pts : Fin 3 → ℝ := ![u1, u2, u3]
+  let roots : Fin 7 → (Fin 2 → ℝ) := fun q =>
+    if h1 : q.val < 3 then
+      let u := u_pts ⟨q.val, h1⟩
+      ![w_u u * t_u u, w_u u / t_u u]
+    else if h2 : q.val < 6 then
+      let u := u_pts ⟨q.val - 3, by omega⟩
+      ![w_u u / t_u u, w_u u * t_u u]
+    else
+      ![sd ^ ((1 : ℝ) / 4), sd ^ ((1 : ℝ) / 4)]
+  -- Show `w_u u > 1` for all `u > 1`
+  have hw_gt1 : ∀ u : ℝ, 1 < u → 1 < w_u u := by
+    intro u hu
+    have hu0 : 0 < u := by linarith
+    have hR : 1 < R_u u := by
+      unfold R_u S20 C_u
+      have hC : 0 < u + u⁻¹ := by positivity
+      rw [lt_div_iff₀ hC]
+      have h1 : u + u⁻¹ ≤ u ^ (2 : ℤ) + u ^ (-2 : ℤ) := by
+        have hpos : 0 ≤ (u - 1) ^ 2 * (u ^ 2 + u + 1) / u ^ 2 := by positivity
+        have hid : (u ^ (2 : ℤ) + u ^ (-2 : ℤ)) - (u + u⁻¹) =
+            (u - 1) ^ 2 * (u ^ 2 + u + 1) / u ^ 2 := by
+          rw [zpow_two, zpow_neg, zpow_two]; field_simp [ne_of_gt hu0]; ring
+        linarith
+      have hp : ∀ n : ℤ, 0 < u ^ n := fun n => zpow_pos hu0 n
+      linarith [hp 4, hp (-4), hp 6, hp (-6), hp 8, hp (-8), hp 10, hp (-10),
+        hp 12, hp (-12), hp 14, hp (-14), hp 16, hp (-16), hp 18, hp (-18), hp 20, hp (-20)]
+    unfold w_u
+    exact Real.one_lt_rpow hR (by norm_num)
+  have hu_bounds : ∀ i : Fin 3, 1 < u_pts i ∧ u_pts i < 236 / 100 := by
+    intro i; fin_cases i <;> dsimp [u_pts] <;> constructor <;> linarith [hu1.1, hu1.2, hu2.1, hu2.2, hu3.1, hu3.2]
+  -- Reuse `assemble_sym_roots` structure: wait, `assemble_sym_roots` is existential, so check directly via `offdiag_root_valid` / `diag_root_valid`!
+  -- Actually even cleaner: prove `x^(-8) * y^7 < 1400` for our explicit `roots`, and validate `roots` using the exact same lemmas!
+  have hvalid0 : ∀ q : Fin 7,
+      IsNondegenPosLaurentRoot (towerPrefixSys (towerExps 0) (towerCoeffs Fin.elim0) ⟨2, by omega⟩) (roots q) := by
+    intro q
+    by_cases h1 : q.val < 3
+    · simp only [roots, h1, ↓reduceDIte]
+      set u := u_pts ⟨q.val, h1⟩
+      have hu1' : 1 < u := (hu_bounds ⟨q.val, h1⟩).1
+      have hu0 : 0 < u := lt_trans zero_lt_one hu1'
+      have hok : G_gen c0 0 Fin.elim0 u = 0 ∧ G_gen' c0 0 Fin.elim0 u ≠ 0 := by
+        fin_cases q <;> simp at h1 <;> dsimp [u, u_pts]
+        · exact ⟨hG1, hGp1⟩
+        · exact ⟨hG2, hGp2⟩
+        · exact ⟨hG3, hGp3⟩
+      have hF1 : F1_gen c0 0 Fin.elim0 (w_u u * t_u u) (w_u u / t_u u) = 0 := by
+        have h := F1_gen_curve_eq c0 0 Fin.elim0 hu0
+        rw [hok.1] at h
+        exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero 8 (ne_of_gt (r_u_pos hu0)))
+      have hF2 := F2_sym_curve_eq_zero hu0
+      have hD := det_ne_zero_of_G_gen_deriv c0 0 Fin.elim0 hu1' hok.1 hok.2
+      obtain ⟨he0, he1, hl11, hl12, hl21, hl22⟩ := prefixSys_eval_ge1 (m := 0) (r := 0) le_rfl Fin.elim0 ⟨2, by omega⟩ c0 0
+        (Or.inr (Or.inl ⟨rfl, rfl, rfl, rfl⟩)) (w_u u * t_u u) (w_u u / t_u u)
+      have ha0 : (fun j : Fin 0 => (Fin.elim0 : Fin 0 → ℝ) ⟨j.val, by omega⟩) = Fin.elim0 := funext fun j => Fin.elim0 j
+      rw [ha0] at he0 hl11 hl12
+      exact isNondegenPosLaurentRoot_two_of_det_ne_zero _ _ (mul_pos (w_u_pos hu0) (t_u_pos hu0))
+        (div_pos (w_u_pos hu0) (t_u_pos hu0)) (by rw [he0, hF1]) (by rw [he1, hF2])
+        (by rw [hl11, hl12, hl21, hl22]; exact hD)
+    · by_cases h2 : q.val < 6
+      · simp only [roots, h1, h2, ↓reduceDIte]
+        set u := u_pts ⟨q.val - 3, by omega⟩
+        have hu1' : 1 < u := (hu_bounds ⟨q.val - 3, by omega⟩).1
+        have hu0 : 0 < u := lt_trans zero_lt_one hu1'
+        have hok : G_gen c0 0 Fin.elim0 u = 0 ∧ G_gen' c0 0 Fin.elim0 u ≠ 0 := by
+          fin_cases q <;> simp at h1 h2 <;> dsimp [u, u_pts]
+          · exact ⟨hG1, hGp1⟩
+          · exact ⟨hG2, hGp2⟩
+          · exact ⟨hG3, hGp3⟩
+        have hF1 : F1_gen c0 0 Fin.elim0 (w_u u * t_u u) (w_u u / t_u u) = 0 := by
+          have h := F1_gen_curve_eq c0 0 Fin.elim0 hu0
+          rw [hok.1] at h
+          exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero 8 (ne_of_gt (r_u_pos hu0)))
+        have hF2 := F2_sym_curve_eq_zero hu0
+        have hD := det_ne_zero_of_G_gen_deriv c0 0 Fin.elim0 hu1' hok.1 hok.2
+        obtain ⟨he0, he1, hl11, hl12, hl21, hl22⟩ := prefixSys_eval_ge1 (m := 0) (r := 0) le_rfl Fin.elim0 ⟨2, by omega⟩ c0 0
+          (Or.inr (Or.inl ⟨rfl, rfl, rfl, rfl⟩)) (w_u u / t_u u) (w_u u * t_u u)
+        have ha0 : (fun j : Fin 0 => (Fin.elim0 : Fin 0 → ℝ) ⟨j.val, by omega⟩) = Fin.elim0 := funext fun j => Fin.elim0 j
+        rw [ha0] at he0 hl11 hl12
+        exact isNondegenPosLaurentRoot_two_of_det_ne_zero _ _ (div_pos (w_u_pos hu0) (t_u_pos hu0))
+          (mul_pos (w_u_pos hu0) (t_u_pos hu0))
+          (by rw [he0, F1_gen_swap, hF1]) (by rw [he1, F2_sym_swap, hF2, neg_zero])
+          (by rw [hl11, hl12, hl21, hl22, det_gen_swap]; exact hD)
+      · simp only [roots, h1, h2, ↓reduceDIte]
+        obtain ⟨hw0, hF1, hF2, hD⟩ := diag_to_F_and_det c0 0 Fin.elim0 (by linarith [hsd.1]) hsd9 hDd hDpd
+        obtain ⟨he0, he1, hl11, hl12, hl21, hl22⟩ := prefixSys_eval_ge1 (m := 0) (r := 0) le_rfl Fin.elim0 ⟨2, by omega⟩ c0 0
+          (Or.inr (Or.inl ⟨rfl, rfl, rfl, rfl⟩)) (sd ^ ((1 : ℝ) / 4)) (sd ^ ((1 : ℝ) / 4))
+        have ha0 : (fun j : Fin 0 => (Fin.elim0 : Fin 0 → ℝ) ⟨j.val, by omega⟩) = Fin.elim0 := funext fun j => Fin.elim0 j
+        rw [ha0] at he0 hl11 hl12
+        exact isNondegenPosLaurentRoot_two_of_det_ne_zero _ _ hw0 hw0
+          (by rw [he0, hF1]) (by rw [he1, hF2]) (by rw [hl11, hl12, hl21, hl22]; exact hD)
+  have hinj : Function.Injective roots := by
+    intro a b hab
+    have h0 := congrFun hab 0
+    have h1 := congrFun hab 1
+    have hu_mono : StrictMono u_pts := by
+      rw [Fin.strictMono_iff_lt_succ]; intro i; fin_cases i <;> dsimp [u_pts] <;> linarith [hu1.2, hu2.1, hu2.2, hu3.1]
+    have hratio : ∀ u : ℝ, 1 < u → (w_u u * t_u u) / (w_u u / t_u u) = u := by
+      intro u hu
+      have hw : 0 < w_u u := lt_trans zero_lt_one (hw_gt1 u hu)
+      have ht : 0 < t_u u := Real.rpow_pos_of_pos (by linarith) _
+      have ht2 : t_u u * t_u u = u := by unfold t_u; rw [← Real.rpow_add (by linarith)]; norm_num
+      field_simp [ne_of_gt hw, ne_of_gt ht]
+      linarith
+    have hratio_sw : ∀ u : ℝ, 1 < u → (w_u u / t_u u) / (w_u u * t_u u) = u⁻¹ := by
+      intro u hu
+      have hw : 0 < w_u u := lt_trans zero_lt_one (hw_gt1 u hu)
+      have ht : 0 < t_u u := Real.rpow_pos_of_pos (by linarith) _
+      have ht2 : t_u u * t_u u = u := by unfold t_u; rw [← Real.rpow_add (by linarith)]; norm_num
+      field_simp [ne_of_gt hw, ne_of_gt ht, ne_of_gt (by linarith : 0 < u)]
+      linarith
+    by_cases ha1 : a.val < 3 <;> by_cases hb1 : b.val < 3
+    · simp only [roots, ha1, hb1, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+      have hr : u_pts ⟨a.val, ha1⟩ = u_pts ⟨b.val, hb1⟩ := by
+        rw [← hratio _ (hu_bounds ⟨a.val, ha1⟩).1, ← hratio _ (hu_bounds ⟨b.val, hb1⟩).1, h0, h1]
+      have hfin := hu_mono.injective hr
+      exact Fin.ext (by have := congrArg Fin.val hfin; exact this)
+    · by_cases hb2 : b.val < 6
+      · simp only [roots, ha1, hb1, hb2, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+        have hgt : 1 < (w_u (u_pts ⟨a.val, ha1⟩) * t_u (u_pts ⟨a.val, ha1⟩)) / (w_u (u_pts ⟨a.val, ha1⟩) / t_u (u_pts ⟨a.val, ha1⟩)) := by
+          rw [hratio _ (hu_bounds _).1]; exact (hu_bounds _).1
+        have hlt : (w_u (u_pts ⟨b.val - 3, by omega⟩) / t_u (u_pts ⟨b.val - 3, by omega⟩)) /
+            (w_u (u_pts ⟨b.val - 3, by omega⟩) * t_u (u_pts ⟨b.val - 3, by omega⟩)) < 1 := by
+          rw [hratio_sw _ (hu_bounds _).1]; exact inv_lt_one_of_one_lt₀ (hu_bounds _).1
+        rw [h0, h1] at hgt; linarith
+      · simp only [roots, ha1, hb1, hb2, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+        have hgt : 1 < (w_u (u_pts ⟨a.val, ha1⟩) * t_u (u_pts ⟨a.val, ha1⟩)) / (w_u (u_pts ⟨a.val, ha1⟩) / t_u (u_pts ⟨a.val, ha1⟩)) := by
+          rw [hratio _ (hu_bounds _).1]; exact (hu_bounds _).1
+        rw [h0, h1, div_self (ne_of_gt (Real.rpow_pos_of_pos (by linarith [hsd.1]) _))] at hgt; linarith
+    · by_cases ha2 : a.val < 6
+      · simp only [roots, ha1, ha2, hb1, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+        have hgt : 1 < (w_u (u_pts ⟨b.val, hb1⟩) * t_u (u_pts ⟨b.val, hb1⟩)) / (w_u (u_pts ⟨b.val, hb1⟩) / t_u (u_pts ⟨b.val, hb1⟩)) := by
+          rw [hratio _ (hu_bounds _).1]; exact (hu_bounds _).1
+        have hlt : (w_u (u_pts ⟨a.val - 3, by omega⟩) / t_u (u_pts ⟨a.val - 3, by omega⟩)) /
+            (w_u (u_pts ⟨a.val - 3, by omega⟩) * t_u (u_pts ⟨a.val - 3, by omega⟩)) < 1 := by
+          rw [hratio_sw _ (hu_bounds _).1]; exact inv_lt_one_of_one_lt₀ (hu_bounds _).1
+        rw [h0, h1] at hlt; linarith
+      · simp only [roots, ha1, ha2, hb1, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+        have hgt : 1 < (w_u (u_pts ⟨b.val, hb1⟩) * t_u (u_pts ⟨b.val, hb1⟩)) / (w_u (u_pts ⟨b.val, hb1⟩) / t_u (u_pts ⟨b.val, hb1⟩)) := by
+          rw [hratio _ (hu_bounds _).1]; exact (hu_bounds _).1
+        rw [← h0, ← h1, div_self (ne_of_gt (Real.rpow_pos_of_pos (by linarith [hsd.1]) _))] at hgt; linarith
+    · by_cases ha2 : a.val < 6 <;> by_cases hb2 : b.val < 6
+      · simp only [roots, ha1, ha2, hb1, hb2, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+        have hr : (u_pts ⟨a.val - 3, by omega⟩)⁻¹ = (u_pts ⟨b.val - 3, by omega⟩)⁻¹ := by
+          rw [← hratio_sw _ (hu_bounds ⟨a.val - 3, by omega⟩).1, ← hratio_sw _ (hu_bounds ⟨b.val - 3, by omega⟩).1, h0, h1]
+        have heq := hu_mono.injective (inv_injective hr)
+        exact Fin.ext (by have := congrArg Fin.val heq; dsimp at this; omega)
+      · simp only [roots, ha1, ha2, hb1, hb2, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+        have hlt : (w_u (u_pts ⟨a.val - 3, by omega⟩) / t_u (u_pts ⟨a.val - 3, by omega⟩)) /
+            (w_u (u_pts ⟨a.val - 3, by omega⟩) * t_u (u_pts ⟨a.val - 3, by omega⟩)) < 1 := by
+          rw [hratio_sw _ (hu_bounds _).1]; exact inv_lt_one_of_one_lt₀ (hu_bounds _).1
+        rw [h0, h1, div_self (ne_of_gt (Real.rpow_pos_of_pos (by linarith [hsd.1]) _))] at hlt; linarith
+      · simp only [roots, ha1, ha2, hb1, hb2, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+        have hlt : (w_u (u_pts ⟨b.val - 3, by omega⟩) / t_u (u_pts ⟨b.val - 3, by omega⟩)) /
+            (w_u (u_pts ⟨b.val - 3, by omega⟩) * t_u (u_pts ⟨b.val - 3, by omega⟩)) < 1 := by
+          rw [hratio_sw _ (hu_bounds _).1]; exact inv_lt_one_of_one_lt₀ (hu_bounds _).1
+        rw [← h0, ← h1, div_self (ne_of_gt (Real.rpow_pos_of_pos (by linarith [hsd.1]) _))] at hlt; linarith
+      · exact Fin.ext (by omega)
+  -- Transfer `hvalid0` to `tower22_base` (via the exact same unshift + prefix-5 equivalence!)
+  have hvalid22 : ∀ q : Fin 7,
+      IsNondegenPosLaurentRoot (towerPrefixSys tower22_base.exps tower22_base.coeffs ⟨2, Nat.lt_succ_self 2⟩) (roots q) := by
+    intro q
+    have hr := hvalid0 q
+    have hxpos := hr.1
+    set x := roots q
+    set cx : ℝ := (x 0) ^ (-4 : ℤ)
+    have hcx_pos : 0 < cx := zpow_pos (hxpos 0) _
+    have hexp_eq : ∀ j : Fin 5, ∀ r : Fin 2,
+        tower22_base.exps j r = towerExps 0 ⟨j.val, by omega⟩ r - e1 r := by
+      intro j r; fin_cases j <;> fin_cases r <;> rfl
+    have hcoeff_eq : ∀ i : Fin 2, ∀ j : Fin 5,
+        tower22_base.coeffs i j = towerCoeffs (m := 0) Fin.elim0 i ⟨j.val, by omega⟩ := by
+      intro i j; rfl
+    have hmono : ∀ j : Fin 5,
+        evalLaurentMono (tower22_base.exps j) x = cx * evalLaurentMono (towerExps 0 ⟨j.val, by omega⟩) x := by
+      intro j
+      unfold evalLaurentMono
+      rw [Fin.prod_univ_two, Fin.prod_univ_two, hexp_eq j 0, hexp_eq j 1]
+      simp only [e1, Matrix.cons_val_zero, Matrix.cons_val_one, sub_zero, cx]
+      rw [sub_eq_add_neg, zpow_add₀ (ne_of_gt (hxpos 0))]; ring
+    have hev : ∀ i : Fin 2,
+        evalLaurent (towerPrefixSys tower22_base.exps tower22_base.coeffs ⟨2, Nat.lt_succ_self 2⟩ i) x =
+          cx * evalLaurent (towerPrefixSys (towerExps 0) (towerCoeffs Fin.elim0) ⟨2, by omega⟩ i) x := by
+      intro i; unfold towerPrefixSys prefixIdx
+      rw [evalLaurent_indexedLaurentPoly _ tower22_base.exps_inj,
+          evalLaurent_indexedLaurentPoly _ (towerExps_inj 0), Finset.mul_sum]
+      refine Finset.sum_nbij (fun j : Fin 5 => (⟨j.val, by omega⟩ : Fin 6)) ?_ ?_ ?_ ?_
+      · intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢; exact hj
+      · intro a _ b _ h; exact Fin.ext (by simpa using congrArg Fin.val h)
+      · intro b hb; have hle := (Finset.mem_filter.mp hb).2; dsimp at hle
+        exact ⟨⟨b.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hle⟩, Fin.ext rfl⟩
+      · intro j _; rw [hcoeff_eq i j, hmono j]; ring
+    have hld : ∀ i r : Fin 2,
+        logDerivLaurent (towerPrefixSys tower22_base.exps tower22_base.coeffs ⟨2, Nat.lt_succ_self 2⟩ i) r x =
+          cx * logDerivLaurent (towerPrefixSys (towerExps 0) (towerCoeffs Fin.elim0) ⟨2, by omega⟩ i) r x := by
+      intro i r; unfold towerPrefixSys
+      rw [logDerivLaurent_indexedLaurentPoly _ tower22_base.exps_inj,
+          logDerivLaurent_indexedLaurentPoly _ (towerExps_inj 0)]
+      have hzi : ∑ j ∈ prefixIdx 2 2 2, towerCoeffs (m := 0) Fin.elim0 i ⟨j.val, by omega⟩ *
+          evalLaurentMono (towerExps 0 ⟨j.val, by omega⟩) x = 0 := by
+        have h := hr.2.1 i
+        unfold towerPrefixSys at h
+        rw [evalLaurent_indexedLaurentPoly _ (towerExps_inj 0)] at h
+        rw [← h]
+        refine Finset.sum_nbij (fun j : Fin 5 => (⟨j.val, by omega⟩ : Fin 6)) ?_ ?_ ?_ ?_
+        · intro j hj; simp only [prefixIdx, Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢; exact hj
+        · intro a _ b _ h'; exact Fin.ext (by simpa using congrArg Fin.val h')
+        · intro b hb; have hle := (Finset.mem_filter.mp hb).2; dsimp at hle
+          exact ⟨⟨b.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hle⟩, Fin.ext rfl⟩
+        · intro j _; rfl
+      have hsum5 : ∑ j ∈ prefixIdx 2 3 2,
+          towerCoeffs (m := 0) Fin.elim0 i j * (towerExps 0 j r : ℝ) * evalLaurentMono (towerExps 0 j) x =
+          ∑ j ∈ prefixIdx 2 2 2,
+          towerCoeffs (m := 0) Fin.elim0 i ⟨j.val, by omega⟩ * (towerExps 0 ⟨j.val, by omega⟩ r : ℝ) *
+            evalLaurentMono (towerExps 0 ⟨j.val, by omega⟩) x := by
+        symm
+        refine Finset.sum_nbij (fun j : Fin 5 => (⟨j.val, by omega⟩ : Fin 6)) ?_ ?_ ?_ ?_
+        · intro j hj; simp only [prefixIdx, Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢; exact hj
+        · intro a _ b _ h'; exact Fin.ext (by simpa using congrArg Fin.val h')
+        · intro b hb; have hle := (Finset.mem_filter.mp hb).2; dsimp at hle
+          exact ⟨⟨b.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hle⟩, Fin.ext rfl⟩
+        · intro j _; rfl
+      rw [hsum5]
+      have hsplit :
+          ∑ j ∈ prefixIdx 2 2 2, tower22_base.coeffs i j * (tower22_base.exps j r : ℝ) * evalLaurentMono (tower22_base.exps j) x =
+          cx * (∑ j ∈ prefixIdx 2 2 2, towerCoeffs (m := 0) Fin.elim0 i ⟨j.val, by omega⟩ *
+              (towerExps 0 ⟨j.val, by omega⟩ r : ℝ) * evalLaurentMono (towerExps 0 ⟨j.val, by omega⟩) x) -
+          cx * (e1 r : ℝ) * (∑ j ∈ prefixIdx 2 2 2, towerCoeffs (m := 0) Fin.elim0 i ⟨j.val, by omega⟩ *
+              evalLaurentMono (towerExps 0 ⟨j.val, by omega⟩) x) := by
+        simp_rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl (fun j _ => ?_)
+        rw [hcoeff_eq i j, hexp_eq j r, hmono j]
+        simp only [Int.cast_sub]; ring
+      rw [hsplit, hzi, mul_zero, sub_zero]
+    refine ⟨hxpos, fun i => by rw [hev i, hr.2.1 i, mul_zero], fun v hv => hr.2.2 v fun i => ?_⟩
+    have hi := hv i
+    simp_rw [hld i, mul_assoc, ← Finset.mul_sum] at hi
+    exact (mul_eq_zero.mp hi).resolve_left (ne_of_gt hcx_pos)
+  -- Bound `(roots q 0)^(-8) * (roots q 1)^7 < 1400` for all `q : Fin 7`!
+  refine ⟨roots, hinj, hvalid22, fun q => ?_⟩
+  by_cases h1 : q.val < 3
+  · simp only [roots, h1, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one]
+    set u := u_pts ⟨q.val, h1⟩
+    have hu : 1 < u := (hu_bounds ⟨q.val, h1⟩).1
+    have hw : 1 < w_u u := hw_gt1 u hu
+    have ht : 1 < t_u u := Real.one_lt_rpow hu (by norm_num)
+    have hw0 : 0 < w_u u := by linarith
+    have ht0 : 0 < t_u u := by linarith
+    have hrew : (w_u u * t_u u) ^ (-8 : ℤ) * (w_u u / t_u u) ^ (7 : ℤ) =
+        (w_u u)⁻¹ * (t_u u) ^ (-15 : ℤ) := by
+      rw [mul_zpow, div_zpow, zpow_neg, zpow_neg, zpow_neg]
+      norm_cast
+      field_simp [ne_of_gt hw0, ne_of_gt ht0]
+    rw [hrew]
+    have hwi : (w_u u)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hw
+    have hti : (t_u u) ^ (-15 : ℤ) < 1 := by
+      rw [zpow_neg]; exact inv_lt_one_of_one_lt₀ (one_lt_zpow₀ ht (by norm_num))
+    nlinarith [inv_pos.mpr hw0, zpow_pos ht0 (-15)]
+  · by_cases h2 : q.val < 6
+    · simp only [roots, h1, h2, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one]
+      set u := u_pts ⟨q.val - 3, by omega⟩
+      have hu : 1 < u := (hu_bounds ⟨q.val - 3, by omega⟩).1
+      have hult : u < 236 / 100 := (hu_bounds ⟨q.val - 3, by omega⟩).2
+      have hw : 1 < w_u u := hw_gt1 u hu
+      have hw0 : 0 < w_u u := by linarith
+      have ht0 : 0 < t_u u := Real.rpow_pos_of_pos (by linarith) _
+      have ht_sq : (t_u u) ^ (2 : ℕ) = u := by
+        unfold t_u; rw [sq, ← Real.rpow_add (by linarith)]; norm_num
+      have hval_pos : 0 < (w_u u / t_u u) ^ (-8 : ℤ) * (w_u u * t_u u) ^ (7 : ℤ) := by positivity
+      have hsq : ((w_u u / t_u u) ^ (-8 : ℤ) * (w_u u * t_u u) ^ (7 : ℤ)) ^ (2 : ℕ) < 1400 ^ (2 : ℕ) := by
+        have hrew : ((w_u u / t_u u) ^ (-8 : ℤ) * (w_u u * t_u u) ^ (7 : ℤ)) ^ (2 : ℕ) =
+            ((w_u u)⁻¹) ^ (2 : ℕ) * u ^ (15 : ℕ) := by
+          have h15 : (t_u u) ^ (30 : ℕ) = u ^ (15 : ℕ) := by
+            rw [show (30 : ℕ) = 2 * 15 by rfl, pow_mul, ht_sq]
+          rw [← h15, div_zpow, mul_zpow, zpow_neg, zpow_neg]
+          norm_cast
+          field_simp [ne_of_gt hw0, ne_of_gt ht0]
+        rw [hrew]
+        have hwi : ((w_u u)⁻¹) ^ (2 : ℕ) < 1 := by
+          have := inv_lt_one_of_one_lt₀ hw; nlinarith [inv_pos.mpr hw0]
+        have hu15 : u ^ (15 : ℕ) < (236 / 100 : ℝ) ^ (15 : ℕ) :=
+          pow_lt_pow_left₀ hult (by linarith) (by norm_num)
+        have hnum : (236 / 100 : ℝ) ^ (15 : ℕ) < 1400 ^ (2 : ℕ) := by norm_num
+        nlinarith [pow_pos (by linarith : 0 < u) 15]
+      nlinarith
+    · simp only [roots, h1, h2, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_one]
+      have hsd1 : 1 < sd := by linarith [hsd.1]
+      have hx1 : 1 < sd ^ ((1 : ℝ) / 4) := Real.one_lt_rpow hsd1 (by norm_num)
+      have hx0 : 0 < sd ^ ((1 : ℝ) / 4) := by linarith
+      have hrew : (sd ^ ((1 : ℝ) / 4)) ^ (-8 : ℤ) * (sd ^ ((1 : ℝ) / 4)) ^ (7 : ℤ) = (sd ^ ((1 : ℝ) / 4))⁻¹ := by
+        rw [← zpow_add₀ (ne_of_gt hx0)]; norm_num
+      rw [hrew]
+      linarith [inv_lt_one_of_one_lt₀ hx1]
+
 /-! ## Section 5: Infinite `+3`-Root Asymptotic Tail (`1 → 3 → 7 → 11 → 13 → 16 → 19 → ...`) -/
 
 /-- Elementary 1D persistence of a finite set of simple zeros under tiny `C¹` perturbation. -/

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent 260-digit certification of the explicit fewnomial records beating
+Independent 500-digit certification of the explicit fewnomial records beating
 Bihan (arXiv:2612.02674) across dimensions n = 2, 3 and codimensions k = 2..6:
 
   1. 2D Small-Exponent Nested Tower T_11:
@@ -24,11 +24,24 @@ Bihan (arXiv:2612.02674) across dimensions n = 2, 3 and codimensions k = 2..6:
        - B(3, 3) >= 22 > 20  (3 variables, 7 monomials, 22 nondegenerate positive roots)
        - B(3, 4) >= 36 > 35  (3 variables, 8 monomials, 36 nondegenerate positive roots)
 
-Every positive root is polished in 260-digit mpmath arithmetic directly on the
+  4. New 2D World-Record WitnessB23_14 & Exponential-Step Slice Tower [1, 2, 0, 14, 17, 23]:
+       - Floor 0 (3 mons) ->  1 positive root
+       - Floor 1 (4 mons) ->  2 positive roots
+       - Floor 3 (6 mons) -> 14 positive roots  [B(2,3) >= 14 > 10]
+       - Floor 4 (7 mons) -> 17 positive roots  [B(2,4) >= 17 > 15]
+       - Floor 5 (8 mons) -> 23 positive roots  [B(2,5) >= 23 > 21, Open Problem 1]
+       - 3D Lift B(3, 5)  -> 57 positive roots  [B(3,5) >= 57 > 56]
+
+  5. Tower22Slice Horizontal Slice Witness (Half-Plane n > k >= 2):
+       - Base GL2(Z)+rowComb system (5 mons) -> 7 roots with Y < 1400
+       - Horizontal slice Y = 1400 -> 4 simple roots (2 active with F_2 < 0)
+       - Explicit 6-monomial slice step -> 9 nondegenerate positive roots
+
+Every positive root is polished in 500-digit mpmath arithmetic directly on the
 primal multivariate Laurent system F(x) = 0 (never assuming symmetry for final
 certification), checking:
   - positivity: x_i > 0
-  - residual:   ||F(x)||_inf < 1e-220
+  - residual:   ||F(x)||_inf < 1e-220 (or relative < 1e-220 for huge-exponent lifts)
   - nondegeneracy: |det(J_log F(x))| > 0
   - distinctness: min_{a != b} ||log x^(a) - log x^(b)||_inf > 1e-12
 """
@@ -624,8 +637,292 @@ def run_3d_lifts(e11, c11, u11_floors, e16, c16, u16_floors):
     )
 
 
+# ==============================================================================
+# PART 4: WitnessB23_14 (B(2,3)>=14), Slice Induction (B(2,4)>=17, B(2,5)>=23),
+#         and 3D Elevator Lift B(3,5) >= 57 > 56
+# ==============================================================================
+def run_b23_14_and_slice():
+    print("\n=== PART 4: WitnessB23_14 & Exponential-Step Slice Induction (14 -> 17 -> 23 -> 57) ===")
+    p1 = mp.mpf(-10964711) / 500000000
+    w0 = mp.mpf(-1097628801) / 1250000000
+    w1 = mp.mpf(-5041687523) / 5000000000
+
+    exps14 = [(0, 0), (116, 0), (0, 116), (108, 108), (-653, 159), (159, -653)]
+    coeffs14 = [
+        [w0, mp.mpf(1), mp.mpf(1), w1, p1, p1],
+        [mp.mpf(0), mp.mpf(1), mp.mpf(-1), mp.mpf(0), mp.mpf(1), mp.mpf(-1)],
+    ]
+
+    # Floor 0 (3 mons): 1 root
+    x_f0 = mp.power(-w0 / 2, mp.mpf(1) / 116)
+    e0, c0 = exps14[:3], [r[:3] for r in coeffs14]
+    r0 = [newton_polish_log(e0, c0, [mp.log(x_f0), mp.log(x_f0)])]
+    u0 = certify_roots("W14 Floor 0 (3 mons)", e0, c0, r0, 1)
+
+    # Floor 1 (4 mons): 2 diagonal roots of w0 + 2*s^58 + w1*s^108 = 0
+    e1, c1 = exps14[:4], [r[:4] for r in coeffs14]
+    def D_f1(s):
+        return w0 + 2 * s**58 + w1 * s**108
+    s_f1_a = bisect_root(D_f1, mp.mpf(98) / 100, mp.mpf(1))
+    s_f1_b = bisect_root(D_f1, mp.mpf(1), mp.mpf(102) / 100)
+    r1 = [
+        newton_polish_log(e1, c1, [mp.log(mp.sqrt(s_f1_a)), mp.log(mp.sqrt(s_f1_a))]),
+        newton_polish_log(e1, c1, [mp.log(mp.sqrt(s_f1_b)), mp.log(mp.sqrt(s_f1_b))]),
+    ]
+    u1 = certify_roots("W14 Floor 1 (4 mons)", e1, c1, r1, 2)
+
+    # Floor 3 (6 mons): 14 roots (6 off-diagonal pairs + 2 diagonal roots) [B(2,3) >= 14 > 10]
+    def R14(u):
+        return mp.mpf(1) + sum(mp.power(u, 2 * k) + mp.power(u, -2 * k) for k in range(1, 4))
+
+    def r14(u):
+        return mp.power(R14(u), mp.mpf(1) / 305)
+
+    def H14(u):
+        return R14(u) * (u + 1 / u) + p1 * (u**7 + u**(-7))
+
+    def G14(u):
+        ru = r14(u)
+        return H14(u) + w0 * ru**247 + w1 * ru**355
+
+    def curve14_xy(u):
+        w = mp.power(R14(u), mp.mpf(1) / 610)
+        t = mp.power(u, mp.mpf(1) / 116)
+        return [w * t, w / t]
+
+    offdiag_brackets = [
+        (mp.mpf(1293439443) / 1250000000, mp.mpf(2069503109) / 2000000000),
+        (mp.mpf(1110796851) / 1000000000, mp.mpf(11107968511) / 10000000000),
+        (mp.mpf(36705553) / 31250000, mp.mpf(11745776961) / 10000000000),
+        (mp.mpf(76256597) / 62500000, mp.mpf(1220105553) / 1000000000),
+        (mp.mpf(17242893) / 12500000, mp.mpf(27588629) / 20000000),
+        (mp.mpf(36662) / 15625, mp.mpf(2346369) / 1000000),
+    ]
+    r3 = []
+    for a, b in offdiag_brackets:
+        uu = bisect_root(G14, a, b)
+        xx, yy = curve14_xy(uu)
+        r3.append(newton_polish_log(exps14, coeffs14, [mp.log(xx), mp.log(yy)]))
+        r3.append(newton_polish_log(exps14, coeffs14, [mp.log(yy), mp.log(xx)]))
+
+    def D14(s):
+        return w0 + 2 * s**58 + 2 * p1 * s**(-247) + w1 * s**108
+
+    s1 = bisect_root(D14, mp.mpf(997) / 1000, mp.mpf(499) / 500)
+    s2 = bisect_root(D14, mp.mpf(201280085809) / 200000000000, mp.mpf(201280085811) / 200000000000)
+    assert s2**305 > 7, "Second diagonal root must lie strictly above pitchfork s^305 = 7!"
+    for ss in [s1, s2]:
+        xx = mp.sqrt(ss)
+        r3.append(newton_polish_log(exps14, coeffs14, [mp.log(xx), mp.log(xx)]))
+
+    u3 = certify_roots("W14 Floor 3 (6 mons) B(2,3)>=14", exps14, coeffs14, r3, 14)
+
+    # Apply GL2(Z) map (a,b,c,d) = (0, 1, -1, 16) + rowComb(-p1 + eps) matching `WitnessB23_14.sliceBase`:
+    #   gl2zExp(a,b,c,d)(e0,e1) = (d*e0 - c*e1, -b*e0 + a*e1) = (16*e0 + e1, -e0)
+    #   gl2zLog(a,b,c,d)(u0,u1) = (a*u0 + b*u1, c*u0 + d*u1) = (u1, -u0 + 16*u1)
+    #   So Y = exp(-u0 + 16*u1) = x^(-1) * y^16!
+    exps_gl = [(16 * e[0] + e[1], -e[0]) for e in exps14]
+    eps = mp.mpf(1) / mp.power(10, 145)
+    lam = -p1 + eps
+    coeffs_gl = [
+        [coeffs14[0][j] + lam * coeffs14[1][j] for j in range(6)],
+        list(coeffs14[1]),
+    ]
+
+    # Map all base roots of Floors 0, 1, 3 into GL2(Z) coordinates and verify Y < 27/20 = 1.35:
+    def map_log(u):
+        return [u[1], -u[0] + 16 * u[1]]
+
+    u0_gl = [map_log(u) for u in u0]
+    u1_gl = [map_log(u) for u in u1]
+    u3_gl = [map_log(u) for u in u3]
+    max_Y_base = max(mp.exp(u[1]) for u in u3_gl)
+    assert max_Y_base < mp.mpf(27) / 20, f"Base root exceeds Y = 27/20: {max_Y_base}"
+    print(f"[PASS] W14 GL2(Z) slice bound          | max Y_base={mp.nstr(max_Y_base, 8)} < 1.35 = 27/20")
+
+    # Certify the 5 simple slice roots on Y = 27/20 (3 active: indices 0, 1, 3 with F2 > 0):
+    Y_star = mp.mpf(27) / 20
+    v_star = mp.log(Y_star)
+
+    def F1_slice(u):
+        return eval_laurent_log(exps_gl, coeffs_gl, [u, v_star])[0][0]
+
+    def F2_slice(u):
+        return eval_laurent_log(exps_gl, coeffs_gl, [u, v_star])[0][1]
+
+    # Bracket the 5 slice roots in X = exp(u):
+    # X0 in (0.96, 0.99), X1 in (0.99, 1.0), X2 in (1.0, 1.1), X3 in (1.1, 1.2), X4 in (1.2, 2.0)
+    slice_X_brackets = [
+        (mp.mpf(96) / 100, mp.mpf(99) / 100),
+        (mp.mpf(99) / 100, mp.mpf(1)),
+        (mp.mpf(1), mp.mpf(11) / 10),
+        (mp.mpf(11) / 10, mp.mpf(6) / 5),
+        (mp.mpf(6) / 5, mp.mpf(2)),
+    ]
+    u_slice5 = [bisect_root(F1_slice, mp.log(a), mp.log(b)) for a, b in slice_X_brackets]
+    f2_vals5 = [F2_slice(u) for u in u_slice5]
+    assert f2_vals5[0] > 0 and f2_vals5[1] > 0 and f2_vals5[3] > 0
+    assert f2_vals5[2] < 0 and f2_vals5[4] < 0
+    print(
+        f"[PASS] W14 Slice Y=27/20 (5 roots)     | active={{0,1,3}} with F2 > 0, "
+        f"X={[mp.nstr(mp.exp(u), 5) for u in u_slice5]}"
+    )
+
+    # Explicit Slice Step 1 (m = 7, k = 4): append e_6 = (1892, D1) -> B(2,4) >= 17 > 15!
+    # Choose D1 = 2_000_000 so (max_Y_base / 1.35)^D1 << 10^-1000 and all 3 new slice roots
+    # sit within 2e-4 of Y_star = 27/20 = 1.35.
+    # Choose Y2 = 34/25 = 1.36 > max_Y_17 and c_new1 = 10^-35 * Y2^(-D1):
+    #   - at Y = 1.35: c_new1 * Y^D1 ~ 10^-6445 (zero effect on all 17 roots),
+    #   - at Y = 1.36: c_new1 * Y^D1 = 10^-35 (creates 6th slice root around X ~ 10^10),
+    #   - at Y = 1.36: d_new1 * Y^D1 = -(1.36/1.35)^D1 ~ -10^6410 (makes F2 < 0 at ALL 6 slice roots!).
+    D1 = 2_000_000
+    Y2 = mp.mpf(34) / 25
+    v2 = mp.log(Y2)
+    d_new1 = -mp.power(mp.mpf(20) / 27, D1)
+    c_new1 = mp.power(10, -35) * mp.power(1 / Y2, D1)
+    exps17 = exps_gl + [(1892, D1)]
+    coeffs17 = [coeffs_gl[0] + [c_new1], coeffs_gl[1] + [d_new1]]
+
+    r4_17 = []
+    for u in u3_gl:
+        r4_17.append(newton_polish_log(exps17, coeffs17, u, require_abs=False))
+    for q in [0, 1, 3]:
+        uq = u_slice5[q]
+        vq = (mp.log(f2_vals5[q] / (-d_new1)) - 1892 * uq) / D1
+        r4_17.append(newton_polish_log(exps17, coeffs17, [uq, vq], require_abs=False))
+    u4_17 = certify_roots("Slice Step 1 (7 mons) B(2,4)>=17", exps17, coeffs17, r4_17, 17, require_abs=False)
+
+    max_Y_17 = max(mp.exp(u[1]) for u in u4_17)
+    assert max_Y_17 < Y2, f"17-root system has root above Y2 = 34/25: {max_Y_17}"
+
+    def F1_slice2_v2(u):
+        return eval_laurent_log(exps17, coeffs17, [u, v2])[0][0]
+
+    def F2_slice2_v2(u):
+        return eval_laurent_log(exps17, coeffs17, [u, v2])[0][1]
+
+    # Bracket all 6 simple roots on Y2 = 34/25:
+    slice2_X_brackets = [
+        (mp.mpf(96) / 100, mp.mpf(99) / 100),
+        (mp.mpf(99) / 100, mp.mpf(1)),
+        (mp.mpf(1), mp.mpf(11) / 10),
+        (mp.mpf(11) / 10, mp.mpf(125) / 100),
+        (mp.mpf(125) / 100, mp.mpf(3)),
+        (mp.mpf(3), mp.power(10, 18)),
+    ]
+    u_slice6 = [bisect_root(F1_slice2_v2, mp.log(a), mp.log(b)) for a, b in slice2_X_brackets]
+    f2_vals6 = [F2_slice2_v2(u) for u in u_slice6]
+    assert all(val < 0 for val in f2_vals6), f"Not all 6 slice roots have F2 < 0: {f2_vals6}"
+    print(
+        f"[PASS] Slice Step 1 Y=34/25 (6 roots)  | ALL 6 active (F2 < 0), "
+        f"X={[mp.nstr(mp.exp(u), 4) for u in u_slice6]}"
+    )
+
+    # Explicit Slice Step 2 (m = 8, k = 5): append e_7 = (1893, D2) -> B(2,5) >= 23 > 21 (Open Problem 1!)
+    # Choose D2 = 10^13 so D1 * |vq - v2| < 6e-6 << 1/1892 at X_5 ~ 2.6e12 (strictly inside Newton basin!).
+    D2 = 10_000_000_000_000
+    d_new2 = (-d_new1) * mp.power(1 / Y2, D2 - D1)
+    c_new2 = mp.mpf(0)
+    exps23 = exps17 + [(1893, D2)]
+    coeffs23 = [coeffs17[0] + [c_new2], coeffs17[1] + [d_new2]]
+
+    r5_23 = []
+    for u in u4_17:
+        r5_23.append(newton_polish_log(exps23, coeffs23, u, require_abs=False))
+    for q in range(6):
+        uq = u_slice6[q]
+        # Balance d_new2 * X_q^1893 * Y^D2 + d_new1 * X_q^1892 * Y^D1 ≈ 0 => Y ≈ Y2 * X_q^(-1 / (D2 - D1))
+        vq = v2 - uq / (D2 - D1)
+        r5_23.append(newton_polish_log(exps23, coeffs23, [uq, vq], require_abs=False))
+    u5_23 = certify_roots("Slice Step 2 (8 mons) B(2,5)>=23", exps23, coeffs23, r5_23, 23, require_abs=False)
+
+    # Explicit 3D Elevator Lift of [1, 2, 0, 14, 17, 23] -> B(3, 5) >= 57 > 56!
+    floors_23 = [u0_gl, u1_gl, [], u3_gl, u4_17, u5_23]
+    # Compute safe per-column log10 bounds for j = 0..7 across all 57 floor roots:
+    col_min10 = []
+    col_max10 = []
+    for j in range(8):
+        vals = [exps23[j][0] * u[0] + exps23[j][1] * u[1] for fl in floors_23 for u in fl]
+        col_min10.append(int(mp.floor(min(vals) / mp.log(10))))
+        col_max10.append(int(mp.ceil(max(vals) / mp.log(10))))
+    # Build delta_sched[0..6] (for j=0 and j=3..8) so each active floor term dominates all lower terms by >= 10^100:
+    delta_exp = [0]  # delta_0 = 1 (at j = 0, exponent (0,0) -> log10 = 0)
+    prev_dom_max = 0
+    for l in range(6):
+        j_col = 3 + l
+        cmin = col_min10[j_col] if j_col < 8 else 0
+        cmax = col_max10[j_col] if j_col < 8 else 0
+        e_next = prev_dom_max - cmin + 120
+        delta_exp.append(e_next)
+        prev_dom_max = e_next + cmax
+    # Build d_sched = [0, 0, 0, d3, d4, d5, d6, d7, d8] so z_l^{d_{2+l}} = 1 - O(1e-30) and z_l^{d_{3+l}} << 1e-100:
+    d_sched_57 = [0, 0, 0, 1]
+    for l in range(1, 6):
+        # At floor l, step magnitude is at most (delta_exp[l+1] - delta_exp[l]) + margin:
+        j_curr = 3 + l
+        j_prev = 2 + l
+        c_span = abs(delta_exp[l + 1] - delta_exp[l]) + abs(col_max10[j_prev]) + (abs(col_min10[j_curr]) if j_curr < 8 else 0) + 1000
+        d_sched_57.append(d_sched_57[-1] * (10**18 * c_span))
+    delta_sched_57 = [mp.power(10, e) for e in delta_exp]
+    elevator_lift_2d_to_3d(
+        "3D Lift B(3,5) >= 57 > 56", exps23, coeffs23, floors_23, d_sched_57, delta_sched_57, require_abs=False
+    )
+
+
+# ==============================================================================
+# PART 5: Tower22Slice Horizontal Slice Check (Half-Plane n > k >= 2)
+# ==============================================================================
+def run_tower22_slice(e11, c11, u11_floors):
+    print("\n=== PART 5: Tower22Slice Witness (Half-Plane n > k >= 2, N_0(k) = k + 1) ===")
+    # Shift T_11 Floor 2 so e_0 = (0,0), then apply GL2(Z) (-1, 1, -8, 7) + rowComb(101/100):
+    e_base = e11[:5]
+    e0 = e_base[0]
+    e_sh = [(e[0] - e0[0], e[1] - e0[1]) for e in e_base]
+    # gl2zExp(-1, 1, -8, 7)(a, b) = (7*a + 8*b, -a - b)
+    e_sl = [(7 * e[0] + 8 * e[1], -e[0] - e[1]) for e in e_sh]
+    c_sl = [
+        [c11[0][j] + (mp.mpf(101) / 100) * c11[1][j] for j in range(5)],
+        list(c11[1][:5]),
+    ]
+    # Map the 7 base roots via gl2zLog(-1, 1, -8, 7)(u, v) = (-u + v, -8*u + 7*v) and verify Y < 1400:
+    u7_gl = [[-u[0] + u[1], -8 * u[0] + 7 * u[1]] for u in u11_floors[2]]
+    max_Y7 = max(mp.exp(u[1]) for u in u7_gl)
+    assert max_Y7 < 1400, f"Base root of Tower22Slice exceeds Y=1400: {max_Y7}"
+    print(f"[PASS] Tower22Slice GL2(Z) bound       | max Y_base={mp.nstr(max_Y7, 8)} < 1400")
+
+    # Certify the 4 simple slice roots at Y = 1400 (2 active with F2 < 0):
+    v_s = mp.log(1400)
+    def F1_s(u):
+        return eval_laurent_log(e_sl, c_sl, [u, v_s])[0][0]
+    def F2_s(u):
+        return eval_laurent_log(e_sl, c_sl, [u, v_s])[0][1]
+
+    br4 = [(1, 2), (2, mp.mpf(71) / 25), (mp.mpf(71) / 25, 3), (3, 4)]
+    u_s4 = [bisect_root(F1_s, mp.log(a), mp.log(b)) for a, b in br4]
+    f2_s4 = [F2_s(u) for u in u_s4]
+    assert f2_s4[2] < 0 and f2_s4[3] < 0
+    print(
+        f"[PASS] Tower22Slice Y=1400 (4 roots)   | active={{2,3}} with F2 < 0, "
+        f"X={[mp.nstr(mp.exp(u), 5) for u in u_s4]}"
+    )
+
+    # Explicit 1-step slice extension -> 7 + 2 = 9 nondegenerate positive roots (m = 6):
+    D = 200
+    d_new = mp.power(mp.mpf(1) / 1400, D)
+    e9 = e_sl + [(5, D)]
+    c9 = [c_sl[0] + [mp.mpf(0)], c_sl[1] + [d_new]]
+    r9 = [newton_polish_log(e9, c9, u, require_abs=False) for u in u7_gl]
+    for q in [2, 3]:
+        uq = u_s4[q]
+        vq = (mp.log((-f2_s4[q]) / d_new) - 5 * uq) / D
+        r9.append(newton_polish_log(e9, c9, [uq, vq], require_abs=False))
+    certify_roots("Tower22Slice Step 1 (6 mons, 9)", e9, c9, r9, 9, require_abs=False)
+
+
 if __name__ == "__main__":
     e11, c11, u11_floors = run_tower11()
     e16, c16, u16_floors = run_b24_16()
     run_3d_lifts(e11, c11, u11_floors, e16, c16, u16_floors)
-    print("\nALL 260-DIGIT INDEPENDENT CERTIFICATIONS PASSED WITH ZERO FAILURES!")
+    run_b23_14_and_slice()
+    run_tower22_slice(e11, c11, u11_floors)
+    print("\nALL 500-DIGIT INDEPENDENT CERTIFICATIONS PASSED WITH ZERO FAILURES!")

@@ -5,4 +5,7 @@ import FewnomialElevator.WitnessB23
 import FewnomialElevator.NestedTower
 import FewnomialElevator.Tower11
 import FewnomialElevator.WitnessB23Tower
+import FewnomialElevator.ExponentialSlice
+import FewnomialElevator.Tower22Slice
+import FewnomialElevator.WitnessB23_14
 import FewnomialElevator.MainRecords
