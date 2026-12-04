@@ -7,7 +7,7 @@ open scoped BigOperators
 
 namespace FewnomialElevator
 
-/-! # World Record `B(2, 3) ≥ 14`, Exponential-Slice Tower, and Cones Beating Bihan
+/-! # Explicit Witness `B(2, 3) ≥ 14`, Exponential-Slice Tower, and Cones Exceeding `C(n + k, n)`
 
 We construct an explicit 2-variable, 6-monomial (`k = 3`) symmetric-antisymmetric Laurent system
 with exact integer exponents and rational coefficients:
@@ -23,23 +23,23 @@ with exact rational coefficients
 
 ### Main Results Formalized in Pure Lean 4
 1. **`bound_B23_ge_14`**: `AttainsFewnomialBound 2 3 14` (6 off-diagonal symmetric root pairs +
-   2 nondegenerate diagonal roots, strictly beating the previous record `B(2, 3) ≥ 13`).
+   2 nondegenerate diagonal roots, improving upon the earlier `B(2, 3) ≥ 13`).
 2. **`towerB23_14_base`**: `NestedTower 2 3 ![1, 2, 0, 14]`.
 3. **`exists_sliceTower_B23_14`**: Unimodular `GL₂(ℤ)` transform `[[0, 1], [-1, 16]]` + row
    combination `F₁ ↦ F₁ + (-p₁ + ε) F₂` at `v_* = log(27/20)` yields a 5-root `SliceTower` with
    `active.card = 3` (all 5 slice roots automatically simple by `expSum_simple_of_strictMono_roots`),
-   generating 2D nested towers at EVERY codimension `k ≥ 3` with floor counts:
+   generating 2D nested towers at every codimension `k ≥ 3` with floor counts:
    ```
      [1, 2, 0, 14, 17, 23, 30, 38, 47, ...],   R_j = C(j + 2, 2) + 2  for all j ≥ 4.
    ```
-4. **New Concrete Records & Complete Small-Dimension Coverage**:
-   - `B(2, 4) ≥ 17 > 15` (beats previous record `16`),
-   - `B(2, 5) ≥ 23 > 21` (**resolves Open Problem 1**),
+4. **Improved Concrete Lower Bounds & Complete Small-Dimension Coverage**:
+   - `B(2, 4) ≥ 17 > 15` (improves upon the earlier `16`),
+   - `B(2, 5) ≥ 23 > 21`,
    - `B(2, 6) ≥ 30 > 28`, `B(3, 5) ≥ 57 > 56`, `B(3, 6) ≥ 87 > 84`,
-   - **`beats_bihan_n2_all_k`**: `B(2, k) > C(k + 2, 2)` for ALL `k ≥ 2`
-     (and `B(2, k) ≥ C(k + 2, 2) + 2` for ALL `k ≥ 3`),
-   - **`beats_bihan_n3_all_k`**: `B(3, k) > C(k + 3, 3)` for ALL `k ≥ 2`,
-   - **`beats_bihan_large_k`**: `B(n, k) > C(n + k, n)` for ALL `n ≥ 2` and ALL `k ≥ 3 * n`!
+   - **`exceeds_binomial_n2_all_k`**: `B(2, k) > C(k + 2, 2)` for all `k ≥ 2`
+     (and `B(2, k) ≥ C(k + 2, 2) + 2` for all `k ≥ 3`),
+   - **`exceeds_binomial_n3_all_k`**: `B(3, k) > C(k + 3, 3)` for all `k ≥ 2`,
+   - **`exceeds_binomial_large_k`**: `B(n, k) > C(n + k, n)` for all `n ≥ 2` and all `k ≥ 3 * n`.
 -/
 
 namespace WitnessB23_14
@@ -2450,7 +2450,7 @@ noncomputable def towerB23_14_base : NestedTower 2 3 ![1, 2, 0, 14] where
     · obtain ⟨roots, hinj, hnd, _⟩ := top14_roots_with_ybound
       exact ⟨roots, hinj, hnd⟩
 
-/-- **NEW WORLD RECORD:** `B(2, 3) ≥ 14 > 10 = C(5, 3)` (strictly beating the previous `13`)! -/
+/-- Explicit 2D codimension-3 lower bound: `B(2, 3) ≥ 14 > 10 = C(5, 3)`. -/
 theorem bound_B23_ge_14 : AttainsFewnomialBound 2 3 14 :=
   towerB23_14_base.toAttainsFewnomialBound
 
@@ -3338,7 +3338,7 @@ theorem exists_sliceTower_B23_14 :
         exact F2_pos_on_Icc_11_12 hlo hhi
   }, hcard3⟩
 
-/-! ## Section 6: Exact Floor Counts, New World Records, `n = 2, 3` Complete Coverage, and Cone `k ≥ 3n` -/
+/-! ## Section 6: Exact Floor Counts, Improved Bounds, `n = 2, 3` Coverage, and Cone `k ≥ 3n` -/
 
 /-- Exact closed-form 2D floor counts of the iterated `SliceTower` from `towerB23_14_base`:
     `[1, 2, 0, 14, 17, 23, 30, 38, 47, ...]`, i.e., `R_j = C(j + 2, 2) + 2` for EVERY `j ≥ 4`! -/
@@ -3391,21 +3391,20 @@ theorem bound_B2k_ge_choose_plus_2 (k : ℕ) (hk : 4 ≤ k) :
   rw [hval, hkt, show 2 + k = k + 2 by omega] at hb
   exact hb
 
-/-- **NEW WORLD RECORD:** `B(2, 4) ≥ 17 > 15 = C(6, 4)` (beats previous record `16`)! -/
+/-- Explicit 2D codimension-4 lower bound: `B(2, 4) ≥ 17 > 15 = C(6, 4)`. -/
 theorem bound_B24_ge_17 : AttainsFewnomialBound 2 4 17 :=
   (show Nat.choose (4 + 2) 2 + 2 = 17 by decide) ▸ bound_B2k_ge_choose_plus_2 4 (by omega)
 
-/-- **OPEN PROBLEM 1 RESOLVED:** `B(2, 5) ≥ 23 > 21 = C(7, 5)`! -/
+/-- Explicit 2D codimension-5 lower bound: `B(2, 5) ≥ 23 > 21 = C(7, 5)`. -/
 theorem bound_B25_ge_23 : AttainsFewnomialBound 2 5 23 :=
   (show Nat.choose (5 + 2) 2 + 2 = 23 by decide) ▸ bound_B2k_ge_choose_plus_2 5 (by omega)
 
-/-- **NEW RECORD:** `B(2, 6) ≥ 30 > 28 = C(8, 6)`! -/
+/-- Explicit 2D codimension-6 lower bound: `B(2, 6) ≥ 30 > 28 = C(8, 6)`. -/
 theorem bound_B26_ge_30 : AttainsFewnomialBound 2 6 30 :=
   (show Nat.choose (6 + 2) 2 + 2 = 30 by decide) ▸ bound_B2k_ge_choose_plus_2 6 (by omega)
 
-/-- **Complete 2D Coverage (`n = 2`, ALL `k ≥ 2`):**
-    `B(2, k) > C(k + 2, 2)` for EVERY codimension `k ≥ 2`! -/
-theorem beats_bihan_n2_all_k (k : ℕ) (hk : 2 ≤ k) :
+/-- Complete 2D coverage (`n = 2`, all `k ≥ 2`): `B(2, k) > C(k + 2, 2)`. -/
+theorem exceeds_binomial_n2_all_k (k : ℕ) (hk : 2 ≤ k) :
     ∃ R : ℕ, Nat.choose (2 + k) 2 < R ∧ AttainsFewnomialBound 2 k R := by
   by_cases hk2 : k = 2
   · subst hk2; exact ⟨7, by decide, Tower11.tower22_base.toAttainsFewnomialBound⟩
@@ -3524,17 +3523,16 @@ theorem bound_B3k_ge_choose_plus (k : ℕ) (hk : 5 ≤ k) :
   rw [hval_eq, hsum_eq, hkt] at hb
   exact hb
 
-/-- **NEW 3D RECORD:** `B(3, 5) ≥ 57 > 56 = C(8, 3)`! -/
+/-- Explicit 3D codimension-5 lower bound: `B(3, 5) ≥ 57 > 56 = C(8, 3)`. -/
 theorem bound_B35_ge_57 : AttainsFewnomialBound 3 5 57 :=
   (show Nat.choose (5 + 3) 3 + (2 * 5 - 9) = 57 by decide) ▸ bound_B3k_ge_choose_plus 5 (by omega)
 
-/-- **NEW 3D RECORD:** `B(3, 6) ≥ 87 > 84 = C(9, 3)`! -/
+/-- Explicit 3D codimension-6 lower bound: `B(3, 6) ≥ 87 > 84 = C(9, 3)`. -/
 theorem bound_B36_ge_87 : AttainsFewnomialBound 3 6 87 :=
   (show Nat.choose (6 + 3) 3 + (2 * 6 - 9) = 87 by decide) ▸ bound_B3k_ge_choose_plus 6 (by omega)
 
-/-- **Complete 3D Coverage (`n = 3`, ALL `k ≥ 2`):**
-    `B(3, k) > C(k + 3, 3)` for EVERY codimension `k ≥ 2`! -/
-theorem beats_bihan_n3_all_k (k : ℕ) (hk : 2 ≤ k) :
+/-- Complete 3D coverage (`n = 3`, all `k ≥ 2`): `B(3, k) > C(k + 3, 3)`. -/
+theorem exceeds_binomial_n3_all_k (k : ℕ) (hk : 2 ≤ k) :
     ∃ R : ℕ, Nat.choose (3 + k) 3 < R ∧ AttainsFewnomialBound 3 k R := by
   by_cases hk2 : k = 2
   · subst hk2
@@ -3550,13 +3548,11 @@ theorem beats_bihan_n3_all_k (k : ℕ) (hk : 2 ≤ k) :
         refine ⟨Nat.choose (k + 3) 3 + (2 * k - 9), ?_, bound_B3k_ge_choose_plus k hk5⟩
         rw [show 3 + k = k + 3 by omega]; omega
 
-/-- **Upper Linear Cone Dominance Theorem (`k ≥ 3n`, ALL `n ≥ 2`):**
-    For EVERY `n ≥ 2` and EVERY `k ≥ 3 * n`, the fewnomial system bound `B(n, k)` strictly
-    exceeds Bihan's lower bound `C(n + k, n)`! -/
-theorem beats_bihan_large_k (n k : ℕ) (hn : 2 ≤ n) (hk : 3 * n ≤ k) :
+/-- Upper linear cone (`k ≥ 3n`, all `n ≥ 2`): `B(n, k) > C(n + k, n)`. -/
+theorem exceeds_binomial_large_k (n k : ℕ) (hn : 2 ≤ n) (hk : 3 * n ≤ k) :
     ∃ R : ℕ, Nat.choose (n + k) n < R ∧ AttainsFewnomialBound n k R := by
   by_cases hn2 : n = 2
-  · subst hn2; exact beats_bihan_n2_all_k k (by omega)
+  · subst hn2; exact exceeds_binomial_n2_all_k k (by omega)
   · set m : ℕ := n - 2
     set t : ℕ := k - 3
     have hm1 : 1 ≤ m := by omega

@@ -22,12 +22,12 @@ with floor counts:
   R₀ = 1,  R₁ = 3,  R₂ = 7,  R_j = C(j + 2, 2) - 1  (for all j ≥ 3).
 ```
 Lifting this tower `m = n - 2` times via `NestedTower.iteratedLift` yields exact surplus over
-Bihan's bound `C(n + k, n)` equal to:
+the binomial bound `C(n + k, n)` of Bihan equal to:
 ```
-  C(n + k - 5, k - 2) - C(n + k - 5, k - 3) > 0   ⟺   n > k  (for every k ≥ 2)!
+  C(n + k - 5, k - 2) - C(n + k - 5, k - 3) > 0   ⟺   n > k  (for every k ≥ 2).
 ```
-This sharpens the asymptotic dominance threshold `N₀(k)` from `O(k²)` down to the linear
-threshold **`N₀(k) = k + 1`**, beating Bihan's lower bound on the entire half-plane `n > k ≥ 2`.
+This sharpens the asymptotic threshold `N₀(k)` from `O(k²)` down to the linear
+threshold `N₀(k) = k + 1`, strictly exceeding `C(n + k, n)` on the entire half-plane `n > k ≥ 2`.
 -/
 
 namespace Tower22Slice
@@ -635,11 +635,11 @@ private lemma hockey_stick (a : ℕ) :
       have h2 : a + (d + 1) = a + d + 1 := by omega
       rw [h2]
 
-/-- **Main Half-Plane Dominance Theorem (`n > k ≥ 2`)**:
-    For EVERY `k ≥ 2` and EVERY `n > k`, the fewnomial system bound `B(n, k)` strictly exceeds
-    Bihan's lower bound `C(n + k, n)`!
+/-- **Half-Plane Binomial-Excess Theorem (`n > k ≥ 2`)**:
+    For every `k ≥ 2` and every `n > k`, the fewnomial lower bound `B(n, k)` strictly exceeds
+    the binomial lower bound `C(n + k, n)`.
     (Sharpens the asymptotic threshold from `N₀(k) = O(k²)` to the exact linear threshold `N₀(k) = k + 1`.) -/
-theorem beats_bihan_n_gt_k (n k : ℕ) (hk : 2 ≤ k) (hkn : k < n) :
+theorem exceeds_binomial_n_gt_k (n k : ℕ) (hk : 2 ≤ k) (hkn : k < n) :
     ∃ R : ℕ, Nat.choose (n + k) n < R ∧ AttainsFewnomialBound n k R := by
   set t : ℕ := k - 2
   set m : ℕ := n - 2

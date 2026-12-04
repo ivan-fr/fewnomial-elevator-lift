@@ -1969,12 +1969,12 @@ theorem towerB23_k4 : Nonempty (NestedTower 2 4 ![1, 3, 3, 13, 16]) := by
   · exact floor3_roots hK p3
   · exact ⟨r16, hr16_inj, hr16_ok⟩
 
-/-- **New World Record `B(2, 4) ≥ 16 > 15`**, 100% machine-checked in Lean 4! -/
+/-- Origin-Spike 2D codimension-4 lower bound: `B(2, 4) ≥ 16 > 15`. -/
 theorem bound_B24_ge_16 : AttainsFewnomialBound 2 4 16 := by
   obtain ⟨T⟩ := towerB23_k4
   exact T.toAttainsFewnomialBound
 
-/-- **New World Record `B(3, 4) ≥ 36 > 35`**, proved by 1-step Elevator Lift of `1 → 3 → 3 → 13 → 16`! -/
+/-- Origin-Spike + 1-step Elevator Lift 3D codimension-4 lower bound: `B(3, 4) ≥ 36 > 35`. -/
 theorem bound_B34_ge_36 : AttainsFewnomialBound 3 4 36 := by
   obtain ⟨T⟩ := towerB23_k4
   obtain ⟨T3⟩ := T.elevatorLift

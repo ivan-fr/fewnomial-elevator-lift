@@ -20,7 +20,7 @@ This module proves the core dimensional lifting theorem of the paper:
 3. `NestedTower.iteratedLift`: iterates `elevatorLift` `m` times into dimension `n + m`.
 4. `NestedTower.appendPersistence`: appends a fresh monomial with tiny coefficient preserving
    all existing nondegenerate positive roots (extending any tower to arbitrary `k' ≥ k`).
-5. `eventually_beats_bihan_of_tower22`: from any 2D tower with `(1, 3, 7)` prefix counts,
+5. `eventually_exceeds_binomial_of_tower22`: from any 2D tower with `(1, 3, 7)` prefix counts,
    for EVERY fixed `k ≥ 2`, there exists `N₀` such that `B(n, k) > Nat.choose (n + k) n`
    for all `n ≥ N₀`.
 -/
@@ -3218,14 +3218,14 @@ lemma iterLiftCounts_eq_sum {k : ℕ} (m : ℕ) (hm : 1 ≤ m) (R : Fin (k + 1) 
   simp_rw [hlin m, iterLiftCounts_dirac _ m hm L, mul_ite, mul_zero]
   rw [Finset.sum_filter]
 
-/-- **All-`k` Asymptotic Dominance Theorem over Bihan (`arXiv:2612.02674`)**:
-    Given ANY 2D nested tower with prefix counts `(1, 3, 7)` (codimension `k = 2`), for EVERY
-    fixed `k ≥ 2`, there exists `N₀` such that for ALL `n ≥ N₀`:
-    `∃ R > Nat.choose (n + k) n, AttainsFewnomialBound n k R`!
+/-- **All-`k` Asymptotic Binomial-Excess Theorem**:
+    Given any 2D nested tower with prefix counts `(1, 3, 7)` (codimension `k = 2`), for every
+    fixed `k ≥ 2`, there exists `N₀` such that for all `n ≥ N₀`,
+    `∃ R > Nat.choose (n + k) n, AttainsFewnomialBound n k R`.
     Proof: extend the `(1, 3, 7)` tower to codimension `k` by `appendPersistenceMany` (giving
     floor counts `1, 3, 7, 7, ..., 7`), then lift `m = n - 2` times; the excess over
-    `Nat.choose (n + k) n` is `Nat.choose (n + k - 5) (k - 2) - O(n^(k - 3)) > 0` for large `n`! -/
-theorem eventually_beats_bihan_of_tower22
+    `Nat.choose (n + k) n` is `Nat.choose (n + k - 5) (k - 2) - O(n^(k - 3)) > 0` for large `n`. -/
+theorem eventually_exceeds_binomial_of_tower22
     (T22 : NestedTower 2 2 ![1, 3, 7])
     (k : ℕ) (hk : 2 ≤ k) :
     ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n →

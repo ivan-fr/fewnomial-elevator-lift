@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Independent 500-digit certification of the explicit fewnomial records beating
-Bihan (arXiv:2612.02674) across dimensions n = 2, 3 and codimensions k = 2..6:
+Independent 500-digit certification of the explicit fewnomial lower bounds strictly
+exceeding the binomial bound C(n+k, n) of Bihan (arXiv:2612.02674) across dimensions
+n = 2, 3 and codimensions k = 2..6:
 
   1. 2D Small-Exponent Nested Tower T_11:
        Floor 0 (3 mons) ->  1 positive root
@@ -24,7 +25,7 @@ Bihan (arXiv:2612.02674) across dimensions n = 2, 3 and codimensions k = 2..6:
        - B(3, 3) >= 22 > 20  (3 variables, 7 monomials, 22 nondegenerate positive roots)
        - B(3, 4) >= 36 > 35  (3 variables, 8 monomials, 36 nondegenerate positive roots)
 
-  4. New 2D World-Record WitnessB23_14 & Exponential-Step Slice Tower [1, 2, 0, 14, 17, 23]:
+  4. Explicit 2D WitnessB23_14 & Exponential-Step Slice Tower [1, 2, 0, 14, 17, 23]:
        - Floor 0 (3 mons) ->  1 positive root
        - Floor 1 (4 mons) ->  2 positive roots
        - Floor 3 (6 mons) -> 14 positive roots  [B(2,3) >= 14 > 10]

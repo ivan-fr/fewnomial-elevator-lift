@@ -17,7 +17,7 @@
   linkcolor=blue!60!black,
   citecolor=green!45!black,
   urlcolor=blue!65!black,
-  pdftitle={Beating Binomial Fewnomial Lower Bounds Across Two Infinite Linear Cones via Nested Elevator Lifts and Exponential-Step Slice Induction},
+  pdftitle={Exceeding Binomial Fewnomial Lower Bounds Across Two Infinite Linear Cones via Nested Elevator Lifts and Exponential-Step Slice Induction},
   pdfauthor={Ivan Besevic}
 }
 
@@ -34,7 +34,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Rpos}{\mathbb{R}_{>0}}
 
-\title{\textbf{Beating Binomial Fewnomial Lower Bounds Across Two Infinite Linear Cones via Nested Elevator Lifts and Exponential-Step Slice Induction}}
+\title{\textbf{Exceeding Binomial Fewnomial Lower Bounds Across Two Infinite Linear Cones via Nested Elevator Lifts and Exponential-Step Slice Induction}}
 
 \author{Ivan Besevic\\[4pt]
 \small ESIEE-IT, Pontoise, France\\
@@ -52,15 +52,15 @@ We strictly exceed $\binom{n+k}{n}$ across almost the entire quadrant $n \ge 2, 
 \begin{enumerate}
   \item The \textbf{Universal Nested Elevator Lift} (iterated $(k+1)$-floor ON/OFF monomial switching), which lifts any $n$-dimensional nested tower with prefix root counts $(R_0, \dots, R_k)$ into dimension $n+1$ with exact Pascal partial-sum counts $R'_L = \sum_{l=0}^L R_l$.
   \item A general \textbf{2D Exponential-Step Slice Induction} theorem, which extends any bivariate nested tower possessing a horizontal log-slice with $S$ simple roots of $F_1 = 0$ (and $a_0$ active roots sharing a strict sign of $F_2$) to arbitrary codimension by adding $+a_0, +(S+1), +(S+2), \dots$ roots at successive floors, proved via quantitative $C^1$ persistence and Rolle--Descartes simplicity for exponential sums.
-  \item A new explicit $6$-monomial bivariate witness attaining the world record $B(2, 3) \ge 14 > 10$ (improving the previous $13$) together with the \textbf{Origin-Spike $+3$-Root} mechanism for $(3, 4)$.
+  \item A new explicit $6$-monomial bivariate witness attaining $B(2, 3) \ge 14 > 10$ (improving upon the earlier $13$) together with the \textbf{Origin-Spike $+3$-Root} mechanism for $(3, 4)$.
 \end{enumerate}
 Consequently, we prove:
 \begin{itemize}
-  \item \textbf{New small-dimension world records:} $B(2, 3) \ge 14 > 10$, $B(2, 4) \ge 17 > 15$, $B(2, 5) \ge 23 > 21$ (resolving the open problem for $m = 8$ bivariate monomials), $B(2, 6) \ge 30 > 28$, $B(3, 4) \ge 36 > 35$, $B(3, 5) \ge 57 > 56$, and $B(3, 6) \ge 87 > 84$;
+  \item \textbf{Improved explicit lower bounds in small dimensions:} $B(2, 3) \ge 14 > 10$, $B(2, 4) \ge 17 > 15$, $B(2, 5) \ge 23 > 21$ (settling the case $m = 8$ in dimension $2$), $B(2, 6) \ge 30 > 28$, $B(3, 4) \ge 36 > 35$, $B(3, 5) \ge 57 > 56$, and $B(3, 6) \ge 87 > 84$;
   \item \textbf{Complete fixed-dimension coverage ($n = 2$ and $n = 3$, all $k \ge 2$):} $B(2, k) \ge \binom{k+2}{2} + 2$ for all $k \ge 4$, and $B(3, k) \ge \binom{k+3}{3} + (2k - 9)$ for all $k \ge 5$;
   \item \textbf{Complete fixed-codimension coverage ($k \in \{2, 3, 4\}$, all $n \ge 2$):} $B(n, 2) \ge \binom{n+2}{2} + 1$ ($n = 2$ due to El~Hilany; $n \ge 3$ new), $B(n, 3) \ge \binom{n+3}{3} + (n - 1)$, and $B(n, 4) > \binom{n+4}{4}$ for all $n \ge 2$;
   \item \textbf{Five consecutive diagonals ($n = k = 2, \dots, 6$):} $7, 22, 73, 257, 930$;
-  \item \textbf{Two infinite linear cones beating $\binom{n+k}{n}$:} the \emph{entire lower half-plane} $n > k \ge 2$ (sharpening the asymptotic threshold from $N_0(k) = O(k^2)$ to the exact linear threshold $N_0(k) = k + 1$) \emph{and} the \emph{entire upper linear cone} $k \ge 3n$ for all $n \ge 2$.
+  \item \textbf{Two infinite linear cones exceeding $\binom{n+k}{n}$:} the \emph{entire lower half-plane} $n > k \ge 2$ (sharpening the asymptotic threshold from $N_0(k) = O(k^2)$ to the exact linear threshold $N_0(k) = k + 1$) \emph{and} the \emph{entire upper linear cone} $k \ge 3n$ for all $n \ge 2$.
 \end{itemize}
 Every theorem in this paper is completely formalized and machine-checked in pure \textbf{Lean~4.36.0} ($18\,596$ lines across $12$ modules, zero \texttt{sorry}, zero \texttt{native\_decide}, using only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), backed by continuous integration and an independent $500$-digit primal multivariate verification in \texttt{mpmath} covering $22$ explicit systems.
 \end{abstract}
@@ -73,14 +73,14 @@ The sharpest general upper bound is due to Bihan and Sottile~\cite{BihanSottile2
 \[
   B(n, k) \;\le\; \frac{e^2 + 3}{4}\, 2^{\binom{k}{2}}\, n^k.
 \]
-On the lower-bound side in dimension $n = 2$ and codimension $k = 2$ ($m = 5$ monomials), Haas~\cite{Haas2002} constructed the first bivariate $5$-monomial system with $5$ positive solutions (disproving Kouchnirenko's conjecture), and Li, Rojas, and Wang~\cite{LiRojasWang2003} proved that $5$ is the sharp upper bound for two bivariate trinomials. Subsequently, \textbf{Boulos El~Hilany}~\cite{ElHilany2018} established the landmark record $B(2, 2) \ge 7$ by passing beyond transversal tropical patchworking (which yields at most $6$ positive solutions) to non-transversal intersections of tropical curves. In higher dimensions, Bihan and Spaenlehauer~\cite{BihanSpaenlehauer2017} and Bihan, Santos, and Spaenlehauer~\cite{BihanSantosSpaenlehauer2020} developed polyhedral methods for constructing sparse systems with many positive solutions. Very recently, Bihan~\cite{Bihan2026} gave a clean general construction attaining $\binom{n+k}{n}$ positive solutions for every $(n, k)$, noting that this was the best known general lower bound for all $(n, k)$ except $(n, k) = (2, 2)$.
+On the lower-bound side in dimension $n = 2$ and codimension $k = 2$ ($m = 5$ monomials), Haas~\cite{Haas2002} constructed the first bivariate $5$-monomial system with $5$ positive solutions (disproving Kouchnirenko's conjecture), and Li, Rojas, and Wang~\cite{LiRojasWang2003} proved that $5$ is the sharp upper bound for two bivariate trinomials. Subsequently, \textbf{Boulos El~Hilany}~\cite{ElHilany2018} established the landmark record $B(2, 2) \ge 7$ by passing beyond transversal tropical patchworking (which yields at most $6$ positive solutions) to non-transversal intersections of tropical curves. In higher dimensions, Bihan and Spaenlehauer~\cite{BihanSpaenlehauer2015} and Bihan, Santos, and Spaenlehauer~\cite{BihanSantosSpaenlehauer2018} developed polyhedral methods for constructing sparse systems with many positive solutions. Very recently, Bihan~\cite{Bihan2026} gave a clean general construction attaining $\binom{n+k}{n}$ positive solutions for every $(n, k)$, noting that this was the best known general lower bound for all $(n, k)$ except $(n, k) = (2, 2)$.
 
 In earlier work~\cite{Besevic2026Switch}, we introduced a $2$-state ON/OFF monomial switching operator together with an elementary $6$-monomial bivariate witness for $B(2, 3) \ge 13$, which yielded $B(3, 2) \ge 10$, $B(3, 3) \ge 17$, $B(4, 4) \ge 44$, $B(5, 5) \ge 130$, and $B(6, 6) \ge 351$ --- all subsequently matched or surpassed by Bihan's $\binom{n+k}{n} = 10, 20, 70, 252, 924$. Here we generalize $2$-state switching to a \textbf{$(k+1)$-floor cascaded ON/OFF switching operator} (the \emph{Universal Nested Elevator Lift}), introduce a general \textbf{2D Exponential-Step Slice Induction} mechanism that grows bivariate towers quadratically with exact $\binom{k+2}{2}$ second differences, and exhibit a new $6$-monomial bivariate witness attaining $B(2, 3) \ge 14$. Combining these mechanisms strictly surpasses $\binom{n+k}{n}$ across two complementary infinite linear cones ($n > k \ge 2$ and $k \ge 3n$), all of $n \in \{2, 3\}$, all of $k \in \{2, 3, 4\}$, and the five diagonals $n = k \in \{2, 3, 4, 5, 6\}$, leaving only the narrow wedge $n \le k < 3n$ for $n \ge 4$ (with $n = k \in \{4, 5, 6\}$ already settled) open.
 
-\begin{theorem}[Main Headline Bounds]\label{thm:main}
+\begin{theorem}[Main Lower Bounds]\label{thm:main}
 Let $B(n, k)$ denote the maximum number of nondegenerate positive solutions in $\Rpos^n$ of a system of $n$ real polynomial equations supported on $m = n + k + 1$ common monomials. Then:
 \begin{enumerate}
-  \item \textbf{New small-dimension world records:}
+  \item \textbf{Improved explicit lower bounds in small dimensions:}
   \begin{gather*}
     B(2, 3) \ge 14 > 10,\qquad B(2, 4) \ge 17 > 15,\qquad B(2, 5) \ge 23 > 21,\qquad B(2, 6) \ge 30 > 28,\\
     B(3, 4) \ge 36 > 35,\qquad B(3, 5) \ge 57 > 56,\qquad B(3, 6) \ge 87 > 84.
@@ -128,23 +128,23 @@ Table~\ref{tab:summary} lists the machine-checked headline theorems in \texttt{F
 \toprule
 Lean~4 Theorem (\texttt{MainRecords}) & $(n, k)$ & Bihan $\binom{n+k}{n}$ & Proven Bound & Attribution / Margin \\
 \midrule
-\texttt{record\_B23\_14} & $(2, 3)$ & $10$ & $\mathbf{14}$ & $+4$ (new world record; beats $13$) \\
-\texttt{record\_B24\_17} & $(2, 4)$ & $15$ & $\mathbf{17}$ & $+2$ (new world record; beats $16$) \\
-\texttt{record\_B25\_23} & $(2, 5)$ & $21$ & $\mathbf{23}$ & $+2$ (Open Problem~1 resolved) \\
+\texttt{record\_B23\_14} & $(2, 3)$ & $10$ & $\mathbf{14}$ & $+4$ (improves upon $13$) \\
+\texttt{record\_B24\_17} & $(2, 4)$ & $15$ & $\mathbf{17}$ & $+2$ (improves upon $16$) \\
+\texttt{record\_B25\_23} & $(2, 5)$ & $21$ & $\mathbf{23}$ & $+2$ (Slice Induction) \\
 \texttt{record\_B26\_30} & $(2, 6)$ & $28$ & $\mathbf{30}$ & $+2$ (Slice Induction) \\
 \texttt{record\_B34\_36} & $(3, 4)$ & $35$ & $\mathbf{36}$ & $+1$ (Origin-Spike + Lift) \\
 \texttt{record\_B35\_57} & $(3, 5)$ & $56$ & $\mathbf{57}$ & $+1$ (Slice Tower + Lift) \\
 \texttt{record\_B36\_87} & $(3, 6)$ & $84$ & $\mathbf{87}$ & $+3$ (Slice Tower + Lift) \\
-\texttt{beats\_bihan\_n2\_ge4} & $(2, \forall k \ge 4)$ & $\binom{k+2}{2}$ & $\binom{k+2}{2} + 2$ & $+2$ (all $k \ge 4$) \\
-\texttt{beats\_bihan\_n2\_all\_k} & $(2, \forall k \ge 2)$ & $\binom{k+2}{2}$ & $> \binom{k+2}{2}$ & complete 2D coverage \\
-\texttt{beats\_bihan\_n3\_ge5} & $(3, \forall k \ge 5)$ & $\binom{k+3}{3}$ & $\binom{k+3}{3} + (2k-9)$ & $+(2k-9)$ (all $k \ge 5$) \\
-\texttt{beats\_bihan\_n3\_all\_k} & $(3, \forall k \ge 2)$ & $\binom{k+3}{3}$ & $> \binom{k+3}{3}$ & complete 3D coverage \\
-\texttt{beats\_bihan\_k2} & $(\forall n \ge 2,\; 2)$ & $\binom{n+2}{2}$ & $\binom{n+2}{2} + 1$ & $n=2$~\cite{ElHilany2018}; $n\ge 3$ new \\
-\texttt{beats\_bihan\_k3} & $(\forall n \ge 2,\; 3)$ & $\binom{n+3}{3}$ & $\binom{n+3}{3} + (n-1)$ & $+(n-1)$ (all $n \ge 2$) \\
-\texttt{beats\_bihan\_k4\_all\_n} & $(\forall n \ge 2,\; 4)$ & $\binom{n+4}{4}$ & $17, 36, 73, 133, \dots$ & $> 0$ (all $n \ge 2$) \\
+\texttt{exceeds\_binomial\_n2\_ge4} & $(2, \forall k \ge 4)$ & $\binom{k+2}{2}$ & $\binom{k+2}{2} + 2$ & $+2$ (all $k \ge 4$) \\
+\texttt{exceeds\_binomial\_n2\_all\_k} & $(2, \forall k \ge 2)$ & $\binom{k+2}{2}$ & $> \binom{k+2}{2}$ & complete 2D coverage \\
+\texttt{exceeds\_binomial\_n3\_ge5} & $(3, \forall k \ge 5)$ & $\binom{k+3}{3}$ & $\binom{k+3}{3} + (2k-9)$ & $+(2k-9)$ (all $k \ge 5$) \\
+\texttt{exceeds\_binomial\_n3\_all\_k} & $(3, \forall k \ge 2)$ & $\binom{k+3}{3}$ & $> \binom{k+3}{3}$ & complete 3D coverage \\
+\texttt{exceeds\_binomial\_k2} & $(\forall n \ge 2,\; 2)$ & $\binom{n+2}{2}$ & $\binom{n+2}{2} + 1$ & $n=2$~\cite{ElHilany2018}; $n\ge 3$ new \\
+\texttt{exceeds\_binomial\_k3} & $(\forall n \ge 2,\; 3)$ & $\binom{n+3}{3}$ & $\binom{n+3}{3} + (n-1)$ & $+(n-1)$ (all $n \ge 2$) \\
+\texttt{exceeds\_binomial\_k4\_all\_n} & $(\forall n \ge 2,\; 4)$ & $\binom{n+4}{4}$ & $17, 36, 73, 133, \dots$ & $> 0$ (all $n \ge 2$) \\
 \texttt{record\_diag\_2}--\texttt{6} & $(n = k \in \{2..6\})$ & $6,20,70,252,924$ & $7,22,73,257,930$ & $+1,+2,+3,+5,+6$ \\
-\texttt{beats\_bihan\_n\_gt\_k} & $(n > k \ge 2)$ & $\binom{n+k}{n}$ & $> \binom{n+k}{n}$ & entire half-plane ($N_0 = k+1$) \\
-\texttt{beats\_bihan\_k\_ge\_3n} & $(n \ge 2,\; k \ge 3n)$ & $\binom{n+k}{n}$ & $> \binom{n+k}{n}$ & entire upper cone $k \ge 3n$ \\
+\texttt{exceeds\_binomial\_n\_gt\_k} & $(n > k \ge 2)$ & $\binom{n+k}{n}$ & $> \binom{n+k}{n}$ & half-plane ($N_0 = k+1$) \\
+\texttt{exceeds\_binomial\_k\_ge\_3n} & $(n \ge 2,\; k \ge 3n)$ & $\binom{n+k}{n}$ & $> \binom{n+k}{n}$ & upper cone $k \ge 3n$ \\
 \bottomrule
 \end{tabular}
 \caption{Machine-checked headline bounds in \texttt{FewnomialElevator.MainRecords}, verified in Lean~4.36.0 using only the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.}
@@ -296,9 +296,9 @@ Iterating Theorem~\ref{thm:slice} $t = k - 2$ times yields a 2D nested tower of 
 \[
   R_0 = 1,\quad R_1 = 3,\quad R_2 = 7,\qquad R_j = \binom{j + 2}{2} - 1 \quad (3 \le j \le k),
 \]
-i.e., $(1, 3, 7, 9, 14, 20, 27, \dots)$: a $+1$ surplus at floor $j = 2$ and a constant $-1$ deficit at every floor $j \ge 3$!
+i.e., $(1, 3, 7, 9, 14, 20, 27, \dots)$: a $+1$ surplus at floor $j = 2$ and a constant $-1$ deficit at every floor $j \ge 3$.
 
-\begin{theorem}[Half-Plane Dominance $n > k \ge 2$, \texttt{Tower22Slice.beats\_bihan\_n\_gt\_k}]\label{thm:halfplane}
+\begin{theorem}[Half-Plane Binomial Excess $n > k \ge 2$, \texttt{Tower22Slice.exceeds\_binomial\_n\_gt\_k}]\label{thm:halfplane}
 For every $k \ge 2$ and every $n > k$,
 \[
   B(n, k) \;>\; \binom{n+k}{n}.
@@ -320,9 +320,9 @@ Both terms share the identical upper index $N = m + k - 3$, so by $(k - 2)\binom
 \]
 \end{proof}
 
-\section{New World-Record Witness \texorpdfstring{$B(2, 3) \ge 14$}{B(2,3) >= 14}, Complete 2D/3D Coverage, and Upper Cone \texorpdfstring{$k \ge 3n$}{k >= 3n}}
+\section{Explicit Witness \texorpdfstring{$B(2, 3) \ge 14$}{B(2,3) >= 14}, Complete 2D/3D Coverage, and Upper Cone \texorpdfstring{$k \ge 3n$}{k >= 3n}}
 
-To achieve a \emph{strictly positive} surplus at every high floor $j \ge 4$ in dimension $2$ --- resolving Open Problem~1 ($B(2, 5) > 21$) and conquering both $n \in \{2, 3\}$ for all $k \ge 2$ and the upper linear cone $k \ge 3n$ --- we construct a new $6$-monomial symmetric-antisymmetric bivariate witness (\texttt{WitnessB23\_14.lean}) attaining $14$ nondegenerate positive roots (improving the previous record $13$).
+To achieve a \emph{strictly positive} surplus at every high floor $j \ge 4$ in dimension $2$ --- settling $B(2, 5) > 21$ and covering both $n \in \{2, 3\}$ for all $k \ge 2$ and the upper linear cone $k \ge 3n$ --- we construct a new $6$-monomial symmetric-antisymmetric bivariate witness (\texttt{WitnessB23\_14.lean}) attaining $14$ nondegenerate positive roots (improving upon the earlier $13$).
 
 \subsection{The Explicit 6-Monomial Witness for \texorpdfstring{$B(2, 3) \ge 14 > 10$}{B(2,3) >= 14 > 10}}
 
@@ -350,12 +350,12 @@ while on the diagonal $x = y = \sqrt{s}$ ($s > 0$), $F_1(\sqrt{s}, \sqrt{s}) = 0
 \]
 with diagonal Jacobian determinant $-232\, s\, D'_{14}(s)\, s^{-247}\, (s^{305} - 7)$.
 
-\begin{theorem}[New World Record $B(2, 3) \ge 14$ and Nested Base Tower, \texttt{WitnessB23\_14.lean}]\label{thm:w14}
+\begin{theorem}[Explicit Witness $B(2, 3) \ge 14$ and Nested Base Tower, \texttt{WitnessB23\_14.lean}]\label{thm:w14}
 The $6$-monomial system above forms a $2$-dimensional nested tower of codimension $3$ with exact floor counts $(1, 2, 0, 14)$:
 \begin{itemize}
   \item Floor~$0$ ($3$ monomials): $1$ exact diagonal root $x = y = (-w_0/2)^{1/116}$;
   \item Floor~$1$ ($4$ monomials): $2$ simple diagonal roots of $w_0 + 2 s^{58} + w_1 s^{108} = 0$;
-  \item Floor~$3$ ($6$ monomials): $6$ simple off-diagonal roots of $G_{14}(u) = 0$ on $u > 1$ ($12$ symmetric off-diagonal roots) \emph{plus} $2$ simple diagonal roots of $D_{14}(s) = 0$: $s_1 \approx 0.99748$ ($s_1^{305} < 7$) and $s_2 \approx 1.00640042905$ sitting just $9.63 \times 10^{-12}$ above the pitchfork threshold $7^{1/305}$ with certified $s_2^{305} > 7$, giving $14$ nondegenerate positive roots!
+  \item Floor~$3$ ($6$ monomials): $6$ simple off-diagonal roots of $G_{14}(u) = 0$ on $u > 1$ ($12$ symmetric off-diagonal roots) \emph{plus} $2$ simple diagonal roots of $D_{14}(s) = 0$: $s_1 \approx 0.99748$ ($s_1^{305} < 7$) and $s_2 \approx 1.00640042905$ sitting just $9.63 \times 10^{-12}$ above the pitchfork threshold $7^{1/305}$ with certified $s_2^{305} > 7$, giving $14$ nondegenerate positive roots.
 \end{itemize}
 \end{theorem}
 
@@ -371,15 +371,15 @@ Iterating Theorem~\ref{thm:slice} $t = k - 3$ times produces a 2D nested tower o
 \]
 This immediately delivers:
 \begin{enumerate}
-  \item \textbf{Complete 2D coverage ($n = 2$, all $k \ge 2$):} $B(2, 4) \ge 17 > 15$, $B(2, 5) \ge 23 > 21$ (resolving Open Problem~1), $B(2, 6) \ge 30 > 28$, and $B(2, k) \ge \binom{k+2}{2} + 2$ for every $k \ge 4$.
+  \item \textbf{Complete 2D coverage ($n = 2$, all $k \ge 2$):} $B(2, 4) \ge 17 > 15$, $B(2, 5) \ge 23 > 21$, $B(2, 6) \ge 30 > 28$, and $B(2, k) \ge \binom{k+2}{2} + 2$ for every $k \ge 4$.
   \item \textbf{Complete 3D coverage ($n = 3$, all $k \ge 2$):} A single Elevator Lift (Theorem~\ref{thm:elevator}) sums the floors:
   \[
     \sum_{j=0}^{k} R_j \;=\; \binom{k + 3}{3} + (0 - 1 - 6 + 4) + 2(k - 3) \;=\; \binom{k + 3}{3} + (2k - 9) \qquad (\forall k \ge 5),
   \]
-  giving $B(3, 5) \ge 57 > 56$, $B(3, 6) \ge 87 > 84$, $B(3, 7) \ge 125 > 120$, and together with $(3,2) \ge 11$, $(3,3) \ge 22$, $(3,4) \ge 36$, strict dominance for every $k \ge 2$.
+  giving $B(3, 5) \ge 57 > 56$, $B(3, 6) \ge 87 > 84$, $B(3, 7) \ge 125 > 120$, and together with $(3,2) \ge 11$, $(3,3) \ge 22$, $(3,4) \ge 36$, strict excess over $\binom{k+3}{3}$ for every $k \ge 2$.
 \end{enumerate}
 
-\begin{theorem}[Upper Linear Cone Dominance $k \ge 3n$, \texttt{WitnessB23\_14.beats\_bihan\_large\_k}]\label{thm:cone}
+\begin{theorem}[Upper Linear Cone $k \ge 3n$, \texttt{WitnessB23\_14.exceeds\_binomial\_large\_k}]\label{thm:cone}
 For every $n \ge 2$ and every $k \ge 3n$,
 \[
   B(n, k) \;>\; \binom{n+k}{n}.
@@ -431,8 +431,8 @@ For every $m \ge 0$, there exist alternating-sign tail coefficients $a_0 > 0, a_
 
 Lifting Theorem~\ref{thm:tower11} via Theorem~\ref{thm:elevator} yields:
 \begin{itemize}
-  \item $B(n, 2) \ge \binom{n+2}{2} + 1$ for all $n \ge 2$ (\texttt{beats\_bihan\_k2});
-  \item $B(n, 3) \ge \binom{n+3}{3} + (n - 1)$ for all $n \ge 2$ (\texttt{beats\_bihan\_k3});
+  \item $B(n, 2) \ge \binom{n+2}{2} + 1$ for all $n \ge 2$ (\texttt{exceeds\_binomial\_k2});
+  \item $B(n, 3) \ge \binom{n+3}{3} + (n - 1)$ for all $n \ge 2$ (\texttt{exceeds\_binomial\_k3});
   \item $B(n, 4) \ge \binom{n+4}{4} + \frac{(n-3)(n+2)}{2}$ for all $n \ge 4$ ($73, 133, 222, \dots$);
   \item Diagonals $B(2,2)\ge 7$, $B(3,3)\ge 22$, $B(4,4)\ge 73$, $B(5,5)\ge 257$, and $B(6,6)\ge 930$.
 \end{itemize}
@@ -452,7 +452,7 @@ For sufficiently large $K \in \N$, the $7$-monomial system above forms a $2$-dim
 \]
 \end{theorem}
 
-Combined with $B(2, 4) \ge 17 > 15$ (Proposition~\ref{prop:slice14}) and Theorem~\ref{thm:tower11} for $n \ge 4$, this proves $B(n, 4) > \binom{n+4}{4}$ for \emph{every} $n \ge 2$ (\texttt{beats\_bihan\_k4\_all\_n}).
+Combined with $B(2, 4) \ge 17 > 15$ (Proposition~\ref{prop:slice14}) and Theorem~\ref{thm:tower11} for $n \ge 4$, this proves $B(n, 4) > \binom{n+4}{4}$ for \emph{every} $n \ge 2$ (\texttt{exceeds\_binomial\_k4\_all\_n}).
 
 \section{Formal Verification in Lean~4, CI, and 500-Digit Certification}
 
@@ -505,7 +505,7 @@ Slice Step 2 on $W_{14}$ ($B(2, 5) \ge 23 > 21$) & $(2, 8)$ & $\mathbf{23}$ & $1
 
 We have shown that Bihan's binomial bound $\binom{n+k}{n}$ is strictly exceeded for all $(n, k)$ with $n \in \{2, 3\}$ ($k \ge 2$), all $k \in \{2, 3, 4\}$ ($n \ge 2$), five consecutive diagonals $n = k \in \{2, 3, 4, 5, 6\}$, the entire lower half-plane $n > k \ge 2$, and the entire upper linear cone $k \ge 3n$ ($n \ge 2$). Two concrete open questions remain:
 \begin{enumerate}
-  \item \textbf{Closing the narrow wedge $n \le k < 3n$ ($n \ge 4$):} The only pairs $(n, k)$ ($n \ge 2, k \ge 2$) not yet proved to beat $\binom{n+k}{n}$ lie in the wedge $n \le k < 3n$ for $n \ge 4$, with $n = k \in \{4, 5, 6\}$ already settled (the smallest open pair is $(n, k) = (4, 5)$, where $\binom{9}{4} = 126$). Finding a bivariate slice tower with floor counts $(1, 3, 7, \ge 12, \dots)$ --- combining a non-empty Floor~$2$ ($R_2 = 7$) with a slice step reaching $R_3 \ge 12$ and $S \ge 5$ --- would simultaneously eliminate all lower-floor deficits and prove $B(n, k) > \binom{n+k}{n}$ for \emph{every} $n \ge 2, k \ge 2$ at once!
+  \item \textbf{Closing the narrow wedge $n \le k < 3n$ ($n \ge 4$):} The only pairs $(n, k)$ ($n \ge 2, k \ge 2$) not yet proved to exceed $\binom{n+k}{n}$ lie in the wedge $n \le k < 3n$ for $n \ge 4$, with $n = k \in \{4, 5, 6\}$ already settled (the smallest open pair is $(n, k) = (4, 5)$, where $\binom{9}{4} = 126$). Finding a bivariate slice tower with floor counts $(1, 3, 7, \ge 12, \dots)$ --- combining a non-empty Floor~$2$ ($R_2 = 7$) with a slice step reaching $R_3 \ge 12$ and $S \ge 5$ --- would simultaneously eliminate all lower-floor deficits and prove $B(n, k) > \binom{n+k}{n}$ for \emph{every} $n \ge 2, k \ge 2$.
   \item \textbf{Leading-order growth:} For fixed $k$, our iterated lift improves $\binom{n+k}{n}$ by $\Theta(n^{k-2})$ while preserving the leading term $n^k / k!$; for fixed $n = 2$, our slice induction improves $\binom{k+2}{2}$ by $+2$ while preserving $\frac{1}{2} k^2$. Achieving a strictly larger leading constant in either $n$ or $k$ remains open.
 \end{enumerate}
 
@@ -526,14 +526,14 @@ T.-Y.~Li, J.~M.~Rojas, and X.~Wang, \emph{Counting real connected components of 
 \bibitem{BihanSottile2007}
 F.~Bihan and F.~Sottile, \emph{New fewnomial upper bounds from Gale dual polynomial systems}, Mosc.\ Math.\ J.\ \textbf{7} (2007), no.~3, 387--407.
 
-\bibitem{BihanSpaenlehauer2017}
-F.~Bihan and P.-J.~Spaenlehauer, \emph{Sparse polynomial systems with many positive solutions from bipartite simplicial complexes}, J.\ Symbolic Comput.\ \textbf{79} (2017), 344--358.
+\bibitem{BihanSpaenlehauer2015}
+F.~Bihan and P.-J.~Spaenlehauer, \emph{Sparse polynomial systems with many positive solutions from bipartite simplicial complexes}, arXiv preprint \texttt{arXiv:1510.05622}, 2015.
 
 \bibitem{ElHilany2018}
 B.~El~Hilany, \emph{Constructing polynomial systems with many positive solutions using tropical geometry}, Rev.\ Mat.\ Complut.\ \textbf{31} (2018), no.~2, 525--544, \texttt{arXiv:1703.02272}.
 
-\bibitem{BihanSantosSpaenlehauer2020}
-F.~Bihan, F.~Santos, and P.-J.~Spaenlehauer, \emph{A polyhedral method for sparse systems with many positive solutions}, SIAM J.\ Appl.\ Algebra Geom.\ \textbf{4} (2020), no.~3, 456--485.
+\bibitem{BihanSantosSpaenlehauer2018}
+F.~Bihan, F.~Santos, and P.-J.~Spaenlehauer, \emph{A polyhedral method for sparse systems with many positive solutions}, SIAM J.\ Appl.\ Algebra Geom.\ \textbf{2} (2018), no.~4, 620--645, \texttt{arXiv:1804.05683}.
 
 \bibitem{Besevic2026Switch}
 I.~Besevic, \emph{Universal monomial switching and elementary symmetric fewnomial systems}, Zenodo preprint, DOI: \href{https://doi.org/10.5281/zenodo.24672997}{10.5281/zenodo.24672997}, 2026.
