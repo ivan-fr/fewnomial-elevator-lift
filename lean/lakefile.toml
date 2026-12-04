@@ -1,0 +1,10 @@
+name = "fewnomial-elevator-lift"
+version = "0.1.0"
+defaultTargets = ["FewnomialElevator"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "FewnomialElevator"

@@ -1,0 +1,14 @@
+# Lean build artifacts
+lean/.lake/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Proprietary local discovery engines & private experiments (NEVER publish)
+rust/
+engine/
+private/
+search/
+scratch/
+*.local.*
