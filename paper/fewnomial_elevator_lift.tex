@@ -33,7 +33,6 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Rpos}{\mathbb{R}_{>0}}
-\newcommand{\binomnk}[2]{\binom{#1}{#2}}
 
 \title{\textbf{Beating Binomial Fewnomial Lower Bounds Across All Codimensions via Iterated Multi-Floor Monomial Switching and Origin Spikes}}
 
@@ -47,42 +46,43 @@
 \maketitle
 
 \begin{abstract}
-Let $B(n, k)$ denote the maximum number of nondegenerate positive solutions in $\Rpos^n$ of a system of $n$ real polynomial (or equivalently Laurent) equations supported on $n + k + 1$ monomials (codimension $k$). In a recent preprint (\emph{Polynomial systems with $\binom{n+k}{n}$ positive solutions}, \texttt{arXiv:2612.02674}, December 2026), F.~Bihan constructed systems attaining $\binom{n+k}{n}$ positive solutions for every $(n, k)$ and observed that $(n, k) = (2, 2)$ was the only known case exceeding this binomial bound.
+Let $B(n, k)$ denote the maximum number of nondegenerate positive solutions in $\Rpos^n$ of a system of $n$ real polynomial (or equivalently Laurent) equations supported on $m = n + k + 1$ common monomials (codimension $k = m - n - 1$). In a recent preprint (\emph{Polynomial systems with $\binom{n+k}{n}$ positive solutions}, \texttt{arXiv:2612.02674}, December 2026), F.~Bihan constructed systems attaining $\binom{n+k}{n}$ positive solutions for every $(n, k)$ and observed that this was the best known general lower bound except for $(n, k) = (2, 2)$, where $B(2, 2) \ge 7 > 6$ was first established by B.~El~Hilany (\emph{Rev.\ Mat.\ Complut.}, 2018).
 
-We refute the optimality of $\binom{n+k}{n}$ across infinite families of dimensions and codimensions by combining two elementary, purely analytical mechanisms:
+We strictly improve upon $\binom{n+k}{n}$ across infinite families of dimensions and codimensions by combining two elementary, purely analytical mechanisms:
 \begin{enumerate}
-  \item The \textbf{Universal Nested Elevator Lift} (iterated $(k+1)$-floor ON/OFF monomial switching), which lifts any $n$-dimensional nested tower with prefix root counts $(R_0, \dots, R_k)$ into dimension $n+1$ with exact Pascal partial-sum prefix counts $R'_L = \sum_{l=0}^L R_l$, using only $C^1$ Banach-contraction root persistence (no tropical geometry or polyhedral subdivisions).
+  \item The \textbf{Universal Nested Elevator Lift} (iterated $(k+1)$-floor ON/OFF monomial switching), which lifts any $n$-dimensional nested tower with prefix root counts $(R_0, \dots, R_k)$ into dimension $n+1$ with exact Pascal partial-sum prefix counts $R'_L = \sum_{l=0}^L R_l$, proved using only quantitative $C^1$ Banach-contraction root persistence (no tropical geometry or polyhedral subdivisions).
   \item An \textbf{Origin-Spike $+3$-Root Mechanism}, which adds a single steep negative diagonal monomial to a $6$-monomial bivariate witness for $B(2, 3) \ge 13$ to create three new nondegenerate positive roots simultaneously while preserving all $13$ existing roots.
 \end{enumerate}
 Consequently, we prove:
 \begin{itemize}
-  \item $B(n, 2) \ge \binom{n+2}{2} + 1$ and $B(n, 3) \ge \binom{n+3}{3} + (n - 1)$ for \emph{all} $n \ge 2$;
+  \item $B(n, 2) \ge \binom{n+2}{2} + 1$ (new for all $n \ge 3$; $n = 2$ due to El~Hilany) and $B(n, 3) \ge \binom{n+3}{3} + (n - 1)$ for \emph{all} $n \ge 2$;
   \item $B(2, 3) \ge 13 > 10$, $B(2, 4) \ge 16 > 15$, $B(3, 4) \ge 36 > 35$, and $B(n, 4) > \binom{n+4}{4}$ for \emph{all} $n \ge 2$;
-  \item five consecutive diagonal records: $B(2, 2) \ge 7$, $B(3, 3) \ge 22$, $B(4, 4) \ge 73$, $B(5, 5) \ge 257$, and $B(6, 6) \ge 930$;
+  \item five consecutive diagonal bounds exceeding $\binom{2n}{n}$: $B(2, 2) \ge 7$ (El~Hilany), $B(3, 3) \ge 22$, $B(4, 4) \ge 73$, $B(5, 5) \ge 257$, and $B(6, 6) \ge 930$;
   \item \textbf{Universal Asymptotic Dominance:} for \emph{every} fixed codimension $k \ge 2$, there exists $N_0(k)$ such that $B(n, k) \ge \binom{n+k}{n} + \Omega(n^{k-2}) > \binom{n+k}{n}$ for all $n \ge N_0(k)$.
 \end{itemize}
-Every theorem in this paper is completely formalized and machine-checked in pure \textbf{Lean~4.36.0} (zero \texttt{sorry}, zero \texttt{native\_decide}, using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), accompanied by an independent $500$-digit primal multivariate certification in \texttt{mpmath}.
+Every theorem in this paper is completely formalized and machine-checked in pure \textbf{Lean~4.36.0} (zero \texttt{sorry}, zero \texttt{native\_decide}, using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), backed by continuous integration and an independent $500$-digit primal multivariate verification in \texttt{mpmath}.
 \end{abstract}
 
 \section{Introduction}
 
-By Khovanskii's fewnomial theory~\cite{Khovanskii1980,Khovanskii1991}, the number of nondegenerate positive real solutions in $\Rpos^n$ of a system of $n$ real polynomial equations supported on $m = n + k + 1$ monomials is bounded solely in terms of $n$ and the codimension $k = m - n - 1$, independently of the degrees. Let $B(n, k)$ denote the supremum (maximum) of this count over all such systems with nondegenerate positive solutions.
+By Khovanskii's fewnomial theory~\cite{Khovanskii1980,Khovanskii1991}, the number of nondegenerate positive real solutions in $\Rpos^n$ of a system of $n$ real polynomial equations supported on $m = n + k + 1$ common monomials is bounded solely in terms of $n$ and the codimension $k = m - n - 1$, independently of the degrees. Let $B(n, k)$ denote the maximum of this count over all such systems.
 
 The sharpest general upper bound is due to Bihan and Sottile~\cite{BihanSottile2007}:
 \[
   B(n, k) \;\le\; \frac{e^2 + 3}{4}\, 2^{\binom{k}{2}}\, n^k.
 \]
-On the lower-bound side, Li, Rojas, and Wang~\cite{LiRojasWang2003} showed that $B(2, 2) \ge 5$, Haas~\cite{Haas2002} constructed a bivariate $5$-monomial system with $5$ positive roots (and a circuit construction), and Bihan~\cite{Bihan2007} together with subsequent constructions established $B(2, 2) \ge 7$ (note also that the exact value of $B(2, 2)$ remains open between $7$ and $15$~\cite{BihanSottile2007}). Very recently, Bihan~\cite{Bihan2026} constructed explicit polynomial systems with $\binom{n+k}{n}$ positive solutions for all $n, k \ge 1$, improving previous general lower bounds and noting that $(n, k) = (2, 2)$ was the only known pair where $B(n, k) > \binom{n+k}{n}$.
+On the lower-bound side in dimension $n = 2$ and codimension $k = 2$ ($m = 5$ monomials), Haas~\cite{Haas2002} and Li, Rojas, and Wang~\cite{LiRojasWang2003} established $B(2, 2) \ge 5$, and \textbf{Boulos El~Hilany}~\cite{ElHilany2018} established the landmark record $B(2, 2) \ge 7$ by passing beyond transversal tropical patchworking (which yields at most $6$ positive solutions) to non-transversal intersections of tropical curves. In higher dimensions, Bihan and Spaenlehauer~\cite{BihanSpaenlehauer2017} and Bihan, Santos, and Spaenlehauer~\cite{BihanSantosSpaenlehauer2020} developed polyhedral methods for constructing sparse systems with many positive solutions. Very recently, Bihan~\cite{Bihan2026} gave a clean general construction attaining $\binom{n+k}{n}$ positive solutions for every $(n, k)$, noting that this was the best known general lower bound for all $(n, k)$ except $(n, k) = (2, 2)$.
 
-In this paper, we show that the binomial bound $\binom{n+k}{n}$ is strictly suboptimal across every codimension $k \ge 2$ and for all dimensions $n \ge 2$ when $k \in \{2, 3, 4\}$.
+In earlier work~\cite{Besevic2026Switch}, we introduced a $2$-state ON/OFF monomial switching operator together with an elementary $6$-monomial bivariate witness for $B(2, 3) \ge 13$, which yielded $B(3, 2) \ge 10$, $B(3, 3) \ge 17$, $B(4, 4) \ge 44$, $B(5, 5) \ge 130$, and $B(6, 6) \ge 351$ --- all subsequently matched or surpassed by Bihan's $\binom{n+k}{n} = 10, 20, 70, 252, 924$. In the present paper, we generalize $2$-state switching to a \textbf{$(k+1)$-floor cascaded ON/OFF switching operator} (the \emph{Universal Nested Elevator Lift}) and combine it with a new \emph{Origin-Spike} construction, strictly surpassing $\binom{n+k}{n}$ across every codimension $k \ge 2$.
 
 \begin{theorem}[Main Headline Bounds]\label{thm:main}
-The following lower bounds hold for nondegenerate positive solutions of polynomial systems of $n$ equations in $n$ variables supported on $n + k + 1$ monomials:
+Let $B(n, k)$ denote the maximum number of nondegenerate positive solutions in $\Rpos^n$ of a system of $n$ real polynomial equations supported on $m = n + k + 1$ common monomials. Then:
 \begin{enumerate}
   \item \textbf{Codimension $k = 2$ (all $n \ge 2$):}
   \[
-    B(n, 2) \;\ge\; \binom{n+2}{2} + 1.
+    B(n, 2) \;\ge\; \binom{n+2}{2} + 1
   \]
+  (for $n = 2$, $B(2, 2) \ge 7$ is due to El~Hilany~\cite{ElHilany2018}; the lifted family for $n \ge 3$ is new).
   \item \textbf{Codimension $k = 3$ (all $n \ge 2$):}
   \[
     B(n, 3) \;\ge\; \binom{n+3}{3} + (n - 1), \qquad\text{and}\qquad B(2, 3) \ge 13 > 10.
@@ -91,12 +91,12 @@ The following lower bounds hold for nondegenerate positive solutions of polynomi
   \[
     B(2, 4) \ge 16 > 15, \qquad B(3, 4) \ge 36 > 35, \qquad\text{and}\qquad B(n, 4) > \binom{n+4}{4} \quad \forall n \ge 2.
   \]
-  \item \textbf{Five consecutive diagonal records ($n = k = 2, 3, 4, 5, 6$):}
+  \item \textbf{Five consecutive diagonal bounds ($n = k = 2, 3, 4, 5, 6$):}
   \begin{gather*}
     B(2,2) \ge 7 > 6,\qquad B(3,3) \ge 22 > 20,\qquad B(4,4) \ge 73 > 70,\\
     B(5,5) \ge 257 > 252,\qquad B(6,6) \ge 930 > 924.
   \end{gather*}
-  \item \textbf{Every codimension $k \ge 2$ eventually beaten:} For every $k \ge 2$, there exists $N_0(k) \in \N$ such that for every $n \ge N_0(k)$,
+  \item \textbf{Every codimension $k \ge 2$ eventually exceeded:} For every $k \ge 2$, there exists $N_0(k) \in \N$ such that for every $n \ge N_0(k)$,
   \[
     B(n, k) \;>\; \binom{n+k}{n},
   \]
@@ -104,22 +104,22 @@ The following lower bounds hold for nondegenerate positive solutions of polynomi
 \end{enumerate}
 \end{theorem}
 
-Table~\ref{tab:summary} summarizes the Lean~4 theorem names and concrete record values.
+Table~\ref{tab:summary} lists every machine-checked headline theorem in \texttt{FewnomialElevator.MainRecords}.
 
 \begin{table}[ht]
 \centering
 \small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Lean~4 Theorem (\texttt{MainRecords}) & $(n, k)$ & Bihan $\binom{n+k}{n}$ & Our Proven Bound & Excess \\
+Lean~4 Theorem (\texttt{MainRecords}) & $(n, k)$ & Bihan $\binom{n+k}{n}$ & Proven Bound & Attribution / Margin \\
 \midrule
-\texttt{beats\_bihan\_k2} & $(\forall n \ge 2,\; 2)$ & $\binom{n+2}{2}$ & $\binom{n+2}{2} + 1$ & $+1$ \\
-\texttt{beats\_bihan\_k3} & $(\forall n \ge 2,\; 3)$ & $\binom{n+3}{3}$ & $\binom{n+3}{3} + (n-1)$ & $+(n-1)$ \\
-\texttt{record\_B23\_13} & $(2, 3)$ & $10$ & $\mathbf{13}$ & $+3$ \\
-\texttt{record\_B24\_16} & $(2, 4)$ & $15$ & $\mathbf{16}$ & $+1$ \\
-\texttt{record\_B34\_36} & $(3, 4)$ & $35$ & $\mathbf{36}$ & $+1$ \\
-\texttt{beats\_bihan\_k4\_all\_n} & $(\forall n \ge 2,\; 4)$ & $\binom{n+4}{4}$ & $16, 36, 73, 133, 222, \dots$ & $> 0$ \\
-\texttt{record\_diag\_2} & $(2, 2)$ & $6$ & $\mathbf{7}$ & $+1$ \\
+\texttt{beats\_bihan\_k2} & $(\forall n \ge 2,\; 2)$ & $\binom{n+2}{2}$ & $\binom{n+2}{2} + 1$ & $n=2$~\cite{ElHilany2018}; $n\ge 3$ new \\
+\texttt{beats\_bihan\_k3} & $(\forall n \ge 2,\; 3)$ & $\binom{n+3}{3}$ & $\binom{n+3}{3} + (n-1)$ & $+(n-1)$ (all $n \ge 2$) \\
+\texttt{record\_B23\_13} & $(2, 3)$ & $10$ & $\mathbf{13}$ & $+3$ (reused~\cite{Besevic2026Switch}) \\
+\texttt{record\_B24\_16} & $(2, 4)$ & $15$ & $\mathbf{16}$ & $+1$ (Origin-Spike) \\
+\texttt{record\_B34\_36} & $(3, 4)$ & $35$ & $\mathbf{36}$ & $+1$ (Elevator Lift) \\
+\texttt{beats\_bihan\_k4\_all\_n} & $(\forall n \ge 2,\; 4)$ & $\binom{n+4}{4}$ & $16, 36, 73, 133, \dots$ & $> 0$ (all $n \ge 2$) \\
+\texttt{record\_diag\_2} & $(2, 2)$ & $6$ & $7$ & El~Hilany~\cite{ElHilany2018} \\
 \texttt{record\_diag\_3} & $(3, 3)$ & $20$ & $\mathbf{22}$ & $+2$ \\
 \texttt{record\_diag\_4} & $(4, 4)$ & $70$ & $\mathbf{73}$ & $+3$ \\
 \texttt{record\_diag\_5} & $(5, 5)$ & $252$ & $\mathbf{257}$ & $+5$ \\
@@ -127,63 +127,97 @@ Lean~4 Theorem (\texttt{MainRecords}) & $(n, k)$ & Bihan $\binom{n+k}{n}$ & Our 
 \texttt{beats\_bihan\_all\_k\_eventually} & $(\forall k \ge 2,\; n \ge N_0)$ & $\binom{n+k}{n}$ & $\binom{n+k}{n} + \Omega(n^{k-2})$ & $\Omega(n^{k-2})$ \\
 \bottomrule
 \end{tabular}
-\caption{All machine-checked headline bounds in \texttt{FewnomialElevator.MainRecords}, verified in Lean~4.36.0 with axioms \texttt{[propext, Classical.choice, Quot.sound]} only.}
+\caption{All machine-checked headline bounds in \texttt{FewnomialElevator.MainRecords}, verified in Lean~4.36.0 using only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.}
 \label{tab:summary}
 \end{table}
 
 \section{The Universal Nested Elevator Lift Theorem}
 
-Multiplying every equation in a Laurent system by a common monomial $x^\gamma$ ($x \in \Rpos^n$) clears negative exponents without changing either the positive root set or the invertibility of the logarithmic Jacobian $J_{\log} F(x) = \bigl(x_r \frac{\partial F_i}{\partial x_r}(x)\bigr)_{1 \le i, r \le n}$ (proved in \texttt{PrimalSystem.lean}). Thus, working with Laurent systems on $n + k + 1$ distinct integer exponent vectors in $\Z^n$ is strictly equivalent to working with genuine polynomial systems in $\R[x_1, \dots, x_n]$ of the same support cardinality.
+Multiplying every equation in a Laurent system by a single monomial $x^\gamma$ ($x \in \Rpos^n$) clears negative exponents without altering either the positive root set or the nonvanishing of the logarithmic Jacobian $J_{\log} F(x) = \bigl(x_r \frac{\partial F_i}{\partial x_r}(x)\bigr)_{1 \le i, r \le n}$ (\texttt{PrimalSystem.lean}). Thus, Laurent systems supported on $m = n + k + 1$ distinct exponent vectors in $\Z^n$ are strictly equivalent to polynomial systems of the same support cardinality.
 
 \begin{definition}[Nested Fewnomial Tower]
-An \emph{$n$-dimensional nested tower of codimension $k$} with floor counts $R = (R_0, R_1, \dots, R_k) \in \N^{k+1}$ consists of:
-\begin{itemize}
-  \item $n + k + 1$ pairwise distinct exponent vectors $e_0, e_1, \dots, e_{n+k} \in \Z^n$ with $e_0 = 0$;
-  \item a coefficient matrix $C = (c_{i,j}) \in \R^{n \times (n+k+1)}$;
-\end{itemize}
-such that for every floor $l \in \{0, 1, \dots, k\}$, the truncated $(n + l + 1)$-monomial prefix system
+An \emph{$n$-dimensional nested tower of codimension $k$} with floor counts $R = (R_0, R_1, \dots, R_k) \in \N^{k+1}$ consists of $n + k + 1$ pairwise distinct exponent vectors $e_0, e_1, \dots, e_{n+k} \in \Z^n$ with $e_0 = 0$ and a coefficient matrix $C = (c_{i,j}) \in \R^{n \times (n+k+1)}$ such that for every floor $l \in \{0, 1, \dots, k\}$, the truncated $(n + l + 1)$-monomial prefix system
 \[
   F^{(l)}_i(x) \;=\; \sum_{j=0}^{n+l} c_{i,j}\, x^{e_j} \;=\; 0 \qquad (1 \le i \le n)
 \]
 admits at least $R_l$ distinct nondegenerate positive solutions in $\Rpos^n$.
 \end{definition}
 
-Note that any nested tower with arbitrary $e_0 \in \Z^n$ immediately normalizes to $e_0 = 0$ via $e_j \mapsto e_j - e_0$ (\texttt{NestedTower.ofUnshifted}).
+Any tower with arbitrary $e_0 \in \Z^n$ normalizes immediately to $e_0 = 0$ via $e_j \mapsto e_j - e_0$ (\texttt{NestedTower.ofUnshifted}). We first recall the standard quantitative $C^1$ persistence lemma proved from scratch via the Banach fixed-point theorem in \texttt{RootPersistence.lean}.
+
+\begin{lemma}[Quantitative $C^1$ Root Persistence, \texttt{RootPersistence.lean}]\label{lem:c1}
+Let $G_0 : \R^d \to \R^d$ be $C^1$ with a simple zero $v^* \in \R^d$ ($G_0(v^*) = 0$ and $\det DG_0(v^*) \neq 0$). For every sufficiently small radius $\rho > 0$, there exists $\varepsilon > 0$ such that any $C^1$ map $G : \R^d \to \R^d$ satisfying
+\[
+  \sup_{\|v - v^*\|_\infty \le \rho} \|G(v) - G_0(v)\|_\infty < \varepsilon
+  \qquad\text{and}\qquad
+  \sup_{\|v - v^*\|_\infty \le \rho} \|DG(v) - DG_0(v)\|_{\mathrm{op}} < \varepsilon
+\]
+admits a unique root $v \in B_\infty(v^*, \rho)$ with $G(v) = 0$ and $\det DG(v) \neq 0$.
+\end{lemma}
 
 \begin{theorem}[Universal Nested Elevator Lift --- Iterated Multi-Floor ON/OFF Switching]\label{thm:elevator}
-Let $\mathcal{T}$ be an $n$-dimensional nested tower of codimension $k$ with floor counts $(R_0, R_1, \dots, R_k)$. Then there exists an $(n+1)$-dimensional nested tower $\mathcal{T}'$ of the same codimension $k$ whose floor counts satisfy the exact Pascal partial-sum identity:
+Let $\mathcal{T}$ be an $n$-dimensional nested tower of codimension $k$ with floor counts $(R_0, R_1, \dots, R_k)$. Then there exists an $(n+1)$-dimensional nested tower $\mathcal{T}'$ of codimension $k$ whose floor counts satisfy the exact Pascal partial-sum identity
 \[
   R'_L \;=\; \sum_{l=0}^{L} R_l \qquad \text{for every } L \in \{0, 1, \dots, k\}.
 \]
 \end{theorem}
 
-\begin{proof}[Proof structure (formalized in \texttt{NestedTower.elevatorLift})]
-Introduce a new positive variable $z > 0$ and one fresh monomial, forming $n + k + 2$ distinct exponent vectors in $\Z^{n+1}$:
+\begin{proof}
+For each floor $l \in \{0, \dots, k\}$, let $\{x^{(l, q)}\}_{q=1}^{R_l} \subset \Rpos^n$ be the $R_l$ distinct nondegenerate positive roots of $F^{(l)}(x) = 0$, and write $u^{(l, q)} = \log x^{(l, q)} \in \R^n$ for their logarithmic coordinates. Choose a compact radius $\rho > 0$ small enough that for each $l$, the closed balls $\overline{B}_\infty(u^{(l, q)}, \rho)$ ($1 \le q \le R_l$) are pairwise disjoint. Let $B_0 \ge 1$ be an upper bound on $\max_{j, l, q} \sup_{u \in \overline{B}_\infty(u^{(l,q)}, \rho)} e^{|e_j \cdot u|}$, so that every monomial $x^{e_j}$ lies in $[B_0^{-1}, B_0]$ on all root balls.
+
+\medskip\noindent\textbf{Step 1: Lifted exponents and alternating switching equation.}
+Fix two large parameters $M > 1$ (weight ratio) and $R \in \N_{>1}$ (exponent ratio), to be chosen sequentially with $M$ sufficiently large first and then $R$ sufficiently large depending on $M$. Define $n + k + 2$ exponents in $\Z^{n+1}$ by appending an $(n+1)$-st coordinate $d_j$:
 \[
   \tilde{e}_j = (e_j, d_j) \quad (0 \le j \le n + k), \qquad \tilde{e}_{n+k+1} = (0, d_{n+k+1}),
 \]
-with $d_0 = d_1 = \dots = d_n = 0$ and a rapidly increasing integer schedule $0 < d_{n+1} \ll d_{n+2} \ll \dots \ll d_{n+k+1}$. Retain the $n$ equations of $\mathcal{T}$ (with coefficient $0$ on $\tilde{e}_{n+k+1}$), and append an $(n+1)$-st \emph{switching equation} with alternating-sign weights $0 < \delta_0 \ll \delta_1 \ll \dots \ll \delta_{k+1}$:
+where
 \[
-  F_{n+1}(x, z) \;=\; \delta_0 \;+\; \sum_{r=0}^{k} (-1)^{r+1}\, \delta_{r+1}\, x^{\tilde{e}_{n+1+r}^{(x)}}\, z^{d_{n+1+r}} \;=\; 0.
+  d_0 = d_1 = \dots = d_n = 0, \qquad d_{n+1+r} = R^r \quad (0 \le r \le k).
 \]
-For any prefix $L \in \{0, \dots, k\}$ and any sub-floor $l \in \{0, \dots, L\}$, choose the asymptotic regime where the $(l+1)$-st switching term balances the $l$-th active term in $F_{n+1}$:
+Since $e_0, \dots, e_{n+k}$ are pairwise distinct and $d_{n+k+1} = R^k > d_j$ for all $j \le n + k$, the vectors $\tilde{e}_0, \dots, \tilde{e}_{n+k+1}$ are pairwise distinct with $\tilde{e}_0 = (0, 0)$. Define the lifted $(n+1) \times (n+k+2)$ system $\tilde{F}(x, z)$ by keeping the first $n$ equations of $\mathcal{T}$ (with coefficient $0$ on $\tilde{e}_{n+k+1}$):
 \[
-  z_l^{d_{n+1+l} - d_{\mathrm{prev}(l)}} \;\approx\; \frac{\delta_l}{\delta_{l+1}} \, x^{e_{\mathrm{prev}(l)} - e_{n+1+l}} \;\ll\; 1.
+  \tilde{F}_i(x, z) \;=\; \sum_{j=0}^{n+k} c_{i,j}\, x^{e_j}\, z^{d_j} \qquad (1 \le i \le n),
 \]
-Because the exponent ratios $d_{n+1+l} / d_{n+l}$ grow fast enough relative to $\log(\delta_{l+1}/\delta_l)$:
-\begin{enumerate}
-  \item Every monomial $j \le n + l$ satisfies $z_l^{d_j} \to 1$ (\textbf{ON}), recovering the exact $l$-th prefix system $F^{(l)}(x) = 0$ in the first $n$ equations.
-  \item Every monomial $j \ge n + l + 1$ satisfies $z_l^{d_j} \to 0$ (\textbf{OFF}) in the first $n$ equations, while terms $j \ge n + l + 2$ are exponentially negligible even in $F_{n+1}$.
-  \item In logarithmic coordinates $(u, w) = (\log x, \log z)$, the $(n+1) \times (n+1)$ Jacobian becomes asymptotically block-triangular with diagonal blocks $J_{\log} F^{(l)}(x)$ (nonsingular by hypothesis) and $(d_{n+1+l} - d_{\mathrm{prev}(l)}) \cdot (\text{nonzero leading term})$.
-\end{enumerate}
-Applying quantitative $C^1$ Banach-contraction root persistence (\texttt{RootPersistence.lean}) simultaneously across all $L \in \{0, \dots, k\}$ and all $l \le L$ yields $\sum_{l=0}^L R_l$ pairwise distinct nondegenerate positive roots (separated across distinct $z$-scales $z_0 \ll z_1 \ll \dots \ll z_L < 1$).
+and adding the $(n+1)$-st \emph{multi-floor switching equation}
+\[
+  \tilde{F}_{n+1}(x, z) \;=\; 1 \;+\; \sum_{r=0}^{k} (-1)^{r+1}\, M^{r+1}\, x^{\tilde{e}_{n+1+r}^{(x)}}\, z^{d_{n+1+r}} \;=\; 0,
+\]
+where $\tilde{e}_{n+1+r}^{(x)} = e_{n+1+r}$ for $r < k$ and $\tilde{e}_{n+1+k}^{(x)} = 0$.
+
+\medskip\noindent\textbf{Step 2: Local rescaling at prefix $L$ and sub-floor $l \le L$.}
+Fix any prefix index $L \in \{0, \dots, k\}$ (which retains monomials $j \le n + 1 + L$) and any sub-floor $l \in \{0, \dots, L\}$ together with a base root $u^* = u^{(l, q)}$. Set $p_l = 0$ if $l = 0$ and $p_l = n + l$ if $l \ge 1$, so that $d_{p_l} = 0$ for $l = 0$ and $d_{p_l} = R^{l-1}$ for $l \ge 1$, while $d_{n+1+l} = R^l$. Let $\Delta_l = d_{n+1+l} - d_{p_l} > 0$, noting that $\Delta_l / d_{p_l} = R - 1$ for $l \ge 1$.
+
+Introduce the rescaled log-coordinate $s \in \R$ via
+\[
+  \log z \;=\; \frac{s - \log M}{\Delta_l}, \qquad\text{so that}\qquad z^{\Delta_l} = M^{-1} e^s.
+\]
+Let $H^{(L, l)}(u, s) \in \R^{n+1}$ be the prefix system $\tilde{F}^{(L)}(e^u, z)$ with its $(n+1)$-st equation divided by $(-1)^l M^l$ (which preserves zeros and nondegeneracy). Explicitly, on $\overline{B}_\infty(u^*, \rho) \times [s_0 - \rho, s_0 + \rho]$ (with $s_0 = (e_{p_l} - \tilde{e}_{n+1+l}^{(x)}) \cdot u^*$), we check the magnitude of every monomial $z^{d_j} = \exp\bigl(\frac{d_j}{\Delta_l}(s - \log M)\bigr)$ as $M \to \infty$ with $R \gg \log M$:
+\begin{itemize}
+  \item \textbf{Active monomials ($j \le n + l$, ON):} For $j \le n$, $d_j = 0$ so $z^{d_j} = 1$ identically. For $n + 1 \le j \le n + l$ (when $l \ge 1$), we have $0 \le d_j / \Delta_l \le R^{l-1} / (R^l - R^{l-1}) = (R - 1)^{-1}$. Choosing $R$ large relative to $\log M$ drives $\frac{d_j}{\Delta_l}(s - \log M) \to 0$, hence $z^{d_j} \to 1$ uniformly in $C^1$ (its $s$-derivative $\frac{d_j}{\Delta_l} z^{d_j} \to 0$ as well).
+  \item \textbf{First inactive monomial ($j = n + 1 + l$, OFF in rows $1 \dots n$, balancing in row $n+1$):} Since $d_{n+1+l} = \Delta_l + d_{p_l}$, we have $z^{d_{n+1+l}} = M^{-1} e^s z^{d_{p_l}}$. In rows $1 \dots n$, this is $O(M^{-1}) \to 0$ in $C^1$. In row $n+1$ (divided by $(-1)^l M^l$), the $j = p_l$ term is $+e^{e_{p_l}\cdot u} z^{d_{p_l}} \to +e^{e_{p_l}\cdot u}$ and the $j = n + 1 + l$ term is $-M e^{\tilde{e}_{n+1+l}^{(x)}\cdot u} \cdot M^{-1} e^s z^{d_{p_l}} \to -e^{\tilde{e}_{n+1+l}^{(x)}\cdot u + s}$.
+  \item \textbf{Lower switching terms ($j < p_l$ in row $n+1$):} Divided by $M^l$, every lower term carries a factor at most $M^{-1} \to 0$ in $C^1$.
+  \item \textbf{Higher inactive monomials ($j \ge n + 2 + l$, exponentially OFF everywhere):} Here $d_j / \Delta_l \ge R^{l+1} / R^l = R$, so even after multiplying by $M^{j - n - l}$ in row $n+1$, the contribution is bounded by $M^{k+1} (M^{-1} e^s)^R \to 0$ in $C^1$ once $R > k + 2$ and $M$ is large enough that $e^s < M^{1/2}$.
+\end{itemize}
+
+\medskip\noindent\textbf{Step 3: Limit system, nondegeneracy, and separation across floors.}
+Consequently, on $\overline{B}_\infty((u^*, s_0), \rho)$, the rescaled system $H^{(L, l)}(u, s)$ converges in $C^1$ as $M \to \infty$ (with $R \gg \log M$) to the explicit triangular limit system
+\[
+  H_0^{(l)}(u, s) \;=\; \Bigl(\, F^{(l)}(e^u),\; e^{e_{p_l}\cdot u} - e^{\tilde{e}_{n+1+l}^{(x)}\cdot u + s} \,\Bigr).
+\]
+At $(u^*, s_0)$, we have $H_0^{(l)}(u^*, s_0) = 0$, and its Jacobian is block-triangular:
+\[
+  DH_0^{(l)}(u^*, s_0) \;=\; \begin{pmatrix} J_{\log} F^{(l)}(e^{u^*}) & 0 \\ \ast & -e^{e_{p_l} \cdot u^*} \end{pmatrix},
+\]
+whose determinant is $-e^{e_{p_l}\cdot u^*} \det J_{\log} F^{(l)}(e^{u^*}) \neq 0$. By Lemma~\ref{lem:c1}, for a single sufficiently large choice of $(M, R)$ working simultaneously across all finitely many triples $(L, l, q)$ ($0 \le l \le L \le k$, $1 \le q \le R_l$), each triple yields a nondegenerate positive root $(e^{u^{(L,l,q)}}, z^{(L,l,q)})$ of $\tilde{F}^{(L)} = 0$ with $u^{(L,l,q)} \in B_\infty(u^{(l,q)}, \rho)$ and $\log z^{(L,l,q)} = (s - \log M)/\Delta_l$ ($|s - s_0| < \rho$).
+
+Finally, distinct triples $(l, q) \neq (l', q')$ give distinct roots: if $l = l'$ and $q \neq q'$, the balls $B_\infty(u^{(l,q)}, \rho)$ and $B_\infty(u^{(l,q')}, \rho)$ are disjoint; if $l < l'$, then $\Delta_l \le R^l$ while $\Delta_{l'} \ge (R - 1) R^{l'-1} \ge (R - 1) R^l$, so $\log z^{(L,l,q)} < \log z^{(L,l',q')} < 0$ strictly separates all floors along the $z$-coordinate ($z_0 \ll z_1 \ll \dots \ll z_L < 1$). Thus prefix $L$ has at least $\sum_{l=0}^L R_l$ distinct nondegenerate positive roots, completing the proof.
 \end{proof}
 
-Iterating Theorem~\ref{thm:elevator} $m$ times (\texttt{NestedTower.iteratedLift}) sends a base tower $(R_0, \dots, R_k)$ in dimension $n$ to dimension $n + m$ with top-floor root count given by the Vandermonde/Pascal convolution
+Iterating Theorem~\ref{thm:elevator} $m$ times (\texttt{NestedTower.iteratedLift}) sends a base tower $(R_0, \dots, R_k)$ in dimension $n$ to dimension $n + m$ with top-floor root count given by the Pascal convolution
 \begin{equation}\label{eq:iterated-sum}
   R^{(m)}_k \;=\; \sum_{l=0}^{k} R_l \, \binom{m - 1 + k - l}{k - l} \qquad (m \ge 1).
 \end{equation}
-For the binomial base counts $B^{(2)}_l = \binom{2+l}{2}$, equation~\eqref{eq:iterated-sum} reproduces $\binom{2+m+k}{2+m} = \binom{n+k}{n}$ identically (\texttt{iterLiftCounts\_choose}). Therefore, any positive excess $R_{l_0} - \binom{2+l_0}{2} > 0$ at a single floor $l_0$ is amplified by $\binom{m - 1 + k - l_0}{k - l_0} = \Theta(n^{k - l_0})$!
+For the binomial base counts $B^{(2)}_l = \binom{2+l}{2}$, equation~\eqref{eq:iterated-sum} reproduces $\binom{2+m+k}{2+m} = \binom{n+k}{n}$ identically (\texttt{iterLiftCounts\_choose}). Therefore, any positive excess $R_{l_0} - \binom{2+l_0}{2} > 0$ at a single floor $l_0$ is amplified by $\binom{m - 1 + k - l_0}{k - l_0} = \Theta(n^{k - l_0})$.
 
 \begin{corollary}[Universal Asymptotic Dominance]\label{cor:asymp}
 Let $\mathcal{T}_0$ be any $2$-dimensional nested tower of codimension $2$ with floor counts $(1, 3, 7)$. For every codimension $k \ge 2$, extending $\mathcal{T}_0$ to codimension $k$ by appending $k - 2$ fresh monomials with tiny coefficients (\texttt{NestedTower.appendPersistence}, preserving at least $7$ roots on every floor $l \ge 2$) and applying Theorem~\ref{thm:elevator} $m = n - 2$ times yields
@@ -193,13 +227,13 @@ Let $\mathcal{T}_0$ be any $2$-dimensional nested tower of codimension $2$ with 
 for all sufficiently large $n \ge N_0(k)$.
 \end{corollary}
 
-Notice how remarkable Corollary~\ref{cor:asymp} is: the single excess $7 > 6$ at floor $l = 2$ carries weight $\binom{m - 1 + k - 2}{k - 2} \sim \frac{n^{k-2}}{(k-2)!}$, whereas every higher floor $l \ge 3$ carries weight only $O(n^{k-3})$. Thus, even if floors $l \ge 3$ contribute only $7$ roots (far below $\binom{2+l}{2}$), the $l = 2$ excess strictly overwhelms all higher-floor deficits for all $n \ge N_0(k)$!
+The single excess $7 > 6$ at floor $l = 2$ carries weight $\binom{m - 1 + k - 2}{k - 2} \sim \frac{n^{k-2}}{(k-2)!}$, whereas every higher floor $l \ge 3$ carries weight only $O(n^{k-3})$. Thus, even if floors $l \ge 3$ contribute only $7$ roots, the $l = 2$ excess strictly overwhelms all higher-floor deficits for all $n \ge N_0(k)$.
 
 \section{Small-Exponent Infinite 2D Tower \texorpdfstring{$T_{11}$}{T\_11}}
 
-To obtain explicit, closed-form records at small dimensions and across all $n \ge 2$ for $k = 2, 3, 4$ as well as diagonals $n = k = 2..6$, we construct an explicit small-exponent symmetric-antisymmetric bivariate tower (\texttt{Tower11.lean}).
+To obtain explicit, closed-form bounds at small dimensions and across all $n \ge 2$ for $k = 2, 3, 4$ as well as diagonals $n = k = 2..6$, we construct a small-exponent symmetric-antisymmetric bivariate tower (\texttt{Tower11.lean}).
 
-Define the six base exponents and three $4$-digit rational coefficients:
+Define the six base exponents (all entries $\le 37$) and three $4$-digit rational coefficients:
 \begin{align*}
   e_0 &= (4, 0),\quad e_1 = (0, 4),\quad e_2 = (-37, 5),\quad e_3 = (5, -37),\quad e_4 = (0, 0),\quad e_5 = (-14, -14),\\
   p_1 &= -\frac{10021}{10000},\qquad c_0 = -\frac{21389}{10000},\qquad p_2 = -\frac{261}{200},
@@ -211,7 +245,7 @@ together with the infinite sequence of diagonal tail monomials $e_{6+j} = (2j + 
 \end{align*}
 Setting $x = w t$, $y = w / t$ with $t = \sqrt{u}$ ($u > 1$), the antisymmetric equation $F_2(x, y) = 0$ solves in closed form to
 \[
-  w(u) = R(u)^{1/36}, \qquad R(u) = \frac{u^{21} - u^{-21}}{u^2 - u^{-2}} = \frac{1 + \sum_{k=1}^{10} (u^{2k} + u^{-2k})}{u + u^{-1}} > 0.
+  w(u) = R(u)^{1/36}, \qquad R(u) = \frac{u^{21} - u^{-21}}{u^2 - u^{-2}} = \frac{1 + \sum_{r=1}^{10} (u^{2r} + u^{-2r})}{u + u^{-1}} > 0.
 \]
 Letting $r(u) = R(u)^{1/9}$, the curve equation $r(u)^8 F_1(x(u), y(u)) = 0$ becomes the smooth $1$D function
 \[
@@ -229,26 +263,26 @@ For every $m \ge 0$, there exist alternating-sign tail coefficients $a_0 > 0, a_
 \]
 Specifically:
 \begin{itemize}
-  \item Floor~$0$ ($3$ monomials): $1$ exact closed-form root;
-  \item Floor~$1$ ($4$ monomials): $1$ off-diagonal pair + $1$ diagonal root = $3$ roots;
-  \item Floor~$2$ ($5$ monomials): $3$ off-diagonal pairs + $1$ diagonal root = $7$ roots ($B(2,2) \ge 7 > 6$);
-  \item Floor~$3$ ($6$ monomials): $5$ off-diagonal pairs + $1$ diagonal root = $11$ roots ($B(2,3) \ge 11 > 10$);
-  \item Floor~$4$ ($7$ monomials, $a_0 > 0$): $+1$ new off-diagonal pair at large $u$ $\Rightarrow$ $13$ roots;
-  \item Floor~$4 + j$ ($j \ge 1$, $(-1)^j a_j > 0$): $+1$ new off-diagonal pair at large $u$ \emph{and} $+1$ new diagonal root at large $s$ $\Rightarrow$ $+3$ roots at every step!
+  \item Floor~$0$ ($3$ monomials, $k = 0$): $1$ exact closed-form root;
+  \item Floor~$1$ ($4$ monomials, $k = 1$): $1$ off-diagonal pair + $1$ diagonal root = $3$ roots;
+  \item Floor~$2$ ($5$ monomials, $k = 2$): $3$ off-diagonal pairs + $1$ diagonal root = $7$ roots (matching El~Hilany's $B(2,2) \ge 7 > 6$);
+  \item Floor~$3$ ($6$ monomials, $k = 3$): $5$ off-diagonal pairs + $1$ diagonal root = $11$ roots ($B(2,3) \ge 11 > 10$);
+  \item Floor~$4$ ($7$ monomials, $k = 4$, $a_0 > 0$): $+1$ new off-diagonal pair at large $u$ $\Rightarrow$ $13$ roots ($13 < 15$, still below $\binom{6}{2} = 15$);
+  \item Floor~$4 + j$ ($j \ge 1$, $m = 7 + j$ monomials, $k = 4 + j$, $(-1)^j a_j > 0$): $+1$ new off-diagonal pair at large $u$ \emph{and} $+1$ new diagonal root at large $s$ $\Rightarrow$ $+3$ roots at every step (e.g.\ $16$ roots at $m = 8$, $k = 5$, and $19$ roots at $m = 9$, $k = 6$).
 \end{itemize}
 \end{theorem}
 
-Applying Theorem~\ref{thm:elevator} iteratively to Theorem~\ref{thm:tower11} immediately gives:
+Applying Theorem~\ref{thm:elevator} iteratively to Theorem~\ref{thm:tower11} immediately yields:
 \begin{itemize}
-  \item For $k = 2$: $(1, 3, 7) \xmapsto{\text{lift } n-2} \binom{n+2}{2} + 1$ for all $n \ge 2$ (\texttt{beats\_bihan\_k2}).
+  \item For $k = 2$: $(1, 3, 7) \xmapsto{\text{lift } n-2} \binom{n+2}{2} + 1$ for all $n \ge 2$ (\texttt{beats\_bihan\_k2}), giving the new family $B(n, 2) \ge \binom{n+2}{2} + 1$ for every $n \ge 3$ ($11, 16, 22, 29, \dots$).
   \item For $k = 3$: $(1, 3, 7, 11) \xmapsto{\text{lift } n-2} \binom{n+3}{3} + (n - 1)$ for all $n \ge 2$ (\texttt{beats\_bihan\_k3}), giving $11, 22, 38, 60, 89, \dots$.
-  \item For $k = 4$ and $n \ge 4$: $(1, 3, 7, 11, 13) \xmapsto{\text{lift } n-2} \binom{n+4}{4} + \frac{(n-3)(n+2)}{2} > \binom{n+4}{4}$, yielding $B(4, 4) \ge 73 > 70$, $B(5, 4) \ge 133 > 126$, etc.
+  \item For $k = 4$ and $n \ge 4$: $(1, 3, 7, 11, 13) \xmapsto{\text{lift } n-2} \binom{n+4}{4} + \frac{(n-3)(n+2)}{2} > \binom{n+4}{4}$, yielding $B(4, 4) \ge 73 > 70$, $B(5, 4) \ge 133 > 126$, $B(6, 4) \ge 222 > 210$, etc.
   \item For diagonals $n = k = 5, 6$: lifting $(1, 3, 7, 11, 13, 16)$ three times gives $B(5, 5) \ge 257 > 252$, and lifting $(1, 3, 7, 11, 13, 16, 19)$ four times gives $B(6, 6) \ge 930 > 924$.
 \end{itemize}
 
 \section{The Origin-Spike \texorpdfstring{$+3$}{+3}-Root Theorem: \texorpdfstring{$B(2, 4) \ge 16$}{B(2,4) >= 16} and \texorpdfstring{$B(3, 4) \ge 36$}{B(3,4) >= 36}}
 
-To close the remaining codimension-$4$ cases $n = 2$ ($15$) and $n = 3$ ($35$), we start from a sharper $6$-monomial bivariate system (\texttt{WitnessB23.lean}) attaining $B(2, 3) \ge 13 > 10$:
+In codimension $k = 4$ ($m = 7$ monomials in dimension $n = 2$), the tower $T_{11}$ attains only $13 < 15 = \binom{6}{2}$ roots (its $16$-root floor $5$ uses $m = 8$ monomials, which is codimension $k = 5$). To exceed $\binom{6}{2} = 15$ with $m = 7$ monomials and simultaneously exceed $\binom{7}{3} = 35$ in dimension $3$ with $m = 8$ monomials, we start from the $6$-monomial bivariate witness (\texttt{WitnessB23.lean}, introduced in~\cite{Besevic2026Switch}) attaining $B(2, 3) \ge 13 > 10$:
 \begin{align*}
   F_1(x, y) &= (x^{20} + y^{20}) + p_1(x^{-87} y^{23} + x^{23} y^{-87}) + c_0 + p_2 x^{-40} y^{-40} = 0,\\
   F_2(x, y) &= (x^{20} - y^{20}) + (x^{-87} y^{23} - x^{23} y^{-87}) = 0,
@@ -267,22 +301,22 @@ The key geometric observation is that at $u = 1$, $r_{13}(1) = (11/2)^{1/21} \ap
 \[
   G_{13}(1) \;=\; P_{\mathrm{diag}}(r_{13}(1)) \;<\; 0 \qquad\text{and}\qquad r_{13}(1) \;<\; z_{\mathrm{old}}.
 \]
-Moreover, $r_{13}(u)$ attains its strict global minimum on $[1, \infty)$ at $u = 1$ with quadratic growth $r_{13}(u)/r_{13}(1) - 1 = \Theta((u-1)^2)$!
+Moreover, $r_{13}(u)$ attains its strict global minimum on $[1, \infty)$ at $u = 1$ with quadratic growth $r_{13}(u)/r_{13}(1) - 1 = \Theta((u-1)^2)$.
 
-Now append a \emph{single} steep negative diagonal monomial $p_3\, x^{-2K} y^{-2K}$ to $F_1$ with
+Now append a \emph{single} steep negative diagonal monomial $p_3\, x^{-2K} y^{-2K}$ ($m = 7$, codimension $k = 4$) to $F_1$ with
 \[
   p_3 \;=\; 2\,(-G_{13}(1))\, r_{13}(1)^{K - 20} \;>\; 0 \qquad (K \gg 1).
 \]
 This adds the positive spike $\Delta_G(K, u) = 2(-G_{13}(1)) \bigl(r_{13}(1) / r_{13}(u)\bigr)^{K - 20}$ to $G_{13}(u)$ and $\Delta_P(K, z) = 2(-G_{13}(1)) (r_{13}(1)/z)^{K - 20}$ to $P_{\mathrm{diag}}(z)$:
 \begin{enumerate}
-  \item \textbf{At $u = 1$ (and $z = r_{13}(1)$):} $G_{13}(1) + \Delta_G(K, 1) = -G_{13}(1) > 0$, flipping the sign from negative to positive!
+  \item \textbf{At $u = 1$ (and $z = r_{13}(1)$):} $G_{13}(1) + \Delta_G(K, 1) = -G_{13}(1) > 0$, flipping the sign from negative to positive.
   \item \textbf{New off-diagonal pair near $u = 1$:} Just above $u = 1$, $\Delta_G(K, u)$ decays exponentially to $0$, forcing a new simple zero $u_{\mathrm{new}} \in (1, u_{\mathrm{mid}})$ ($+2$ roots).
   \item \textbf{New diagonal root near $r_{13}(1)$:} Between $r_{13}(1)$ and $z_{\mathrm{mid}} = 203281/187431 < z_{\mathrm{old}}$, $P_{\mathrm{diag}}(z_{\mathrm{mid}}) + \Delta_P(K, z_{\mathrm{mid}}) < 0$ for large $K$, forcing a new simple diagonal root $z_{\mathrm{new}} \in (r_{13}(1), z_{\mathrm{mid}})$ ($+1$ root) while $z_{\mathrm{old}} \in (z_{\mathrm{mid}}, 3/2)$ persists.
   \item \textbf{Persistence of all $6$ existing off-diagonal pairs:} On $[u_{\mathrm{mid}}, 3]$, both $\Delta_G(K, u)$ and $\Delta'_G(K, u)$ decay uniformly to $0$ exponentially in $K$, so all $6$ simple zeros persist ($12$ roots).
 \end{enumerate}
 
 \begin{theorem}[Origin-Spike Tower $T_{16}$, \texttt{WitnessB23Tower.lean}]\label{thm:spike}
-For sufficiently large $K \in \N$, the $7$-monomial system above forms a $2$-dimensional nested tower with prefix root counts
+For sufficiently large $K \in \N$, the $7$-monomial system above forms a $2$-dimensional nested tower of codimension $k = 4$ with prefix root counts
 \[
   1 \;\to\; 3 \;\to\; 3 \;\to\; 13 \;\to\; 16.
 \]
@@ -294,17 +328,17 @@ Consequently, $B(2, 4) \ge 16 > 15$, and a single application of the Universal N
 
 Together with Theorem~\ref{thm:tower11} for $n \ge 4$, Theorem~\ref{thm:spike} completes the proof that $B(n, 4) > \binom{n+4}{4}$ for \emph{every} $n \ge 2$.
 
-\section{Formal Verification in Lean~4 and Independent 500-Digit Certification}
+\section{Formal Verification in Lean~4, CI, and 500-Digit Certification}
 
-\subsection{Pure Lean~4.36.0 Formalization}
-All proofs are formalized in Lean~4.36.0 with Mathlib in the public repository \url{https://github.com/ivan-fr/fewnomial-elevator-lift} ($12\,341$ lines across $9$ modules, $6\,634$ build jobs). Running
+\subsection{Pure Lean~4.36.0 Formalization and Automated CI}
+All proofs are formalized in Lean~4.36.0 with Mathlib in the public repository \url{https://github.com/ivan-fr/fewnomial-elevator-lift} ($12\,341$ lines across $9$ modules, $6\,634$ build jobs) and automatically verified on every push by GitHub Actions (\texttt{.github/workflows/ci.yml}). Running
 \begin{verbatim}
-cd lean && lake build && lake env lean FewnomialElevator/Audit.lean
+cd lean && lake exe cache get && lake build && lake env lean FewnomialElevator/Audit.lean
 \end{verbatim}
 verifies that all $19$ core and headline theorems depend \emph{exclusively} on the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, with zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}.
 
 \subsection{Independent 500-Digit Primal Multivariate Verification}
-To provide an independent numerical cross-check directly on the primal multivariate Laurent equations $F(x) = 0$ (without assuming symmetry during final certification), the standalone script \texttt{scripts/verify\_260digits.py} certifies all $15$ explicit systems in $500$-digit \texttt{mpmath} arithmetic. Every root passes positivity ($x_i > 0$), residual $< 10^{-259}$, nonvanishing log-Jacobian determinant, and strict pairwise separation (Table~\ref{tab:num}).
+To provide an independent numerical cross-check directly on the primal multivariate Laurent equations $F(x) = 0$ (without assuming symmetry during final certification), the standalone script \texttt{scripts/verify\_260digits.py} (also executed in CI) certifies all $15$ explicit systems in $500$-digit \texttt{mpmath} arithmetic. Every root passes positivity ($x_i > 0$), residual $< 10^{-259}$, nonvanishing log-Jacobian determinant, and strict pairwise separation (Table~\ref{tab:num}).
 
 \begin{table}[ht]
 \centering
@@ -313,13 +347,13 @@ To provide an independent numerical cross-check directly on the primal multivari
 \toprule
 Certified Primal System & $(n, m)$ & Roots & Max Residual & $\min |\det J_{\log}|$ \\
 \midrule
-$T_{11}$ Floor 0--3 ($B(2,2)\ge 7$, $B(2,3)\ge 11$) & $(2, 3\text{--}6)$ & $1, 3, 7, 11$ & $\le 1.09 \times 10^{-498}$ & $\ge 0.1485$ \\
-$T_{11}$ Floor 4--6 (tail $(6,6),(8,8),(10,10)$) & $(2, 7\text{--}9)$ & $13, 16, 19$ & $\le 1.09 \times 10^{-411}$ & $\ge 0.1485$ \\
-$T_{16}$ Floor 0--3 ($B(2,3) \ge 13$) & $(2, 3\text{--}6)$ & $1, 3, 3, 13$ & $\le 2.25 \times 10^{-497}$ & $\ge 9.67 \times 10^{-6}$ \\
-$T_{16}$ Floor 4 ($B(2,4) \ge 16$, $K = 5 \times 10^{10}$) & $(2, 7)$ & $\mathbf{16}$ & $2.39 \times 10^{-489}$ & $5.77 \times 10^{-6}$ \\
-3D Elevator Lift $B(3, 2) \ge 11 > 10$ & $(3, 6)$ & $\mathbf{11}$ & $8.19 \times 10^{-272}$ & $2.75 \times 10^{5}$ \\
-3D Elevator Lift $B(3, 3) \ge 22 > 20$ & $(3, 7)$ & $\mathbf{22}$ & $1.49 \times 10^{-259}$ & $2.75 \times 10^{5}$ \\
-3D Elevator Lift $B(3, 4) \ge 36 > 35$ & $(3, 8)$ & $\mathbf{36}$ & $1.05 \times 10^{-268}$ (rel.) & $0.6977$ (scaled) \\
+$T_{11}$ Floors 0--3 ($k = 0\text{--}3$; $B(2,2)\ge 7$, $B(2,3)\ge 11$) & $(2, 3\text{--}6)$ & $1, 3, 7, 11$ & $\le 1.09 \times 10^{-498}$ & $\ge 0.1485$ \\
+$T_{11}$ Floors 4--6 ($k = 4\text{--}6$; tail $(6,6),(8,8),(10,10)$) & $(2, 7\text{--}9)$ & $13, 16, 19$ & $\le 1.09 \times 10^{-411}$ & $\ge 0.1485$ \\
+$T_{16}$ Floors 0--3 ($k = 0\text{--}3$; $B(2,3) \ge 13$) & $(2, 3\text{--}6)$ & $1, 3, 3, 13$ & $\le 2.25 \times 10^{-497}$ & $\ge 9.67 \times 10^{-6}$ \\
+$T_{16}$ Floor 4 ($k = 4$; $B(2,4) \ge 16$, $K = 5 \times 10^{10}$) & $(2, 7)$ & $\mathbf{16}$ & $2.39 \times 10^{-489}$ & $5.77 \times 10^{-6}$ \\
+3D Elevator Lift $B(3, 2) \ge 11 > 10$ ($k = 2$) & $(3, 6)$ & $\mathbf{11}$ & $8.19 \times 10^{-272}$ & $2.75 \times 10^{5}$ \\
+3D Elevator Lift $B(3, 3) \ge 22 > 20$ ($k = 3$) & $(3, 7)$ & $\mathbf{22}$ & $1.49 \times 10^{-259}$ & $2.75 \times 10^{5}$ \\
+3D Elevator Lift $B(3, 4) \ge 36 > 35$ ($k = 4$) & $(3, 8)$ & $\mathbf{36}$ & $1.05 \times 10^{-268}$ (rel.) & $0.6977$ (scaled) \\
 \bottomrule
 \end{tabular}
 \caption{Independent $500$-digit primal verification results produced by \texttt{scripts/verify\_260digits.py}.}
@@ -331,10 +365,10 @@ $T_{16}$ Floor 4 ($B(2,4) \ge 16$, $K = 5 \times 10^{10}$) & $(2, 7)$ & $\mathbf
 Our results show that $\binom{n+k}{n}$ is strictly exceeded in every codimension $k \ge 2$ for sufficiently large $n$ and for all $n \ge 2$ when $k \in \{2, 3, 4\}$. Two natural open directions remain:
 \begin{enumerate}
   \item \textbf{Small-dimension high-codimension records:} Does $B(2, 5) > \binom{7}{2} = 21$ hold? Combining a deeper origin-spike or multi-spike cascade with higher-order bivariate symmetry could settle $(2, 5)$ and lift it to all $n \ge 2$ for $k = 5$.
-  \item \textbf{Leading-order growth:} For fixed $k$, our iterated lift improves $\binom{n+k}{n}$ by $\Theta(n^{k-2})$ while preserving the leading term $n^k / k!$. Constructing a base tower with an asymptotic super-binomial floor ratio or nonlinear multiplicative lifting could improve the leading constant itself.
+  \item \textbf{Leading-order growth:} For fixed $k$, our iterated lift improves $\binom{n+k}{n}$ by $\Theta(n^{k-2})$ while preserving the leading term $n^k / k!$. Constructing a base tower with a larger asymptotic excess or nonlinear multiplicative lifting could improve the leading constant itself.
 \end{enumerate}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 
 \bibitem{Khovanskii1980}
 A.~G.~Khovanskii, \emph{On a class of systems of transcendental equations}, Dokl.\ Akad.\ Nauk SSSR \textbf{255} (1980), 804--807.
@@ -348,11 +382,20 @@ B.~Haas, \emph{A simple counterexample to Kouchnirenko's conjecture}, Beitr\"age
 \bibitem{LiRojasWang2003}
 T.-Y.~Li, J.~M.~Rojas, and X.~Wang, \emph{Counting real connected components of trinomial curve intersections and $m$-nomial hypersurfaces}, Discrete Comput.\ Geom.\ \textbf{30} (2003), no.~3, 379--414.
 
-\bibitem{Bihan2007}
-F.~Bihan, \emph{Polynomial systems supported on circuits and dessins d'enfants}, J.\ Lond.\ Math.\ Soc.\ (2) \textbf{75} (2007), no.~1, 116--132.
-
 \bibitem{BihanSottile2007}
 F.~Bihan and F.~Sottile, \emph{New fewnomial upper bounds from Gale dual polynomial systems}, Mosc.\ Math.\ J.\ \textbf{7} (2007), no.~3, 387--407.
+
+\bibitem{BihanSpaenlehauer2017}
+F.~Bihan and P.-J.~Spaenlehauer, \emph{Sparse polynomial systems with many positive solutions from bipartite simplicial complexes}, J.\ Symbolic Comput.\ \textbf{79} (2017), 344--358.
+
+\bibitem{ElHilany2018}
+B.~El~Hilany, \emph{Constructing polynomial systems with many positive solutions using tropical geometry}, Rev.\ Mat.\ Complut.\ \textbf{31} (2018), no.~2, 525--544, \texttt{arXiv:1703.02272}.
+
+\bibitem{BihanSantosSpaenlehauer2020}
+F.~Bihan, F.~Santos, and P.-J.~Spaenlehauer, \emph{A polyhedral method for sparse systems with many positive solutions}, SIAM J.\ Appl.\ Algebra Geom.\ \textbf{4} (2020), no.~3, 456--485.
+
+\bibitem{Besevic2026Switch}
+I.~Besevic, \emph{Universal monomial switching and elementary symmetric fewnomial systems}, Zenodo preprint, DOI: \href{https://doi.org/10.5281/zenodo.24672997}{10.5281/zenodo.24672997}, 2026.
 
 \bibitem{Bihan2026}
 F.~Bihan, \emph{Polynomial systems with $\binom{n+k}{n}$ positive solutions}, arXiv preprint \texttt{arXiv:2612.02674}, December 2026.

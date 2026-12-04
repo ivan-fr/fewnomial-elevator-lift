@@ -4,15 +4,15 @@ import FewnomialElevator.WitnessB23
 import FewnomialElevator.WitnessB23Tower
 
 /-!
-# Main Headline Records Beating Bihan (`arXiv:2612.02674`)
+# Main Headline Records Exceeding Bihan's Binomial Lower Bound (`arXiv:2612.02674`)
 
 This file assembles all headline theorems of the **Universal Nested Elevator Lift**
-and **Origin-Spike** constructions, providing machine-checked refutations of the
-conjectured optimality of `B(n, k) ≥ C(n + k, n)` (Bihan, Dec. 2026) across
-infinite families of dimensions `n` and codimensions `k`.
+and **Origin-Spike** constructions, strictly improving upon the general lower bound
+`B(n, k) ≥ C(n + k, n)` of Bihan (Dec. 2026, `arXiv:2612.02674`, which noted `(n, k) = (2, 2)`
+— first established by El Hilany, *Rev. Mat. Complut.* 2018, `arXiv:1703.02272` — as the only
+known exception) across infinite families of dimensions `n` and codimensions `k`.
 
-All proofs are 100% pure Lean 4 with zero `sorry`, zero `native_decide`, and zero
-custom axioms (see `FewnomialElevator.Audit`).
+All proofs are 100% pure kernel-checked Lean 4 using only standard axioms (see `Audit.lean`).
 -/
 
 namespace FewnomialElevator

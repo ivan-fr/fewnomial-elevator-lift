@@ -1,0 +1,72 @@
+name: Fewnomial Elevator Lift Formal & Computational CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean4:
+    name: Lean 4.36.0 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Fetch Mathlib cache and build
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build
+      - name: Run strict axiom audit
+        working-directory: lean
+        run: |
+          lake env lean FewnomialElevator/Audit.lean | tee audit.out
+          if grep -E "sorryAx|ofReduceBool|trustCompiler" audit.out; then
+            echo "Forbidden axiom detected!"
+            exit 1
+          fi
+          COUNT=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" audit.out)
+          echo "Verified $COUNT theorems using standard axioms only."
+          test "$COUNT" -eq 19
+      - name: Audit forbidden keywords
+        working-directory: lean
+        run: |
+          if grep -rnE --exclude="Audit.lean" "\b(sorry|admit|native_decide)\b|^[[:space:]]*(private[[:space:]]+|protected[[:space:]]+|noncomputable[[:space:]]+)*(axiom|unsafe|partial)\b" FewnomialElevator FewnomialElevator.lean; then
+            echo "Forbidden keyword detected!"
+            exit 1
+          fi
+          echo "Audit passed: zero forbidden keywords."
+
+  python-500dps:
+    name: 500-Digit mpmath Primal Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install mpmath and certify all 15 primal systems
+        run: |
+          pip install mpmath
+          python3 scripts/verify_260digits.py
+
+  latex-paper:
+    name: 7-bit ASCII LaTeX Check & Tectonic PDF Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pure 7-bit ASCII LaTeX
+        run: |
+          python3 -c '
+          data = open("paper/fewnomial_elevator_lift.tex", "rb").read()
+          bad = [(i, b) for i, b in enumerate(data) if b >= 128]
+          assert not bad, f"Non-ASCII bytes found: {bad[:10]}"
+          print("Pure 7-bit ASCII verified.")
+          '
+      - uses: wtfjoke/setup-tectonic@v3
+      - name: Compile preprint PDF
+        working-directory: paper
+        run: tectonic fewnomial_elevator_lift.tex
